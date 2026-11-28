@@ -16,7 +16,8 @@ idle (AM4): costs, bench_rep1, bench_rep2, fixed64, unmerged. Smoke (outputs und
 evaluation of the longest bank sequence, standalone accuracy of the longest mathematics and longest short-form prompt
 (cap 512 / 32), the full isolated-cost measurement, the speed benchmark (repetition 1) on the longest mathematics and
 short-form prompts, the fixed-64 diagnostic on the longest fixed-64 prompt and the unmerged phase on the longest
-mathematics prompt. `jobs` refuses every stage unless the preflight JSON passes the FP32 and FP16 rules (AM3).
+mathematics and short-form prompts. `jobs` refuses every stage unless the preflight JSON passes the FP32 and FP16
+rules (AM3).
 """
 import argparse
 import heapq
@@ -176,7 +177,7 @@ def stage_jobs(stage, artifacts, results=None, preflight=PREFLIGHT, plan=None, t
                  dict(costs(), queue="gpu1"),
                  dict(bench("bench_rep1", "speed", "1", f"{ids['math']},{ids['short']}", 2), queue="gpu1"),
                  dict(bench("fixed64", "fixed64", "1", ids["fixed64"], 1), queue="gpu1"),
-                 dict(bench("unmerged", "unmerged", "1", ids["math"], 1), queue="gpu1")]
+                 dict(bench("unmerged", "unmerged", "1", f"{ids['math']},{ids['short']}", 2), queue="gpu1")]
     elif stage == "eval":
         if plan is None:
             raise SystemExit("evaluation jobs need a plan")
@@ -323,11 +324,13 @@ def _peak(run) -> int:
     return max(vals or [0])
 
 
-def _bench_max(runs_file, kind):
+def _bench_max(runs_file, kind, domain=None):
+    """Slowest smoke run of a kind (target_only / speculative), optionally of one domain (math / short)."""
     from common.io import read_jsonl
 
-    v = [r["total_s"] for r in read_jsonl(runs_file) if r["kind"] == kind]
-    return max(v) if v else 0.0
+    v = [r["total_s"] for r in read_jsonl(runs_file) if r["kind"] == kind and
+         (domain is None or (r["group"] == "math") == (domain == "math"))]
+    return max(v) if v else None
 
 
 def smoke_lines(meta) -> list:
@@ -354,8 +357,8 @@ def smoke_lines(meta) -> list:
             w = tm.get("warm_setup") or {}
             L.append(f"{j['name']}: warm setup {w.get('total_s', 0):.1f} s, {run.get('n_runs')} runs in "
                      f"{tm.get('timed_s', 0):.1f} s, max speculative "
-                     f"{_bench_max(str(stem) + '_runs.jsonl.gz', 'speculative'):.2f} s, max target-only "
-                     f"{_bench_max(str(stem) + '_runs.jsonl.gz', 'target_only'):.2f} s, peak {peak:.2f} GiB")
+                     f"{_bench_max(str(stem) + '_runs.jsonl.gz', 'speculative') or 0:.2f} s, max target-only "
+                     f"{_bench_max(str(stem) + '_runs.jsonl.gz', 'target_only') or 0:.2f} s, peak {peak:.2f} GiB")
     return L
 
 
@@ -371,7 +374,8 @@ def project_seconds(smoke_meta) -> dict:
 
     bankeval: load + 120 x the slowest smoke sequence (the longest bank sequence); standalone: load + max seconds
     per token x (60 x 2 x 512 + 60 x 2 x 32) (every response at its cap); costs: smoke elapsed time (full run);
-    bench: warm setup + per run the slowest smoke run of its kind x the number of runs."""
+    bench: warm setup + per run the slowest smoke run of its kind and domain (mathematics or short form; a domain
+    without smoke runs takes the slowest run of any domain) x the number of runs of that kind and domain."""
     for j in smoke_meta:
         if _run(j).get("status") != "ok":
             raise SystemExit(f"smoke job {j['name']} not finished ok")
@@ -386,13 +390,19 @@ def project_seconds(smoke_meta) -> dict:
     _, c = _smoke(smoke_meta, "costs")
     secs["costs"] = c["elapsed_wall_s"]
     per_item = {"speed": (10, 10), "fixed64": (10, 10), "unmerged": (0, 4)}  # (target-only, speculative) per rep
-    for name, phase, n_items, n_rep in (("bench_rep1", "speed", N_HELDOUT, 1), ("bench_rep2", "speed", N_HELDOUT, 1),
-                                         ("fixed64", "fixed64", N_FIXED64, 2), ("unmerged", "unmerged", N_HELDOUT, 2)):
+    n_items = {"speed": {"math": N_MATH, "short": N_HELDOUT - N_MATH}, "fixed64": {"math": N_FIXED64, "short": 0},
+               "unmerged": {"math": N_MATH, "short": N_HELDOUT - N_MATH}}
+    for name, phase, n_rep in (("bench_rep1", "speed", 1), ("bench_rep2", "speed", 1), ("fixed64", "fixed64", 2),
+                               ("unmerged", "unmerged", 2)):
         j, r = _smoke(smoke_meta, "bench", phase)
         f = str(Path(j["out"]).with_suffix("")) + "_runs.jsonl.gz"
         n_to, n_sp = per_item[phase]
-        secs[name] = r["timing"]["warm_setup"]["total_s"] + n_items * n_rep * (
-            n_to * _bench_max(f, "target_only") + n_sp * _bench_max(f, "speculative"))
+        total = r["timing"]["warm_setup"]["total_s"]
+        for dom, n in n_items[phase].items():
+            t_to = _bench_max(f, "target_only", dom) or _bench_max(f, "target_only") or 0.0
+            t_sp = _bench_max(f, "speculative", dom) or _bench_max(f, "speculative") or 0.0
+            total += n * n_rep * (n_to * t_to + n_sp * t_sp)
+        secs[name] = total
     return {k: v + JOB_OVERHEAD_S for k, v in secs.items()}
 
 

@@ -154,6 +154,25 @@ def plan(env, smoke):
     return json.loads(out.read_text())
 
 
+def test_plan_bench_projection_per_domain(smoke, plan):
+    from common.io import read_jsonl
+
+    j = next(x for x in smoke["meta"] if x["name"] == "smoke_bench_rep1")
+    run = json.loads(Path(j["run_json"]).read_text())
+    runs = read_jsonl(Path(j["out"]).with_name("bench_rep1_runs.jsonl.gz"))
+    assert {r["group"] == "math" for r in runs} == {True, False}
+
+    def mx(kind, math):
+        return max(r["total_s"] for r in runs if r["kind"] == kind and (r["group"] == "math") == math)
+
+    want = run["timing"]["warm_setup"]["total_s"] + K.JOB_OVERHEAD_S + 60 * (
+        10 * mx("target_only", True) + 10 * mx("speculative", True)) + 60 * (
+        10 * mx("target_only", False) + 10 * mx("speculative", False))
+    assert abs(plan["job_seconds_raw"]["bench_rep1"] - want) < 1e-6
+    u = next(x for x in smoke["meta"] if x["name"] == "smoke_unmerged")
+    assert u["expect"]["n_runs"] == 8 and len(u["cmd"][u["cmd"].index("--only-ids") + 1].split(",")) == 2
+
+
 def test_plan(plan, capsys):
     ev = {f"bankeval_{b}" for b in BANK_NAMES} | {f"standalone_{d}" for d in K.DRAFTS}
     assert set(plan["assignment"]) == ev and not plan["over"]
