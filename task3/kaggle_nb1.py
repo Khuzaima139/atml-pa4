@@ -15,7 +15,7 @@ on_policy_6305 (train, merge, own bank); bank_teacher, bank_original_draft, bank
 passing preflight JSON and the committed sampler check). Two queues, one per GPU: the collection is first on GPU 0;
 the other units are assigned by the plan, which projects every job from the smoke JSONs and picks the assignment with
 the smallest makespan (off-policy units wait for the collection's .done). `jobs` refuses to write any stage unless the
-preflight JSON passes both the FP32 and the FP16 rule (protocol AM2). Smoke (outputs under /kaggle/tmp/t3_smoke):
+preflight JSON passes both the FP32 and the FP16 rule (protocol AM2, AM3). Smoke (outputs under /kaggle/tmp/t3_smoke):
 the collection on 2 + 2 prompts with K_short 2, 2 updates of each method, the merge of the on-policy smoke adapter, and
 2 prompts of every bank kind (own bank from the smoke merge).
 """
@@ -733,7 +733,7 @@ def main(argv=None):
     if a.cmd == "jobs":
         from .banks import require_preflight
 
-        require_preflight(a.preflight)  # every stage needs the FP32 and FP16 preflight rules to pass (AM2)
+        require_preflight(a.preflight)  # every stage needs the FP32 and FP16 preflight rules to pass (AM2, AM3)
         plan = None
         if a.stage == "main":
             if not a.plan:
