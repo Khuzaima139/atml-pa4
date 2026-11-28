@@ -1,0 +1,173 @@
+{
+  "config": {
+    "adapter_dir": "/kaggle/working/t3_artifacts/adapters/off_policy_6304",
+    "adapter_sha256": {
+      "README.md": "8fc5c5770d93990d4ffa35e4bbfee23ee263d4c6fde7cfffb89923cd912bd446",
+      "adapter_config.json": "f6aef022717e75305d47880b84cb5c1344d7e68e6b36f28cc26ad4e841e70c13",
+      "adapter_model.safetensors": "d4a7e30be433ededd286710ebe1e404a56dcd7361ce17c8b2c24a496de1b0761"
+    },
+    "backbone_path": "model_draft",
+    "d20_prompt_ids": [
+      "GSM8K-train-0191",
+      "GSM8K-train-0364",
+      "GSM8K-train-0049",
+      "GSM8K-train-0135",
+      "SHORT-train-0185",
+      "SHORT-train-0100",
+      "SHORT-train-0071",
+      "SHORT-train-0190"
+    ],
+    "d20_seed": 6304,
+    "data_provenance": {
+      "gsm8k_train_locked_content_sha256": "70adc54a8dd45432b2be6b4ab76aad886e4282ae2e55c50dc3119075a71f45d1",
+      "short_train_sha256": "50eb7a8240bb1e8bd17eef6e4758d4309a0369d330608ef419df14cd8eda67e5"
+    },
+    "device": "cuda",
+    "distill_id": "t3-distill-v1",
+    "dtype": "float16",
+    "merge_id": "t3-merge-v1",
+    "merged_dir": "/kaggle/working/t3_artifacts/merged/off_policy_6304",
+    "run_name": "off_policy_6304",
+    "train_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+    "train_json": "results/task3/train/off_policy_6304/run.json",
+    "train_limited": false
+  },
+  "d20": {
+    "max_abs_logit_diff": 0.265625,
+    "per_prompt": [
+      {
+        "argmax_agreement": 1.0,
+        "category": "math",
+        "max_abs_logit_diff": 0.1796875,
+        "prompt_id": "GSM8K-train-0191",
+        "tokens": 120
+      },
+      {
+        "argmax_agreement": 0.9883720874786377,
+        "category": "math",
+        "max_abs_logit_diff": 0.158203125,
+        "prompt_id": "GSM8K-train-0364",
+        "tokens": 86
+      },
+      {
+        "argmax_agreement": 1.0,
+        "category": "math",
+        "max_abs_logit_diff": 0.158203125,
+        "prompt_id": "GSM8K-train-0049",
+        "tokens": 81
+      },
+      {
+        "argmax_agreement": 1.0,
+        "category": "math",
+        "max_abs_logit_diff": 0.158203125,
+        "prompt_id": "GSM8K-train-0135",
+        "tokens": 72
+      },
+      {
+        "argmax_agreement": 0.9999999403953552,
+        "category": "short",
+        "max_abs_logit_diff": 0.265625,
+        "prompt_id": "SHORT-train-0185",
+        "tokens": 47
+      },
+      {
+        "argmax_agreement": 1.0,
+        "category": "short",
+        "max_abs_logit_diff": 0.265625,
+        "prompt_id": "SHORT-train-0100",
+        "tokens": 53
+      },
+      {
+        "argmax_agreement": 0.9999999403953552,
+        "category": "short",
+        "max_abs_logit_diff": 0.265625,
+        "prompt_id": "SHORT-train-0071",
+        "tokens": 47
+      },
+      {
+        "argmax_agreement": 1.0,
+        "category": "short",
+        "max_abs_logit_diff": 0.265625,
+        "prompt_id": "SHORT-train-0190",
+        "tokens": 53
+      }
+    ],
+    "rule": "first 4 mathematics and first 4 short-form prompts of the seed-6304 schedule; full forward over the templated prompt; unmerged (adapter attached) versus merged"
+  },
+  "elapsed_wall_s": 15.142184864000228,
+  "end_time": "2026-11-28T17:46:52.576491+00:00",
+  "heldout_guard": {
+    "hash_list": "/kaggle/working/atml-pa4/task3/heldout_hashes.json.gz",
+    "hash_list_sha256": "92e3b5c461f907269a8eb679c06b9ad08266bbc167c4684380403e1c76f5d624",
+    "heldout_file_opens": [],
+    "heldout_id": "t3-heldout-hash-v1",
+    "items_checked": 800,
+    "n_listed_prompts": 120,
+    "watched_dirs": [
+      "/kaggle/working/atml-pa4/results/task3/banks"
+    ],
+    "watched_files": [
+      "/kaggle/working/atml-pa4/external/atml-pa4-datasets/data/public_locked/gsm8k_test_locked.jsonl.gz",
+      "/kaggle/working/atml-pa4/external/atml-pa4-datasets/data/public_manifests/gsm8k_test_ids.jsonl",
+      "/kaggle/working/atml-pa4/external/atml-pa4-datasets/data/short_form/short_test.jsonl"
+    ]
+  },
+  "merged_files_sha256": {
+    "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+    "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+    "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+  },
+  "meta": {
+    "cuda_available": true,
+    "device_count": 1,
+    "device_names": [
+      "Tesla T4"
+    ],
+    "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+    "git_dirty": false,
+    "hostname": "081ab085eb75",
+    "mps_available": false,
+    "package_versions": {
+      "accelerate": "1.16.0",
+      "datasets": "4.8.5",
+      "huggingface_hub": "0.36.2",
+      "lm_eval": "0.4.13",
+      "matplotlib": "3.10.0",
+      "numpy": "2.4.6",
+      "peft": "0.22.0",
+      "safetensors": "0.8.0",
+      "scipy": "1.16.3",
+      "tokenizers": "0.22.2",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.1"
+    },
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python_version": "3.13.16",
+    "torch_cuda_build": "13.0",
+    "torch_cudnn_build": 92700,
+    "torch_version": "2.11.0+cu130"
+  },
+  "model_revisions": {
+    "backbone": {
+      "dtype": "float16",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "source": "hub",
+      "vocab_size": 151936
+    }
+  },
+  "peak_vram_allocated_bytes": {
+    "0": 1837166080
+  },
+  "peak_vram_reserved_bytes": {
+    "0": 1946157056
+  },
+  "start_time": "2026-11-28T17:46:37.493372+00:00",
+  "status": "ok",
+  "timing": {
+    "load_s": 6.419651378000708,
+    "merge_s": 0.03763550900021073,
+    "save_s": 1.1820108609999807
+  },
+  "updated_time": "2026-11-28T17:46:52.576920+00:00"
+}

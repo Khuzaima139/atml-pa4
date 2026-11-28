@@ -1,0 +1,112 @@
+{
+  "agrees_with_run_json": {
+    "merge_off_policy_6304": true,
+    "merge_off_policy_6305": true,
+    "merge_on_policy_6304": true,
+    "merge_on_policy_6305": true,
+    "train_off_policy_6304": true,
+    "train_off_policy_6305": true,
+    "train_on_policy_6304": true,
+    "train_on_policy_6305": true
+  },
+  "files": {
+    "adapters/off_policy_6304/README.md": {
+      "bytes": 5206,
+      "sha256": "8fc5c5770d93990d4ffa35e4bbfee23ee263d4c6fde7cfffb89923cd912bd446"
+    },
+    "adapters/off_policy_6304/adapter_config.json": {
+      "bytes": 1155,
+      "sha256": "f6aef022717e75305d47880b84cb5c1344d7e68e6b36f28cc26ad4e841e70c13"
+    },
+    "adapters/off_policy_6304/adapter_model.safetensors": {
+      "bytes": 4350392,
+      "sha256": "d4a7e30be433ededd286710ebe1e404a56dcd7361ce17c8b2c24a496de1b0761"
+    },
+    "adapters/off_policy_6305/README.md": {
+      "bytes": 5206,
+      "sha256": "8fc5c5770d93990d4ffa35e4bbfee23ee263d4c6fde7cfffb89923cd912bd446"
+    },
+    "adapters/off_policy_6305/adapter_config.json": {
+      "bytes": 1155,
+      "sha256": "efde1274873da4808d62face12c7f8a4529cf8faa1d1f6fdfd1fdba459bca707"
+    },
+    "adapters/off_policy_6305/adapter_model.safetensors": {
+      "bytes": 4350392,
+      "sha256": "18500ddddfd7deec7394a5f976e6a33d341da704d35eadbfec0e9924d8129e67"
+    },
+    "adapters/on_policy_6304/README.md": {
+      "bytes": 5206,
+      "sha256": "8fc5c5770d93990d4ffa35e4bbfee23ee263d4c6fde7cfffb89923cd912bd446"
+    },
+    "adapters/on_policy_6304/adapter_config.json": {
+      "bytes": 1155,
+      "sha256": "f905824df8a8c2e94cd3063eefad2d7d42da5300b077f52fb31d5ec48dfd4626"
+    },
+    "adapters/on_policy_6304/adapter_model.safetensors": {
+      "bytes": 4350392,
+      "sha256": "0638992dead53f75858de187dff182d79e97960d5700e279e5a1571dad525f6d"
+    },
+    "adapters/on_policy_6305/README.md": {
+      "bytes": 5206,
+      "sha256": "8fc5c5770d93990d4ffa35e4bbfee23ee263d4c6fde7cfffb89923cd912bd446"
+    },
+    "adapters/on_policy_6305/adapter_config.json": {
+      "bytes": 1155,
+      "sha256": "be9e49aace05468db3b66197edcaa857e20f60c764410544ff36c230d8bb18a9"
+    },
+    "adapters/on_policy_6305/adapter_model.safetensors": {
+      "bytes": 4350392,
+      "sha256": "1989775d79cca2dcf1de85e5e2f5f7eaf2fcee157d030a8a6f576e497a538ecf"
+    },
+    "merged/off_policy_6304/config.json": {
+      "bytes": 1226,
+      "sha256": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694"
+    },
+    "merged/off_policy_6304/generation_config.json": {
+      "bytes": 242,
+      "sha256": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9"
+    },
+    "merged/off_policy_6304/model.safetensors": {
+      "bytes": 988097536,
+      "sha256": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+    },
+    "merged/off_policy_6305/config.json": {
+      "bytes": 1226,
+      "sha256": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694"
+    },
+    "merged/off_policy_6305/generation_config.json": {
+      "bytes": 242,
+      "sha256": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9"
+    },
+    "merged/off_policy_6305/model.safetensors": {
+      "bytes": 988097536,
+      "sha256": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+    },
+    "merged/on_policy_6304/config.json": {
+      "bytes": 1226,
+      "sha256": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694"
+    },
+    "merged/on_policy_6304/generation_config.json": {
+      "bytes": 242,
+      "sha256": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9"
+    },
+    "merged/on_policy_6304/model.safetensors": {
+      "bytes": 988097536,
+      "sha256": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+    },
+    "merged/on_policy_6305/config.json": {
+      "bytes": 1226,
+      "sha256": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694"
+    },
+    "merged/on_policy_6305/generation_config.json": {
+      "bytes": 242,
+      "sha256": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9"
+    },
+    "merged/on_policy_6305/model.safetensors": {
+      "bytes": 988097536,
+      "sha256": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+    }
+  },
+  "n_files": 24,
+  "root": "/kaggle/working/t3_artifacts"
+}

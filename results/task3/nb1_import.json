@@ -1,0 +1,228 @@
+{
+  "artifacts_note": "adapters and merged drafts stay in the notebook 1 output (/kaggle/working/t3_artifacts); their sha256 are in results/task3/nb1_artifacts_manifest.json",
+  "checks": [
+    "results/task3/banks/exact_spec_original_gamma4.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/banks/original_draft.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/banks/own_off_policy_6304.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/banks/own_off_policy_6305.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/banks/own_on_policy_6304.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/banks/own_on_policy_6305.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/banks/teacher.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/collection/teacher_collection.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/merge/off_policy_6304.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/merge/off_policy_6305.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/merge/on_policy_6304.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/merge/on_policy_6305.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/preflight/nb1_preflight.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/train/off_policy_6304/run.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/train/off_policy_6305/run.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/train/on_policy_6304/run.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/train/on_policy_6305/run.json: status ok, commit 46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51, dirty False",
+    "results/task3/banks/exact_spec_original_gamma4.jsonl.gz: content sha256 == run JSON",
+    "results/task3/banks/original_draft.jsonl.gz: content sha256 == run JSON",
+    "results/task3/banks/own_off_policy_6304.jsonl.gz: content sha256 == run JSON",
+    "results/task3/banks/own_off_policy_6305.jsonl.gz: content sha256 == run JSON",
+    "results/task3/banks/own_on_policy_6304.jsonl.gz: content sha256 == run JSON",
+    "results/task3/banks/own_on_policy_6305.jsonl.gz: content sha256 == run JSON",
+    "results/task3/banks/teacher.jsonl.gz: content sha256 == run JSON",
+    "results/task3/collection/teacher_collection.jsonl.gz: content sha256 == run JSON",
+    "results/task3/train/off_policy_6304/presentations.jsonl.gz: content sha256 == run.json",
+    "results/task3/train/off_policy_6305/presentations.jsonl.gz: content sha256 == run.json",
+    "results/task3/train/on_policy_6304/presentations.jsonl.gz: content sha256 == run.json",
+    "results/task3/train/on_policy_6305/presentations.jsonl.gz: content sha256 == run.json",
+    "preflight all_pass True, precision_pass {'float16': True, 'float32': True}, id t3-preflight-v3",
+    "off_policy_6304: manifest adapter files == train run.json: True; merged files == merge JSON: True",
+    "off_policy_6305: manifest adapter files == train run.json: True; merged files == merge JSON: True",
+    "on_policy_6304: manifest adapter files == train run.json: True; merged files == merge JSON: True",
+    "on_policy_6305: manifest adapter files == train run.json: True; merged files == merge JSON: True",
+    "check_nb1: 16 jobs, 0 problems; wait_nb1: 16/16 ok"
+  ],
+  "files": [
+    {
+      "bytes": 8260,
+      "path": "results/task3/banks/exact_spec_original_gamma4.json",
+      "sha256": "c1768ecde2aa8e687f3d5198f06bf3893f3d43d0f1bd865e455ece37ba13ff63",
+      "zip_path": "results/task3/banks/exact_spec_original_gamma4.json"
+    },
+    {
+      "bytes": 131373,
+      "path": "results/task3/banks/exact_spec_original_gamma4.jsonl.gz",
+      "sha256": "531afea77d9958de15fc6a49d14b3507300bdcec8fc7e822e2dd4ad0c8f3db34",
+      "zip_path": "results/task3/banks/exact_spec_original_gamma4.jsonl.gz"
+    },
+    {
+      "bytes": 6927,
+      "path": "results/task3/banks/original_draft.json",
+      "sha256": "aa983c63925061e35735735071c0a28472bddf0a084ec2a91674d7d86c49559d",
+      "zip_path": "results/task3/banks/original_draft.json"
+    },
+    {
+      "bytes": 117873,
+      "path": "results/task3/banks/original_draft.jsonl.gz",
+      "sha256": "09b92da7ecc6cdc47ee533199c9ab4f6ac7ef117f59352041fc68276a5868454",
+      "zip_path": "results/task3/banks/original_draft.jsonl.gz"
+    },
+    {
+      "bytes": 7289,
+      "path": "results/task3/banks/own_off_policy_6304.json",
+      "sha256": "22ed06db382519e902ae871d204e0f548d8b84a942be696dc6d641bdf7bf3618",
+      "zip_path": "results/task3/banks/own_off_policy_6304.json"
+    },
+    {
+      "bytes": 119667,
+      "path": "results/task3/banks/own_off_policy_6304.jsonl.gz",
+      "sha256": "7864019c59a3933213a6db12d9b8a2e69a9bafb440ef03927ca81c41952c167d",
+      "zip_path": "results/task3/banks/own_off_policy_6304.jsonl.gz"
+    },
+    {
+      "bytes": 7291,
+      "path": "results/task3/banks/own_off_policy_6305.json",
+      "sha256": "40c146084fc001e7bf8ee0f5f839abf669af5575b94f6b7b01eea466f3eb9f5c",
+      "zip_path": "results/task3/banks/own_off_policy_6305.json"
+    },
+    {
+      "bytes": 126288,
+      "path": "results/task3/banks/own_off_policy_6305.jsonl.gz",
+      "sha256": "a67039313b243939a429c61ed5d120a3a2f7505d452f710c1a9aaff3502fd5f6",
+      "zip_path": "results/task3/banks/own_off_policy_6305.jsonl.gz"
+    },
+    {
+      "bytes": 7265,
+      "path": "results/task3/banks/own_on_policy_6304.json",
+      "sha256": "a6f918f790abe8b27bc4626dd053fcecff2cd61279ee828c7519b5b8b5a3a638",
+      "zip_path": "results/task3/banks/own_on_policy_6304.json"
+    },
+    {
+      "bytes": 133992,
+      "path": "results/task3/banks/own_on_policy_6304.jsonl.gz",
+      "sha256": "f1838ecc48ebdfe56ff91e674649eee66d836ace696a1f41f09b86e86539cd7b",
+      "zip_path": "results/task3/banks/own_on_policy_6304.jsonl.gz"
+    },
+    {
+      "bytes": 7283,
+      "path": "results/task3/banks/own_on_policy_6305.json",
+      "sha256": "ee6f674c390df105ec008290ab3e5277bcdd5a3591817d8398ff64dd60a1b1f6",
+      "zip_path": "results/task3/banks/own_on_policy_6305.json"
+    },
+    {
+      "bytes": 129452,
+      "path": "results/task3/banks/own_on_policy_6305.jsonl.gz",
+      "sha256": "89cd3132ce93c1622bc3d7dd10b3fea56c243d34ceb3afaf73104bdcb99ec6a2",
+      "zip_path": "results/task3/banks/own_on_policy_6305.jsonl.gz"
+    },
+    {
+      "bytes": 6910,
+      "path": "results/task3/banks/teacher.json",
+      "sha256": "5876a23cf15ae8b0499a13533390cdc05fd30c5189062ba8f634e6ffde90a72d",
+      "zip_path": "results/task3/banks/teacher.json"
+    },
+    {
+      "bytes": 111314,
+      "path": "results/task3/banks/teacher.jsonl.gz",
+      "sha256": "f8a05df95a21feafe1c933f33f416133609bb23b0a40188ebc4dbaac8acd7e26",
+      "zip_path": "results/task3/banks/teacher.jsonl.gz"
+    },
+    {
+      "bytes": 25352,
+      "path": "results/task3/collection/teacher_collection.json",
+      "sha256": "6cb67c13b78ebc6718c639dc88158ece3f2c349bf613e5b9cad3df00e45def00",
+      "zip_path": "results/task3/collection/teacher_collection.json"
+    },
+    {
+      "bytes": 363755,
+      "path": "results/task3/collection/teacher_collection.jsonl.gz",
+      "sha256": "60039d0f610463a8c1a89a7bfab3edd568557110d7be325b11e56b59a69c6d28",
+      "zip_path": "results/task3/collection/teacher_collection.jsonl.gz"
+    },
+    {
+      "bytes": 5633,
+      "path": "results/task3/merge/off_policy_6304.json",
+      "sha256": "b04f762f49b6e3cff64829f5c9b5b95c211e5873f216465be73fdcef50f098cc",
+      "zip_path": "results/task3/merge/off_policy_6304.json"
+    },
+    {
+      "bytes": 5634,
+      "path": "results/task3/merge/off_policy_6305.json",
+      "sha256": "bef21cad85e3b6eef42ce5fc9a3cc760b61ebc03f82794ddbd269f0e20778080",
+      "zip_path": "results/task3/merge/off_policy_6305.json"
+    },
+    {
+      "bytes": 5676,
+      "path": "results/task3/merge/on_policy_6304.json",
+      "sha256": "8dfdcd4126887fb19c2f66aa1ffcc907176ffb2f3a9d56720d9627e89e800385",
+      "zip_path": "results/task3/merge/on_policy_6304.json"
+    },
+    {
+      "bytes": 5616,
+      "path": "results/task3/merge/on_policy_6305.json",
+      "sha256": "518161a9da528fc8b8e46bc1555202b5aa68b73a2756fe67f470fd710e95d0ed",
+      "zip_path": "results/task3/merge/on_policy_6305.json"
+    },
+    {
+      "bytes": 4295,
+      "path": "results/task3/nb1_artifacts_manifest.json",
+      "sha256": "8a5d6e8f3cc31774ba99829f3b596ecd06c8d31ab7041ad20aaf556109b4c07b",
+      "zip_path": "notes/kaggle_logs/artifacts_manifest.json"
+    },
+    {
+      "bytes": 166730,
+      "path": "results/task3/preflight/nb1_preflight.json",
+      "sha256": "e209233e2ae659af1794aa30f714f2aa4c739fd33cf22b6635678512481be524",
+      "zip_path": "results/task3/preflight/nb1_preflight.json"
+    },
+    {
+      "bytes": 81075,
+      "path": "results/task3/train/off_policy_6304/presentations.jsonl.gz",
+      "sha256": "ecbd14fe87f4d12c8331058c5a7149e30a064fbcc3748c3faaa8c04b7daaadd1",
+      "zip_path": "results/task3/train/off_policy_6304/presentations.jsonl.gz"
+    },
+    {
+      "bytes": 130160,
+      "path": "results/task3/train/off_policy_6304/run.json",
+      "sha256": "33159415b6c9bfef8d195258a43ecb13c645fe0efb7e300803eec88854ad9ea3",
+      "zip_path": "results/task3/train/off_policy_6304/run.json"
+    },
+    {
+      "bytes": 81679,
+      "path": "results/task3/train/off_policy_6305/presentations.jsonl.gz",
+      "sha256": "2d60bb887f562aa753c1291e7a7564cd07662c78ac024feaf37ca23748bf0d72",
+      "zip_path": "results/task3/train/off_policy_6305/presentations.jsonl.gz"
+    },
+    {
+      "bytes": 130179,
+      "path": "results/task3/train/off_policy_6305/run.json",
+      "sha256": "cd8a883b6113daf8e910e185b9f5708860d62ea2d591557a96079b0414ab7ca5",
+      "zip_path": "results/task3/train/off_policy_6305/run.json"
+    },
+    {
+      "bytes": 93030,
+      "path": "results/task3/train/on_policy_6304/presentations.jsonl.gz",
+      "sha256": "8b694b2e002a1d7ac74142ada742d2662909e0231428e60475e5327835d250b5",
+      "zip_path": "results/task3/train/on_policy_6304/presentations.jsonl.gz"
+    },
+    {
+      "bytes": 131999,
+      "path": "results/task3/train/on_policy_6304/run.json",
+      "sha256": "3eeb20ad7fd260ff94540865251d8be66b327d85a10530185b591979c6185005",
+      "zip_path": "results/task3/train/on_policy_6304/run.json"
+    },
+    {
+      "bytes": 94956,
+      "path": "results/task3/train/on_policy_6305/presentations.jsonl.gz",
+      "sha256": "ad9e28f502ce0ab32aa928b31ba638563665a17b4fd89f5f36689899d1154844",
+      "zip_path": "results/task3/train/on_policy_6305/presentations.jsonl.gz"
+    },
+    {
+      "bytes": 132023,
+      "path": "results/task3/train/on_policy_6305/run.json",
+      "sha256": "b947ca338f97e73277c2876c96f49ee9208a98b12f43954839f57462006f9742",
+      "zip_path": "results/task3/train/on_policy_6305/run.json"
+    }
+  ],
+  "n_files": 30,
+  "problems": [],
+  "source": "Kaggle notebook 1 output task3_nb1_results.zip",
+  "source_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+  "zip_bytes": 1770371,
+  "zip_sha256": "4e09d0e67ad942fe23e1062a3bee125a74e7f8d57a7a22c22919a99e318dda23"
+}

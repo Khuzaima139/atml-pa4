@@ -1,0 +1,4950 @@
+{
+  "adapter_sha256": {
+    "README.md": "8fc5c5770d93990d4ffa35e4bbfee23ee263d4c6fde7cfffb89923cd912bd446",
+    "adapter_config.json": "be9e49aace05468db3b66197edcaa857e20f60c764410544ff36c230d8bb18a9",
+    "adapter_model.safetensors": "1989775d79cca2dcf1de85e5e2f5f7eaf2fcee157d030a8a6f576e497a538ecf"
+  },
+  "autocast_fp16": true,
+  "config": {
+    "adapter_dir": "/kaggle/working/t3_artifacts/adapters/on_policy_6305",
+    "collection": null,
+    "data_provenance": {
+      "gsm8k_train_locked_content_sha256": "70adc54a8dd45432b2be6b4ab76aad886e4282ae2e55c50dc3119075a71f45d1",
+      "short_train_sha256": "50eb7a8240bb1e8bd17eef6e4758d4309a0369d330608ef419df14cd8eda67e5"
+    },
+    "device": "cuda",
+    "distill_id": "t3-distill-v1",
+    "dtype": "float16",
+    "generation_settings": {
+      "batch_size": 1,
+      "draw": "torch.multinomial with an explicit torch.Generator per sequence",
+      "eos_ids": [
+        151645,
+        151643
+      ],
+      "model_generate_used": false,
+      "padding": "none (batch size 1, no padding exists)",
+      "repetition_penalty": null,
+      "sampler_id": "t3-sampler-v1",
+      "softmax_dtype": "float32",
+      "temperature": 1.0,
+      "top_k": null,
+      "top_p": 1.0,
+      "vocab_rows": 151936
+    },
+    "limited": false,
+    "limits": {
+      "limit_prompts_math": null,
+      "limit_prompts_short": null,
+      "limit_quota_math": null,
+      "limit_quota_short": null,
+      "limit_updates": null
+    },
+    "method": "on_policy",
+    "n_prompts": {
+      "math": 500,
+      "short": 300
+    },
+    "n_updates_full": 157,
+    "out": "results/task3/train/on_policy_6305",
+    "quota": {
+      "math": 30000,
+      "short": 10000
+    },
+    "rollout_seed_rule": "sha256('t3-rollout|<seed>|<presentation index>') first 15 hex digits",
+    "run_name": "on_policy_6305",
+    "sampler_id": "t3-sampler-v1",
+    "schedule_seed": 6305,
+    "seed": 6305,
+    "settings": {
+      "caps": {
+        "math": 192,
+        "short": 32
+      },
+      "clip_global_norm": 1.0,
+      "distill_id": "t3-distill-v1",
+      "grad_scaler": {
+        "backoff_factor": 0.5,
+        "growth_factor": 2.0,
+        "growth_interval": 2000,
+        "init_scale": 65536.0
+      },
+      "lora": {
+        "bias": "none",
+        "lora_alpha": 16,
+        "lora_dropout": 0.0,
+        "r": 8,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "task_type": "CAUSAL_LM"
+      },
+      "loss": "forward KL(p_teacher || q_student) over all 151,936 rows at every scored response position; summed per update and divided by that update's scored positions",
+      "microbatch": 1,
+      "optimizer": {
+        "lr": 0.0003,
+        "name": "AdamW",
+        "schedule": "constant (protocol AM1)",
+        "weight_decay": 0.01
+      },
+      "precision": "FP16 frozen backbones, FP32 LoRA adapters and AdamW states, FP16 autocast on CUDA, dynamic gradient scaling, unscale before clipping",
+      "quota": {
+        "math": 30000,
+        "short": 10000
+      },
+      "teacher_logprobs": "fp32 log_softmax over all rows, response positions only",
+      "update_positions": 256
+    },
+    "student_path": "model_draft",
+    "teacher_path": "model_target",
+    "update_sizes": [
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      256,
+      64
+    ]
+  },
+  "elapsed_wall_s": 2036.0733159079996,
+  "end_time": "2026-11-28T17:17:29.698682+00:00",
+  "heldout_guard": {
+    "hash_list": "/kaggle/working/atml-pa4/task3/heldout_hashes.json.gz",
+    "hash_list_sha256": "92e3b5c461f907269a8eb679c06b9ad08266bbc167c4684380403e1c76f5d624",
+    "heldout_file_opens": [],
+    "heldout_id": "t3-heldout-hash-v1",
+    "items_checked": 800,
+    "n_listed_prompts": 120,
+    "watched_dirs": [
+      "/kaggle/working/atml-pa4/results/task3/banks"
+    ],
+    "watched_files": [
+      "/kaggle/working/atml-pa4/external/atml-pa4-datasets/data/public_locked/gsm8k_test_locked.jsonl.gz",
+      "/kaggle/working/atml-pa4/external/atml-pa4-datasets/data/public_manifests/gsm8k_test_ids.jsonl",
+      "/kaggle/working/atml-pa4/external/atml-pa4-datasets/data/short_form/short_test.jsonl"
+    ]
+  },
+  "lora": {
+    "adapter_dtype": "torch.float32",
+    "trainable_parameters": 1081344
+  },
+  "meta": {
+    "cuda_available": true,
+    "device_count": 1,
+    "device_names": [
+      "Tesla T4"
+    ],
+    "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+    "git_dirty": false,
+    "hostname": "081ab085eb75",
+    "mps_available": false,
+    "package_versions": {
+      "accelerate": "1.16.0",
+      "datasets": "4.8.5",
+      "huggingface_hub": "0.36.2",
+      "lm_eval": "0.4.13",
+      "matplotlib": "3.10.0",
+      "numpy": "2.4.6",
+      "peft": "0.22.0",
+      "safetensors": "0.8.0",
+      "scipy": "1.16.3",
+      "tokenizers": "0.22.2",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.1"
+    },
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python_version": "3.13.16",
+    "torch_cuda_build": "13.0",
+    "torch_cudnn_build": 92700,
+    "torch_version": "2.11.0+cu130"
+  },
+  "model_revisions": {
+    "student_backbone": {
+      "dtype": "float16",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "source": "hub",
+      "vocab_size": 151936
+    },
+    "teacher": {
+      "dtype": "float16",
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "source": "hub",
+      "vocab_size": 151936
+    }
+  },
+  "peak_gpu_memory_bytes": 5230265344,
+  "peak_vram_allocated_bytes": {
+    "0": 5230265344
+  },
+  "peak_vram_reserved_bytes": {
+    "0": 6222249984
+  },
+  "presentations_file": {
+    "content_sha256": "98808b31ae2d599328717df4a4c5d6d24bec1e876a3b39a257d4e7990a010b33",
+    "path": "presentations.jsonl.gz"
+  },
+  "progress": {
+    "presentations": 849,
+    "skipped_updates": [],
+    "updates_done": 157
+  },
+  "start_time": "2026-11-28T16:43:33.681776+00:00",
+  "status": "ok",
+  "summary": {
+    "assigned_by_category": {
+      "math": 30000,
+      "short": 10000
+    },
+    "final_scale": 65536.0,
+    "n_presentations": 849,
+    "n_updates": 157,
+    "presentations_by_category": {
+      "math": 163,
+      "short": 686
+    },
+    "response_tokens_by_category": {
+      "math": 30103,
+      "short": 10028
+    },
+    "scored_by_category": {
+      "math": 30000,
+      "short": 10000
+    },
+    "scored_total": 40000,
+    "skipped_updates": [],
+    "terminations": {
+      "math_cap": 133,
+      "math_eos": 30,
+      "short_cap": 169,
+      "short_eos": 517
+    },
+    "truncated_presentations": [
+      846,
+      848
+    ],
+    "unconsumed_presentations": [],
+    "wrap_arounds": 0
+  },
+  "timing": {
+    "adapter_save_s": 0.08470620600019174,
+    "forward_backward_s": 139.5978744389995,
+    "load_s": 13.377136954999969,
+    "mean_update_wall_s": 12.871553907866264,
+    "optimizer_step_s": 1.0336587530036923,
+    "student_rollout_s": 1830.3998618919832,
+    "teacher_scoring_s": 42.13804566901217,
+    "train_loop_s": 2022.2948203530004
+  },
+  "updated_time": "2026-11-28T17:17:29.699448+00:00",
+  "updates": [
+    {
+      "clip_norm": 0.9052581191062927,
+      "cumulative_scored": 256,
+      "cumulative_scored_by_category": {
+        "math": 186,
+        "short": 70
+      },
+      "fwd_bwd_s": 0.9629565440000079,
+      "kl_mean_by_category": {
+        "math": 0.06492625577475435,
+        "short": 0.40452186885688984
+      },
+      "loss": 0.15778443122690078,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 186,
+        "short": 70
+      },
+      "presentations_started": 7,
+      "rollout_s": 19.815353508000044,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.06605073900027492,
+      "teacher_s": 0.3740943740003786,
+      "update": 1,
+      "wall_s": 21.287890214000072
+    },
+    {
+      "clip_norm": 1.2122530937194824,
+      "cumulative_scored": 512,
+      "cumulative_scored_by_category": {
+        "math": 388,
+        "short": 124
+      },
+      "fwd_bwd_s": 0.9650279479992605,
+      "kl_mean_by_category": {
+        "math": 0.08562875089078846,
+        "short": 0.6689510782490726
+      },
+      "loss": 0.20867330431792652,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 202,
+        "short": 54
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.244462967000345,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005935089000104199,
+      "teacher_s": 0.2760415320003631,
+      "update": 2,
+      "wall_s": 12.548122476000117
+    },
+    {
+      "clip_norm": 0.8746550679206848,
+      "cumulative_scored": 768,
+      "cumulative_scored_by_category": {
+        "math": 575,
+        "short": 193
+      },
+      "fwd_bwd_s": 1.0717231670005276,
+      "kl_mean_by_category": {
+        "math": 0.02490478849666004,
+        "short": 0.43266910870653996
+      },
+      "loss": 0.13481001542822924,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 187,
+        "short": 69
+      },
+      "presentations_started": 7,
+      "rollout_s": 9.177019875000497,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006207504999565572,
+      "teacher_s": 0.3117320550009026,
+      "update": 3,
+      "wall_s": 10.625449972999832
+    },
+    {
+      "clip_norm": 1.311111569404602,
+      "cumulative_scored": 1024,
+      "cumulative_scored_by_category": {
+        "math": 776,
+        "short": 248
+      },
+      "fwd_bwd_s": 0.8117645110005469,
+      "kl_mean_by_category": {
+        "math": 0.19600215361486026,
+        "short": 0.46105102077126503
+      },
+      "loss": 0.2529462461679941,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 201,
+        "short": 55
+      },
+      "presentations_started": 5,
+      "rollout_s": 9.72875642200006,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00868685799969171,
+      "teacher_s": 0.23445428500008347,
+      "update": 4,
+      "wall_s": 10.825336022000101
+    },
+    {
+      "clip_norm": 0.9646859765052795,
+      "cumulative_scored": 1280,
+      "cumulative_scored_by_category": {
+        "math": 966,
+        "short": 314
+      },
+      "fwd_bwd_s": 1.218694224999581,
+      "kl_mean_by_category": {
+        "math": 0.11736571161370528,
+        "short": 0.29619102862974006
+      },
+      "loss": 0.16346911365690175,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 8,
+      "rollout_s": 11.268321993000427,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0054791239999758545,
+      "teacher_s": 0.38184566500012807,
+      "update": 5,
+      "wall_s": 12.942155243000343
+    },
+    {
+      "clip_norm": 1.0663094520568848,
+      "cumulative_scored": 1536,
+      "cumulative_scored_by_category": {
+        "math": 1162,
+        "short": 374
+      },
+      "fwd_bwd_s": 0.9354212520001965,
+      "kl_mean_by_category": {
+        "math": 0.25705801710790516,
+        "short": 0.3934557872824371
+      },
+      "loss": 0.2890262444925611,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 196,
+        "short": 60
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.204235854000672,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0056569280000076105,
+      "teacher_s": 0.29022054899996874,
+      "update": 6,
+      "wall_s": 12.487112590999914
+    },
+    {
+      "clip_norm": 0.46922075748443604,
+      "cumulative_scored": 1792,
+      "cumulative_scored_by_category": {
+        "math": 1373,
+        "short": 419
+      },
+      "fwd_bwd_s": 0.5716066099998898,
+      "kl_mean_by_category": {
+        "math": 0.15820966512671014,
+        "short": 0.2544758849673801
+      },
+      "loss": 0.1751314615830779,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 211,
+        "short": 45
+      },
+      "presentations_started": 3,
+      "rollout_s": 10.208341802000177,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005477049000091938,
+      "teacher_s": 0.1452008979999846,
+      "update": 7,
+      "wall_s": 10.960204538000198
+    },
+    {
+      "clip_norm": 1.0512325763702393,
+      "cumulative_scored": 2048,
+      "cumulative_scored_by_category": {
+        "math": 1576,
+        "short": 472
+      },
+      "fwd_bwd_s": 0.86940556799982,
+      "kl_mean_by_category": {
+        "math": 0.2080244595194098,
+        "short": 0.4110790013142352
+      },
+      "loss": 0.2500630951253697,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 203,
+        "short": 53
+      },
+      "presentations_started": 5,
+      "rollout_s": 10.805871814000056,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00572347399975115,
+      "teacher_s": 0.2451888950004104,
+      "update": 8,
+      "wall_s": 11.970060688999638
+    },
+    {
+      "clip_norm": 0.6334988474845886,
+      "cumulative_scored": 2304,
+      "cumulative_scored_by_category": {
+        "math": 1758,
+        "short": 546
+      },
+      "fwd_bwd_s": 1.2056640130008418,
+      "kl_mean_by_category": {
+        "math": 0.16850087406871084,
+        "short": 0.23127084245552887
+      },
+      "loss": 0.18664531805552542,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 182,
+        "short": 74
+      },
+      "presentations_started": 8,
+      "rollout_s": 12.03566768499968,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005654172000049584,
+      "teacher_s": 0.36577986000020246,
+      "update": 9,
+      "wall_s": 13.68164043600018
+    },
+    {
+      "clip_norm": 0.5883163809776306,
+      "cumulative_scored": 2560,
+      "cumulative_scored_by_category": {
+        "math": 1942,
+        "short": 618
+      },
+      "fwd_bwd_s": 1.0748720259994116,
+      "kl_mean_by_category": {
+        "math": 0.12281269742094952,
+        "short": 0.2878195167674373
+      },
+      "loss": 0.1692208653621492,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 184,
+        "short": 72
+      },
+      "presentations_started": 7,
+      "rollout_s": 11.847805552999489,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005996791999677953,
+      "teacher_s": 0.319251410000561,
+      "update": 10,
+      "wall_s": 13.307220084999699
+    },
+    {
+      "clip_norm": 0.7940248250961304,
+      "cumulative_scored": 2816,
+      "cumulative_scored_by_category": {
+        "math": 2123,
+        "short": 693
+      },
+      "fwd_bwd_s": 0.9426041479996456,
+      "kl_mean_by_category": {
+        "math": 0.26406018378326246,
+        "short": 0.364687273701032
+      },
+      "loss": 0.293540776532609,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 181,
+        "short": 75
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.931269090999194,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005616137999822968,
+      "teacher_s": 0.2762885520000964,
+      "update": 11,
+      "wall_s": 13.206197935999626
+    },
+    {
+      "clip_norm": 0.6861361861228943,
+      "cumulative_scored": 3072,
+      "cumulative_scored_by_category": {
+        "math": 2343,
+        "short": 729
+      },
+      "fwd_bwd_s": 0.6674102609999863,
+      "kl_mean_by_category": {
+        "math": 0.29198747114701706,
+        "short": 0.31600559337271583
+      },
+      "loss": 0.29536501958500594,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 220,
+        "short": 36
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.137691650999841,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005836439000177052,
+      "teacher_s": 0.19026559600024484,
+      "update": 12,
+      "wall_s": 11.035149852000359
+    },
+    {
+      "clip_norm": 1.1772087812423706,
+      "cumulative_scored": 3328,
+      "cumulative_scored_by_category": {
+        "math": 2519,
+        "short": 809
+      },
+      "fwd_bwd_s": 1.0991161789993384,
+      "kl_mean_by_category": {
+        "math": 0.2809946211901578,
+        "short": 0.4445738438516855
+      },
+      "loss": 0.3321131282718852,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 176,
+        "short": 80
+      },
+      "presentations_started": 7,
+      "rollout_s": 12.452623644999676,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005679759000031481,
+      "teacher_s": 0.3298270800005412,
+      "update": 13,
+      "wall_s": 13.95020847800015
+    },
+    {
+      "clip_norm": 0.7240832448005676,
+      "cumulative_scored": 3584,
+      "cumulative_scored_by_category": {
+        "math": 2707,
+        "short": 877
+      },
+      "fwd_bwd_s": 0.8144378560000405,
+      "kl_mean_by_category": {
+        "math": 0.20071283299872217,
+        "short": 0.44564530061667457
+      },
+      "loss": 0.26577301970974077,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 188,
+        "short": 68
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.666642624000815,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005546578999656049,
+      "teacher_s": 0.24713492300043072,
+      "update": 14,
+      "wall_s": 12.776424261999637
+    },
+    {
+      "clip_norm": 0.886359691619873,
+      "cumulative_scored": 3840,
+      "cumulative_scored_by_category": {
+        "math": 2903,
+        "short": 937
+      },
+      "fwd_bwd_s": 0.6905170100008036,
+      "kl_mean_by_category": {
+        "math": 0.34527948924473356,
+        "short": 0.28041556278864543
+      },
+      "loss": 0.3300770064815879,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 196,
+        "short": 60
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.457161948999783,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005591922999883536,
+      "teacher_s": 0.23296675999927174,
+      "update": 15,
+      "wall_s": 12.421596298000168
+    },
+    {
+      "clip_norm": 0.6125311255455017,
+      "cumulative_scored": 4096,
+      "cumulative_scored_by_category": {
+        "math": 3101,
+        "short": 995
+      },
+      "fwd_bwd_s": 0.6703528410002946,
+      "kl_mean_by_category": {
+        "math": 0.1480760911498407,
+        "short": 0.3579372188140606
+      },
+      "loss": 0.19562275288626552,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 198,
+        "short": 58
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.256360342999415,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00573608000013337,
+      "teacher_s": 0.20746810900027413,
+      "update": 16,
+      "wall_s": 12.174598410000272
+    },
+    {
+      "clip_norm": 0.5795853734016418,
+      "cumulative_scored": 4352,
+      "cumulative_scored_by_category": {
+        "math": 3283,
+        "short": 1069
+      },
+      "fwd_bwd_s": 1.3464302229995155,
+      "kl_mean_by_category": {
+        "math": 0.08737972804478236,
+        "short": 0.22002231077970685
+      },
+      "loss": 0.12572172461659648,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 182,
+        "short": 74
+      },
+      "presentations_started": 9,
+      "rollout_s": 12.304008652000448,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005583836999903724,
+      "teacher_s": 0.41772167999988596,
+      "update": 17,
+      "wall_s": 14.150146546000087
+    },
+    {
+      "clip_norm": 0.8706448674201965,
+      "cumulative_scored": 4608,
+      "cumulative_scored_by_category": {
+        "math": 3496,
+        "short": 1112
+      },
+      "fwd_bwd_s": 0.8306099039996298,
+      "kl_mean_by_category": {
+        "math": 0.1425190805829187,
+        "short": 0.48494642834330715
+      },
+      "loss": 0.20003617415204644,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 213,
+        "short": 43
+      },
+      "presentations_started": 5,
+      "rollout_s": 10.570773048999854,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005662255000061123,
+      "teacher_s": 0.2492894570000317,
+      "update": 18,
+      "wall_s": 11.699057919999632
+    },
+    {
+      "clip_norm": 0.8784795999526978,
+      "cumulative_scored": 4864,
+      "cumulative_scored_by_category": {
+        "math": 3680,
+        "short": 1184
+      },
+      "fwd_bwd_s": 0.9862220710001566,
+      "kl_mean_by_category": {
+        "math": 0.4018135692762292,
+        "short": 0.18543412246637875
+      },
+      "loss": 0.34095684986095876,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 184,
+        "short": 72
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.990534445000321,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00599618600017493,
+      "teacher_s": 0.31471721200068714,
+      "update": 19,
+      "wall_s": 13.348031385000013
+    },
+    {
+      "clip_norm": 0.6443232297897339,
+      "cumulative_scored": 5120,
+      "cumulative_scored_by_category": {
+        "math": 3851,
+        "short": 1269
+      },
+      "fwd_bwd_s": 0.8361953330004326,
+      "kl_mean_by_category": {
+        "math": 0.2729611145822625,
+        "short": 0.275971019969267
+      },
+      "loss": 0.27396049723029137,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 171,
+        "short": 85
+      },
+      "presentations_started": 5,
+      "rollout_s": 12.65124783300007,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0060622699998020835,
+      "teacher_s": 0.25309553200031587,
+      "update": 20,
+      "wall_s": 13.790480164999735
+    },
+    {
+      "clip_norm": 0.5903283953666687,
+      "cumulative_scored": 5376,
+      "cumulative_scored_by_category": {
+        "math": 4065,
+        "short": 1311
+      },
+      "fwd_bwd_s": 0.553680092999457,
+      "kl_mean_by_category": {
+        "math": 0.2070446014404297,
+        "short": 0.28745857023057486
+      },
+      "loss": 0.22023751819506288,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 214,
+        "short": 42
+      },
+      "presentations_started": 3,
+      "rollout_s": 10.949211025000295,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005911036000270542,
+      "teacher_s": 0.17111846599982528,
+      "update": 21,
+      "wall_s": 11.706059359999927
+    },
+    {
+      "clip_norm": 0.6678131818771362,
+      "cumulative_scored": 5632,
+      "cumulative_scored_by_category": {
+        "math": 4255,
+        "short": 1377
+      },
+      "fwd_bwd_s": 0.6850619100000586,
+      "kl_mean_by_category": {
+        "math": 0.22856107511018453,
+        "short": 0.39371600673731527
+      },
+      "loss": 0.27114008092030417,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.769846363999932,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005857695000031526,
+      "teacher_s": 0.21269840099921566,
+      "update": 22,
+      "wall_s": 12.707252514000174
+    },
+    {
+      "clip_norm": 0.6062910556793213,
+      "cumulative_scored": 5888,
+      "cumulative_scored_by_category": {
+        "math": 4427,
+        "short": 1461
+      },
+      "fwd_bwd_s": 0.8289406899993992,
+      "kl_mean_by_category": {
+        "math": 0.21288379957509596,
+        "short": 0.2844484874180385
+      },
+      "loss": 0.23636596277356148,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 172,
+        "short": 84
+      },
+      "presentations_started": 5,
+      "rollout_s": 12.497704414999589,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005997794999984762,
+      "teacher_s": 0.25556922200030385,
+      "update": 23,
+      "wall_s": 13.631702829000005
+    },
+    {
+      "clip_norm": 0.6820641160011292,
+      "cumulative_scored": 6144,
+      "cumulative_scored_by_category": {
+        "math": 4617,
+        "short": 1527
+      },
+      "fwd_bwd_s": 0.6861893810000765,
+      "kl_mean_by_category": {
+        "math": 0.12382791418778269,
+        "short": 0.5280397057984815
+      },
+      "loss": 0.22803876671241596,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.759246281000287,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0062340819999917585,
+      "teacher_s": 0.20833709900080066,
+      "update": 24,
+      "wall_s": 12.693919151000046
+    },
+    {
+      "clip_norm": 0.44254112243652344,
+      "cumulative_scored": 6400,
+      "cumulative_scored_by_category": {
+        "math": 4839,
+        "short": 1561
+      },
+      "fwd_bwd_s": 0.578940397000224,
+      "kl_mean_by_category": {
+        "math": 0.06836379970516171,
+        "short": 0.36302048104869966
+      },
+      "loss": 0.10749789019610034,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 222,
+        "short": 34
+      },
+      "presentations_started": 3,
+      "rollout_s": 10.30963540699986,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0063671530001556675,
+      "teacher_s": 0.16979817099991124,
+      "update": 25,
+      "wall_s": 11.092568136999944
+    },
+    {
+      "clip_norm": 0.704653263092041,
+      "cumulative_scored": 6656,
+      "cumulative_scored_by_category": {
+        "math": 5031,
+        "short": 1625
+      },
+      "fwd_bwd_s": 0.5521493770002053,
+      "kl_mean_by_category": {
+        "math": 0.12411438922087352,
+        "short": 0.386297270655632
+      },
+      "loss": 0.18966010957956314,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.734322156999497,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0061502950002250145,
+      "teacher_s": 0.17010828400043465,
+      "update": 26,
+      "wall_s": 12.488585686000079
+    },
+    {
+      "clip_norm": 0.5812427997589111,
+      "cumulative_scored": 6912,
+      "cumulative_scored_by_category": {
+        "math": 5223,
+        "short": 1689
+      },
+      "fwd_bwd_s": 0.5522892260000845,
+      "kl_mean_by_category": {
+        "math": 0.0778243641058604,
+        "short": 0.40302814543247223
+      },
+      "loss": 0.15912530943751335,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.596443420000014,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005882929000108561,
+      "teacher_s": 0.16575322300013795,
+      "update": 27,
+      "wall_s": 12.3470273490002
+    },
+    {
+      "clip_norm": 0.5927162170410156,
+      "cumulative_scored": 7168,
+      "cumulative_scored_by_category": {
+        "math": 5416,
+        "short": 1752
+      },
+      "fwd_bwd_s": 0.6831244550003248,
+      "kl_mean_by_category": {
+        "math": 0.19865216201393252,
+        "short": 0.10794149883209712
+      },
+      "loss": 0.17632883474652772,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 193,
+        "short": 63
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.676780661000066,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005687418999968941,
+      "teacher_s": 0.2080435889997716,
+      "update": 28,
+      "wall_s": 12.608394065000084
+    },
+    {
+      "clip_norm": 0.6185619235038757,
+      "cumulative_scored": 7424,
+      "cumulative_scored_by_category": {
+        "math": 5606,
+        "short": 1818
+      },
+      "fwd_bwd_s": 0.6961094260004757,
+      "kl_mean_by_category": {
+        "math": 0.22391294680143659,
+        "short": 0.30224875499014603
+      },
+      "loss": 0.24410889735008823,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.42012015499995,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005771859000105906,
+      "teacher_s": 0.20503410700030145,
+      "update": 29,
+      "wall_s": 12.362227656999949
+    },
+    {
+      "clip_norm": 0.7782146334648132,
+      "cumulative_scored": 7680,
+      "cumulative_scored_by_category": {
+        "math": 5793,
+        "short": 1887
+      },
+      "fwd_bwd_s": 0.6799671239991767,
+      "kl_mean_by_category": {
+        "math": 0.1686854438985733,
+        "short": 0.29492448378300323
+      },
+      "loss": 0.20271081011742353,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 187,
+        "short": 69
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.662834122999811,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005523114999959944,
+      "teacher_s": 0.19252609800059872,
+      "update": 30,
+      "wall_s": 12.5748052189997
+    },
+    {
+      "clip_norm": 0.6322423219680786,
+      "cumulative_scored": 7936,
+      "cumulative_scored_by_category": {
+        "math": 5974,
+        "short": 1962
+      },
+      "fwd_bwd_s": 0.6689809390004484,
+      "kl_mean_by_category": {
+        "math": 0.11942953694591206,
+        "short": 0.33735278367996213
+      },
+      "loss": 0.1832742381375283,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 181,
+        "short": 75
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.860886296999979,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006141280000065308,
+      "teacher_s": 0.20520893999946566,
+      "update": 31,
+      "wall_s": 12.774988439000026
+    },
+    {
+      "clip_norm": 0.5546099543571472,
+      "cumulative_scored": 8192,
+      "cumulative_scored_by_category": {
+        "math": 6155,
+        "short": 2037
+      },
+      "fwd_bwd_s": 0.9596420290004062,
+      "kl_mean_by_category": {
+        "math": 0.2768311052691212,
+        "short": 0.2659680167833964
+      },
+      "loss": 0.273648559814319,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 181,
+        "short": 75
+      },
+      "presentations_started": 6,
+      "rollout_s": 12.045070281999415,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0060936840000067605,
+      "teacher_s": 0.29398701399941274,
+      "update": 32,
+      "wall_s": 13.3571584299998
+    },
+    {
+      "clip_norm": 0.7083701491355896,
+      "cumulative_scored": 8448,
+      "cumulative_scored_by_category": {
+        "math": 6374,
+        "short": 2074
+      },
+      "fwd_bwd_s": 1.4817712820008637,
+      "kl_mean_by_category": {
+        "math": 0.3246079362146386,
+        "short": 0.07045614248695406
+      },
+      "loss": 0.2878750597774342,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 219,
+        "short": 37
+      },
+      "presentations_started": 9,
+      "rollout_s": 10.860992141000224,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006541193999964889,
+      "teacher_s": 0.42120785299948693,
+      "update": 33,
+      "wall_s": 12.855493266999929
+    },
+    {
+      "clip_norm": 0.9261484146118164,
+      "cumulative_scored": 8704,
+      "cumulative_scored_by_category": {
+        "math": 6560,
+        "short": 2144
+      },
+      "fwd_bwd_s": 0.6831410500003585,
+      "kl_mean_by_category": {
+        "math": 0.23246218568535262,
+        "short": 0.19444670677185058
+      },
+      "loss": 0.2220673281699419,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 186,
+        "short": 70
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.724611468999683,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005808361000163131,
+      "teacher_s": 0.1951956840002822,
+      "update": 34,
+      "wall_s": 11.643678757000089
+    },
+    {
+      "clip_norm": 0.6738898158073425,
+      "cumulative_scored": 8960,
+      "cumulative_scored_by_category": {
+        "math": 6719,
+        "short": 2241
+      },
+      "fwd_bwd_s": 1.0110580479999953,
+      "kl_mean_by_category": {
+        "math": 0.14149891430476927,
+        "short": 0.2789464254969174
+      },
+      "loss": 0.19357863534241915,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 159,
+        "short": 97
+      },
+      "presentations_started": 6,
+      "rollout_s": 15.993295895000301,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.008890780999990966,
+      "teacher_s": 0.28517377799971655,
+      "update": 35,
+      "wall_s": 17.35291462899977
+    },
+    {
+      "clip_norm": 0.434197336435318,
+      "cumulative_scored": 9216,
+      "cumulative_scored_by_category": {
+        "math": 6911,
+        "short": 2305
+      },
+      "fwd_bwd_s": 1.140950255000007,
+      "kl_mean_by_category": {
+        "math": 0.054665540655454,
+        "short": 0.21002877043792978
+      },
+      "loss": 0.09350634810107294,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 7,
+      "rollout_s": 11.901338096999552,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.009507826000117348,
+      "teacher_s": 0.33389254900021115,
+      "update": 36,
+      "wall_s": 13.458558981000351
+    },
+    {
+      "clip_norm": 0.6171294450759888,
+      "cumulative_scored": 9472,
+      "cumulative_scored_by_category": {
+        "math": 7125,
+        "short": 2347
+      },
+      "fwd_bwd_s": 0.5850879549998353,
+      "kl_mean_by_category": {
+        "math": 0.09358702196139042,
+        "short": 0.1866225628625779
+      },
+      "loss": 0.10885066539049149,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 214,
+        "short": 42
+      },
+      "presentations_started": 3,
+      "rollout_s": 10.55279859400025,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.009315267999681964,
+      "teacher_s": 0.16647584199972698,
+      "update": 37,
+      "wall_s": 11.3479764839999
+    },
+    {
+      "clip_norm": 0.5739188194274902,
+      "cumulative_scored": 9728,
+      "cumulative_scored_by_category": {
+        "math": 7316,
+        "short": 2412
+      },
+      "fwd_bwd_s": 0.819158370999503,
+      "kl_mean_by_category": {
+        "math": 0.13893311185986584,
+        "short": 0.3704880169664438
+      },
+      "loss": 0.1977263494845829,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 191,
+        "short": 65
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.697605010999723,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0057539049998922565,
+      "teacher_s": 0.24692476700010957,
+      "update": 38,
+      "wall_s": 12.814234616000249
+    },
+    {
+      "clip_norm": 0.8169967532157898,
+      "cumulative_scored": 9984,
+      "cumulative_scored_by_category": {
+        "math": 7492,
+        "short": 2492
+      },
+      "fwd_bwd_s": 0.9586458119997587,
+      "kl_mean_by_category": {
+        "math": 0.2106372659856623,
+        "short": 0.2696017087902874
+      },
+      "loss": 0.22906365436210763,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 176,
+        "short": 80
+      },
+      "presentations_started": 6,
+      "rollout_s": 12.422944022000593,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006235735999780445,
+      "teacher_s": 0.28342496600043887,
+      "update": 39,
+      "wall_s": 13.723403523999878
+    },
+    {
+      "clip_norm": 0.5109453797340393,
+      "cumulative_scored": 10240,
+      "cumulative_scored_by_category": {
+        "math": 7683,
+        "short": 2557
+      },
+      "fwd_bwd_s": 0.9503892879997693,
+      "kl_mean_by_category": {
+        "math": 0.13673023403627085,
+        "short": 0.16124306558989562
+      },
+      "loss": 0.1429541951729334,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 191,
+        "short": 65
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.50253604799991,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006044368999937433,
+      "teacher_s": 0.28659407300074236,
+      "update": 40,
+      "wall_s": 12.795899278999968
+    },
+    {
+      "clip_norm": 0.475796103477478,
+      "cumulative_scored": 10496,
+      "cumulative_scored_by_category": {
+        "math": 7873,
+        "short": 2623
+      },
+      "fwd_bwd_s": 0.684479626000666,
+      "kl_mean_by_category": {
+        "math": 0.13969552893387643,
+        "short": 0.1856200025332245
+      },
+      "loss": 0.15153543228370836,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.75388004100023,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005694359000244731,
+      "teacher_s": 0.20967152599951078,
+      "update": 41,
+      "wall_s": 12.688300444000106
+    },
+    {
+      "clip_norm": 0.6463286876678467,
+      "cumulative_scored": 10752,
+      "cumulative_scored_by_category": {
+        "math": 8083,
+        "short": 2669
+      },
+      "fwd_bwd_s": 0.9580440209997505,
+      "kl_mean_by_category": {
+        "math": 0.19602096194312685,
+        "short": 0.05784650098370469
+      },
+      "loss": 0.1711927384894807,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 210,
+        "short": 46
+      },
+      "presentations_started": 6,
+      "rollout_s": 10.818531365999661,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006163486999867018,
+      "teacher_s": 0.291895325999576,
+      "update": 42,
+      "wall_s": 12.125233824000134
+    },
+    {
+      "clip_norm": 0.49541157484054565,
+      "cumulative_scored": 11008,
+      "cumulative_scored_by_category": {
+        "math": 8275,
+        "short": 2733
+      },
+      "fwd_bwd_s": 0.6060062229998948,
+      "kl_mean_by_category": {
+        "math": 0.16368895024061203,
+        "short": 0.11423331499099731
+      },
+      "loss": 0.15132504142820835,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.179145811000126,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0063239559999601624,
+      "teacher_s": 0.16416557700040357,
+      "update": 43,
+      "wall_s": 11.986714004000078
+    },
+    {
+      "clip_norm": 0.8048832416534424,
+      "cumulative_scored": 11264,
+      "cumulative_scored_by_category": {
+        "math": 8445,
+        "short": 2819
+      },
+      "fwd_bwd_s": 0.6828811809996296,
+      "kl_mean_by_category": {
+        "math": 0.2540240343879251,
+        "short": 0.35674909658210224
+      },
+      "loss": 0.28853323496878147,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 170,
+        "short": 86
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.102221902000565,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005733937000059086,
+      "teacher_s": 0.19416930400029742,
+      "update": 44,
+      "wall_s": 11.02022890399985
+    },
+    {
+      "clip_norm": 0.6123818159103394,
+      "cumulative_scored": 11520,
+      "cumulative_scored_by_category": {
+        "math": 8654,
+        "short": 2866
+      },
+      "fwd_bwd_s": 0.7327874620004877,
+      "kl_mean_by_category": {
+        "math": 0.17779623150255122,
+        "short": 0.29922357383877674
+      },
+      "loss": 0.20008953263459262,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 209,
+        "short": 47
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.957605063999836,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005879406000076415,
+      "teacher_s": 0.20769648499981486,
+      "update": 45,
+      "wall_s": 11.949267765000059
+    },
+    {
+      "clip_norm": 0.6468195915222168,
+      "cumulative_scored": 11776,
+      "cumulative_scored_by_category": {
+        "math": 8847,
+        "short": 2929
+      },
+      "fwd_bwd_s": 0.6880127840004207,
+      "kl_mean_by_category": {
+        "math": 0.2456936317404317,
+        "short": 0.3037910779849404
+      },
+      "loss": 0.2599910501521663,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 193,
+        "short": 63
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.371577973000058,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005645275000006222,
+      "teacher_s": 0.20790855899940652,
+      "update": 46,
+      "wall_s": 12.308493234000252
+    },
+    {
+      "clip_norm": 0.4365924000740051,
+      "cumulative_scored": 12032,
+      "cumulative_scored_by_category": {
+        "math": 9036,
+        "short": 2996
+      },
+      "fwd_bwd_s": 0.8156429070004378,
+      "kl_mean_by_category": {
+        "math": 0.10996214296451952,
+        "short": 0.1814718525022713
+      },
+      "loss": 0.128677574757603,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 189,
+        "short": 67
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.663175523000064,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005853279999882943,
+      "teacher_s": 0.25033248400040975,
+      "update": 47,
+      "wall_s": 12.778579624000031
+    },
+    {
+      "clip_norm": 0.49260303378105164,
+      "cumulative_scored": 12288,
+      "cumulative_scored_by_category": {
+        "math": 9238,
+        "short": 3050
+      },
+      "fwd_bwd_s": 1.2486764840000433,
+      "kl_mean_by_category": {
+        "math": 0.05453905020609941,
+        "short": 0.08221939093157372
+      },
+      "loss": 0.06037787207787915,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 202,
+        "short": 54
+      },
+      "presentations_started": 8,
+      "rollout_s": 11.361040782000146,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005881728999611369,
+      "teacher_s": 0.3962850459993206,
+      "update": 48,
+      "wall_s": 13.085250525999982
+    },
+    {
+      "clip_norm": 0.46956318616867065,
+      "cumulative_scored": 12544,
+      "cumulative_scored_by_category": {
+        "math": 9443,
+        "short": 3101
+      },
+      "fwd_bwd_s": 0.830800521999663,
+      "kl_mean_by_category": {
+        "math": 0.08501232426340986,
+        "short": 0.19174929943812244
+      },
+      "loss": 0.10627633103649714,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 205,
+        "short": 51
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.063444691999848,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005734640999889962,
+      "teacher_s": 0.2578993769993758,
+      "update": 49,
+      "wall_s": 12.200952981999762
+    },
+    {
+      "clip_norm": 0.4450278878211975,
+      "cumulative_scored": 12800,
+      "cumulative_scored_by_category": {
+        "math": 9637,
+        "short": 3163
+      },
+      "fwd_bwd_s": 0.9588856639993537,
+      "kl_mean_by_category": {
+        "math": 0.09486482561249093,
+        "short": 0.06836296041165629
+      },
+      "loss": 0.0884464051341638,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 194,
+        "short": 62
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.625783720000072,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0057728860001589055,
+      "teacher_s": 0.2953890010003306,
+      "update": 50,
+      "wall_s": 12.937302888999966
+    },
+    {
+      "clip_norm": 1.0825386047363281,
+      "cumulative_scored": 13056,
+      "cumulative_scored_by_category": {
+        "math": 9790,
+        "short": 3266
+      },
+      "fwd_bwd_s": 1.379081891999249,
+      "kl_mean_by_category": {
+        "math": 0.2002999774770799,
+        "short": 0.2168382878044566
+      },
+      "loss": 0.20695406327286037,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 153,
+        "short": 103
+      },
+      "presentations_started": 9,
+      "rollout_s": 18.21586092699954,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006245675000172923,
+      "teacher_s": 0.4384682940003586,
+      "update": 51,
+      "wall_s": 20.11774746400033
+    },
+    {
+      "clip_norm": 0.5615261197090149,
+      "cumulative_scored": 13312,
+      "cumulative_scored_by_category": {
+        "math": 9989,
+        "short": 3323
+      },
+      "fwd_bwd_s": 0.8490729079999255,
+      "kl_mean_by_category": {
+        "math": 0.17583681111359717,
+        "short": 0.11154658046730778
+      },
+      "loss": 0.1615221894462593,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 199,
+        "short": 57
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.203419365000173,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006043978999969113,
+      "teacher_s": 0.27380293800024447,
+      "update": 52,
+      "wall_s": 12.375823424000373
+    },
+    {
+      "clip_norm": 0.4541265368461609,
+      "cumulative_scored": 13568,
+      "cumulative_scored_by_category": {
+        "math": 10179,
+        "short": 3389
+      },
+      "fwd_bwd_s": 1.2397316949995911,
+      "kl_mean_by_category": {
+        "math": 0.06991395699350457,
+        "short": 0.12634151365438645
+      },
+      "loss": 0.08446168644513818,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 8,
+      "rollout_s": 11.794677582999157,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005862981000063883,
+      "teacher_s": 0.37596599000016795,
+      "update": 53,
+      "wall_s": 13.485722999000245
+    },
+    {
+      "clip_norm": 0.6790776252746582,
+      "cumulative_scored": 13824,
+      "cumulative_scored_by_category": {
+        "math": 10367,
+        "short": 3457
+      },
+      "fwd_bwd_s": 0.8477310270000089,
+      "kl_mean_by_category": {
+        "math": 0.18755395995809676,
+        "short": 0.16032771918210476
+      },
+      "loss": 0.1803219897519739,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 188,
+        "short": 68
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.934376354000051,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.007131533000119816,
+      "teacher_s": 0.24183687200002169,
+      "update": 54,
+      "wall_s": 13.074748104000264
+    },
+    {
+      "clip_norm": 0.6383342742919922,
+      "cumulative_scored": 14080,
+      "cumulative_scored_by_category": {
+        "math": 10542,
+        "short": 3538
+      },
+      "fwd_bwd_s": 0.9839987170003042,
+      "kl_mean_by_category": {
+        "math": 0.13888320088386535,
+        "short": 0.16527704508216293
+      },
+      "loss": 0.14723437814973295,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 175,
+        "short": 81
+      },
+      "presentations_started": 6,
+      "rollout_s": 10.562403825999809,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0056991010001183895,
+      "teacher_s": 0.2790245850001156,
+      "update": 55,
+      "wall_s": 11.883358194000266
+    },
+    {
+      "clip_norm": 0.5120734572410583,
+      "cumulative_scored": 14336,
+      "cumulative_scored_by_category": {
+        "math": 10774,
+        "short": 3562
+      },
+      "fwd_bwd_s": 0.5404834089999895,
+      "kl_mean_by_category": {
+        "math": 0.09766436034235461,
+        "short": 0.05204493800799052
+      },
+      "loss": 0.09338753949850798,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 232,
+        "short": 24
+      },
+      "presentations_started": 3,
+      "rollout_s": 9.804200176999984,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0056711029997131845,
+      "teacher_s": 0.16213451300018278,
+      "update": 56,
+      "wall_s": 10.537562425999567
+    },
+    {
+      "clip_norm": 0.6097214818000793,
+      "cumulative_scored": 14592,
+      "cumulative_scored_by_category": {
+        "math": 10958,
+        "short": 3634
+      },
+      "fwd_bwd_s": 0.8419571179997547,
+      "kl_mean_by_category": {
+        "math": 0.24639411594556726,
+        "short": 0.15006264632878205
+      },
+      "loss": 0.21930089011584641,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 184,
+        "short": 72
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.973576935999972,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.009107262000270566,
+      "teacher_s": 0.2556807039995874,
+      "update": 57,
+      "wall_s": 13.123787243000152
+    },
+    {
+      "clip_norm": 0.4930061101913452,
+      "cumulative_scored": 14848,
+      "cumulative_scored_by_category": {
+        "math": 11152,
+        "short": 3696
+      },
+      "fwd_bwd_s": 0.8536962510002013,
+      "kl_mean_by_category": {
+        "math": 0.2714739853573829,
+        "short": 0.2932231241176205
+      },
+      "loss": 0.2767413549008779,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 194,
+        "short": 62
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.536705342000005,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005581000999882235,
+      "teacher_s": 0.2602106949998415,
+      "update": 58,
+      "wall_s": 12.700616975999765
+    },
+    {
+      "clip_norm": 0.4328628480434418,
+      "cumulative_scored": 15104,
+      "cumulative_scored_by_category": {
+        "math": 11335,
+        "short": 3769
+      },
+      "fwd_bwd_s": 0.8026343580004323,
+      "kl_mean_by_category": {
+        "math": 0.10146977992657104,
+        "short": 0.13202213766436055
+      },
+      "loss": 0.11018197568773758,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 183,
+        "short": 73
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.189674246999857,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00564244699990013,
+      "teacher_s": 0.2350215000001299,
+      "update": 59,
+      "wall_s": 12.275670573999832
+    },
+    {
+      "clip_norm": 0.9648707509040833,
+      "cumulative_scored": 15360,
+      "cumulative_scored_by_category": {
+        "math": 11545,
+        "short": 3815
+      },
+      "fwd_bwd_s": 0.6804317320002156,
+      "kl_mean_by_category": {
+        "math": 0.20219621204194568,
+        "short": 0.07114265567582587
+      },
+      "loss": 0.17864752613240853,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 210,
+        "short": 46
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.63808099399921,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005828802999985783,
+      "teacher_s": 0.21019147400011207,
+      "update": 60,
+      "wall_s": 11.568289543999981
+    },
+    {
+      "clip_norm": 0.5425840020179749,
+      "cumulative_scored": 15616,
+      "cumulative_scored_by_category": {
+        "math": 11720,
+        "short": 3896
+      },
+      "fwd_bwd_s": 0.8238234439995722,
+      "kl_mean_by_category": {
+        "math": 0.14082244873046876,
+        "short": 0.11971875031789143
+      },
+      "loss": 0.1341451066546142,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 175,
+        "short": 81
+      },
+      "presentations_started": 5,
+      "rollout_s": 12.262925418000577,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0060651339999822085,
+      "teacher_s": 0.25231566399997973,
+      "update": 61,
+      "wall_s": 13.388394575000348
+    },
+    {
+      "clip_norm": 1.133334994316101,
+      "cumulative_scored": 15872,
+      "cumulative_scored_by_category": {
+        "math": 11908,
+        "short": 3964
+      },
+      "fwd_bwd_s": 0.8249424569999064,
+      "kl_mean_by_category": {
+        "math": 0.23631075595287568,
+        "short": 0.256115538533777
+      },
+      "loss": 0.24157140132592758,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 188,
+        "short": 68
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.852304985000046,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005605158999969717,
+      "teacher_s": 0.256325764000394,
+      "update": 62,
+      "wall_s": 12.983782010999676
+    },
+    {
+      "clip_norm": 0.6219204664230347,
+      "cumulative_scored": 16128,
+      "cumulative_scored_by_category": {
+        "math": 12122,
+        "short": 4006
+      },
+      "fwd_bwd_s": 0.6689650710000024,
+      "kl_mean_by_category": {
+        "math": 0.10089455363906433,
+        "short": 0.19475814039331107
+      },
+      "loss": 0.11629404834093293,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 214,
+        "short": 42
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.516295923000143,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005621448000056262,
+      "teacher_s": 0.20782775399993625,
+      "update": 63,
+      "wall_s": 11.432388086000174
+    },
+    {
+      "clip_norm": 0.5422656536102295,
+      "cumulative_scored": 16384,
+      "cumulative_scored_by_category": {
+        "math": 12312,
+        "short": 4072
+      },
+      "fwd_bwd_s": 0.6751267259996894,
+      "kl_mean_by_category": {
+        "math": 0.06196586458306563,
+        "short": 0.4074166752680233
+      },
+      "loss": 0.15102740171278128,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.50524102000054,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006239129000277899,
+      "teacher_s": 0.19348693199981426,
+      "update": 64,
+      "wall_s": 12.41513532099998
+    },
+    {
+      "clip_norm": 0.5366382002830505,
+      "cumulative_scored": 16640,
+      "cumulative_scored_by_category": {
+        "math": 12489,
+        "short": 4151
+      },
+      "fwd_bwd_s": 1.2211266530002831,
+      "kl_mean_by_category": {
+        "math": 0.07190131332914708,
+        "short": 0.2461600797368756
+      },
+      "loss": 0.12567647952528205,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 177,
+        "short": 79
+      },
+      "presentations_started": 8,
+      "rollout_s": 12.16673936799998,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005763216000104876,
+      "teacher_s": 0.3722269399986544,
+      "update": 65,
+      "wall_s": 13.834060201000284
+    },
+    {
+      "clip_norm": 0.4541311264038086,
+      "cumulative_scored": 16896,
+      "cumulative_scored_by_category": {
+        "math": 12692,
+        "short": 4204
+      },
+      "fwd_bwd_s": 0.6757042339995678,
+      "kl_mean_by_category": {
+        "math": 0.09506786515560056,
+        "short": 0.23294524651653362
+      },
+      "loss": 0.12361279176548123,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 203,
+        "short": 53
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.14353101000006,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005813282999952207,
+      "teacher_s": 0.2110340129997894,
+      "update": 66,
+      "wall_s": 12.069772352999735
+    },
+    {
+      "clip_norm": 0.6233862042427063,
+      "cumulative_scored": 17152,
+      "cumulative_scored_by_category": {
+        "math": 12870,
+        "short": 4282
+      },
+      "fwd_bwd_s": 0.8089052510008514,
+      "kl_mean_by_category": {
+        "math": 0.14854884750387642,
+        "short": 0.3006675695904937
+      },
+      "loss": 0.1948975206396426,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 178,
+        "short": 78
+      },
+      "presentations_started": 5,
+      "rollout_s": 12.03827438999997,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005711208999855444,
+      "teacher_s": 0.24388030899990554,
+      "update": 67,
+      "wall_s": 13.138557048000166
+    },
+    {
+      "clip_norm": 0.6552467942237854,
+      "cumulative_scored": 17408,
+      "cumulative_scored_by_category": {
+        "math": 13071,
+        "short": 4337
+      },
+      "fwd_bwd_s": 1.2051142070004062,
+      "kl_mean_by_category": {
+        "math": 0.21178783113090552,
+        "short": 0.09391972460699352
+      },
+      "loss": 0.1864646051199088,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 201,
+        "short": 55
+      },
+      "presentations_started": 8,
+      "rollout_s": 11.082765928999834,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005808935000004567,
+      "teacher_s": 0.3769547639999473,
+      "update": 68,
+      "wall_s": 12.740902263999942
+    },
+    {
+      "clip_norm": 0.5634293556213379,
+      "cumulative_scored": 17664,
+      "cumulative_scored_by_category": {
+        "math": 13261,
+        "short": 4403
+      },
+      "fwd_bwd_s": 1.3396318760001122,
+      "kl_mean_by_category": {
+        "math": 0.1642105453892758,
+        "short": 0.17922779000505354
+      },
+      "loss": 0.168082178766781,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 9,
+      "rollout_s": 12.252045371998975,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005971826999939367,
+      "teacher_s": 0.4160279530005937,
+      "update": 69,
+      "wall_s": 14.09025499900008
+    },
+    {
+      "clip_norm": 0.5103509426116943,
+      "cumulative_scored": 17920,
+      "cumulative_scored_by_category": {
+        "math": 13456,
+        "short": 4464
+      },
+      "fwd_bwd_s": 0.5603071750001618,
+      "kl_mean_by_category": {
+        "math": 0.1384059025691106,
+        "short": 0.23874672123643217
+      },
+      "loss": 0.1623152382671833,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 195,
+        "short": 61
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.563626730000124,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0057478720000290195,
+      "teacher_s": 0.1729276400001254,
+      "update": 70,
+      "wall_s": 12.330399782000313
+    },
+    {
+      "clip_norm": 0.9145084619522095,
+      "cumulative_scored": 18176,
+      "cumulative_scored_by_category": {
+        "math": 13633,
+        "short": 4543
+      },
+      "fwd_bwd_s": 0.9340212910001355,
+      "kl_mean_by_category": {
+        "math": 0.24353706230551508,
+        "short": 0.2917581232193905
+      },
+      "loss": 0.2584177803219063,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 177,
+        "short": 79
+      },
+      "presentations_started": 6,
+      "rollout_s": 10.735991615999865,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.007400938000046153,
+      "teacher_s": 0.2734894160003023,
+      "update": 71,
+      "wall_s": 12.002042654999968
+    },
+    {
+      "clip_norm": 0.5955697298049927,
+      "cumulative_scored": 18432,
+      "cumulative_scored_by_category": {
+        "math": 13853,
+        "short": 4579
+      },
+      "fwd_bwd_s": 0.6760977700005242,
+      "kl_mean_by_category": {
+        "math": 0.18851225592873314,
+        "short": 0.2505565665455328
+      },
+      "loss": 0.1972372371092206,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 220,
+        "short": 36
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.520553203000418,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005892573999972228,
+      "teacher_s": 0.20709995400011394,
+      "update": 72,
+      "wall_s": 11.444002166000246
+    },
+    {
+      "clip_norm": 0.5656179189682007,
+      "cumulative_scored": 18688,
+      "cumulative_scored_by_category": {
+        "math": 14043,
+        "short": 4645
+      },
+      "fwd_bwd_s": 0.7031380299995362,
+      "kl_mean_by_category": {
+        "math": 0.16799107601768093,
+        "short": 0.17480327380877553
+      },
+      "loss": 0.1697473457606975,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.470420631000252,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0056237769999825105,
+      "teacher_s": 0.2281528569992588,
+      "update": 73,
+      "wall_s": 12.442244099999698
+    },
+    {
+      "clip_norm": 0.39347195625305176,
+      "cumulative_scored": 18944,
+      "cumulative_scored_by_category": {
+        "math": 14245,
+        "short": 4699
+      },
+      "fwd_bwd_s": 1.1220978719989034,
+      "kl_mean_by_category": {
+        "math": 0.14257625542064706,
+        "short": 0.04333001411416464
+      },
+      "loss": 0.12164150139506091,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 202,
+        "short": 54
+      },
+      "presentations_started": 7,
+      "rollout_s": 11.06626223999956,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005643433999921399,
+      "teacher_s": 0.3394306929999402,
+      "update": 74,
+      "wall_s": 12.596298771999955
+    },
+    {
+      "clip_norm": 0.46837958693504333,
+      "cumulative_scored": 19200,
+      "cumulative_scored_by_category": {
+        "math": 14438,
+        "short": 4762
+      },
+      "fwd_bwd_s": 0.9734729150004569,
+      "kl_mean_by_category": {
+        "math": 0.0846643027863972,
+        "short": 0.1460706517543821
+      },
+      "loss": 0.09977602147773723,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 193,
+        "short": 63
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.498308690000158,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005705652000415284,
+      "teacher_s": 0.27492903199936336,
+      "update": 75,
+      "wall_s": 12.8040489480004
+    },
+    {
+      "clip_norm": 0.7286805510520935,
+      "cumulative_scored": 19456,
+      "cumulative_scored_by_category": {
+        "math": 14629,
+        "short": 4827
+      },
+      "fwd_bwd_s": 0.9767614790007428,
+      "kl_mean_by_category": {
+        "math": 0.11539967397120611,
+        "short": 0.19910829733484067
+      },
+      "loss": 0.13665381662212894,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 191,
+        "short": 65
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.700050438999824,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005484024999987014,
+      "teacher_s": 0.28931394600067506,
+      "update": 76,
+      "wall_s": 13.022537428000305
+    },
+    {
+      "clip_norm": 0.38997334241867065,
+      "cumulative_scored": 19712,
+      "cumulative_scored_by_category": {
+        "math": 14822,
+        "short": 4890
+      },
+      "fwd_bwd_s": 1.1939040719998957,
+      "kl_mean_by_category": {
+        "math": 0.06811846599677684,
+        "short": 0.208045327333763
+      },
+      "loss": 0.10255359202892578,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 193,
+        "short": 63
+      },
+      "presentations_started": 8,
+      "rollout_s": 11.600408761999006,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006096758999774465,
+      "teacher_s": 0.3730405700002848,
+      "update": 77,
+      "wall_s": 13.241623358999732
+    },
+    {
+      "clip_norm": 0.534462034702301,
+      "cumulative_scored": 19968,
+      "cumulative_scored_by_category": {
+        "math": 15000,
+        "short": 4968
+      },
+      "fwd_bwd_s": 1.219334897999488,
+      "kl_mean_by_category": {
+        "math": 0.1750205982936902,
+        "short": 0.06877040528716186
+      },
+      "loss": 0.1426474926120136,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 178,
+        "short": 78
+      },
+      "presentations_started": 8,
+      "rollout_s": 12.318070204999458,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0067176219999964815,
+      "teacher_s": 0.3733111930000632,
+      "update": 78,
+      "wall_s": 13.986624335000215
+    },
+    {
+      "clip_norm": 0.6497854590415955,
+      "cumulative_scored": 20224,
+      "cumulative_scored_by_category": {
+        "math": 15175,
+        "short": 5049
+      },
+      "fwd_bwd_s": 1.3545697719996497,
+      "kl_mean_by_category": {
+        "math": 0.30762593950544087,
+        "short": 0.20871835855629156
+      },
+      "loss": 0.2763309627207491,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 175,
+        "short": 81
+      },
+      "presentations_started": 9,
+      "rollout_s": 12.571891904998665,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.009028866999869933,
+      "teacher_s": 0.4056721990004917,
+      "update": 79,
+      "wall_s": 14.420604979000018
+    },
+    {
+      "clip_norm": 0.44402995705604553,
+      "cumulative_scored": 20480,
+      "cumulative_scored_by_category": {
+        "math": 15378,
+        "short": 5102
+      },
+      "fwd_bwd_s": 1.1644127519984977,
+      "kl_mean_by_category": {
+        "math": 0.20647090291742035,
+        "short": 0.17017554730739234
+      },
+      "loss": 0.19895663007628173,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 203,
+        "short": 53
+      },
+      "presentations_started": 7,
+      "rollout_s": 11.108433409999634,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005559822000577697,
+      "teacher_s": 0.33741474199996446,
+      "update": 80,
+      "wall_s": 12.696561960000508
+    },
+    {
+      "clip_norm": 0.8693332672119141,
+      "cumulative_scored": 20736,
+      "cumulative_scored_by_category": {
+        "math": 15571,
+        "short": 5165
+      },
+      "fwd_bwd_s": 0.9444818040010432,
+      "kl_mean_by_category": {
+        "math": 0.2097687943611738,
+        "short": 0.2507457476523187
+      },
+      "loss": 0.2198529664601665,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 193,
+        "short": 63
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.622221372999775,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005793633999928716,
+      "teacher_s": 0.2878406730005736,
+      "update": 81,
+      "wall_s": 12.911506402000668
+    },
+    {
+      "clip_norm": 0.6886374354362488,
+      "cumulative_scored": 20992,
+      "cumulative_scored_by_category": {
+        "math": 15776,
+        "short": 5216
+      },
+      "fwd_bwd_s": 1.2271175279993258,
+      "kl_mean_by_category": {
+        "math": 0.13793199585705268,
+        "short": 0.05882809088364536
+      },
+      "loss": 0.1221730147881317,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 205,
+        "short": 51
+      },
+      "presentations_started": 8,
+      "rollout_s": 11.256761497999832,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006008825000208162,
+      "teacher_s": 0.3716828329997952,
+      "update": 82,
+      "wall_s": 12.930989382999542
+    },
+    {
+      "clip_norm": 0.5759453773498535,
+      "cumulative_scored": 21248,
+      "cumulative_scored_by_category": {
+        "math": 15965,
+        "short": 5283
+      },
+      "fwd_bwd_s": 1.1074503929994535,
+      "kl_mean_by_category": {
+        "math": 0.14623350157308831,
+        "short": 0.10542642108317632
+      },
+      "loss": 0.13555352347611915,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 189,
+        "short": 67
+      },
+      "presentations_started": 7,
+      "rollout_s": 11.14864061300068,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005925049999859766,
+      "teacher_s": 0.3464991760010889,
+      "update": 83,
+      "wall_s": 12.67069989599986
+    },
+    {
+      "clip_norm": 0.9320289492607117,
+      "cumulative_scored": 21504,
+      "cumulative_scored_by_category": {
+        "math": 16154,
+        "short": 5350
+      },
+      "fwd_bwd_s": 0.6864005199995518,
+      "kl_mean_by_category": {
+        "math": 0.19078162738255092,
+        "short": 0.18463449758380207
+      },
+      "loss": 0.18917280825553462,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 189,
+        "short": 67
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.649405296000623,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005680481999661424,
+      "teacher_s": 0.1933980909998354,
+      "update": 84,
+      "wall_s": 11.56936222999957
+    },
+    {
+      "clip_norm": 0.6270329356193542,
+      "cumulative_scored": 21760,
+      "cumulative_scored_by_category": {
+        "math": 16346,
+        "short": 5414
+      },
+      "fwd_bwd_s": 0.6819848700015427,
+      "kl_mean_by_category": {
+        "math": 0.17606866359710693,
+        "short": 0.16881681070663035
+      },
+      "loss": 0.1742557003744878,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.512676848999035,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005785912000646931,
+      "teacher_s": 0.2069187030001558,
+      "update": 85,
+      "wall_s": 12.441500338000878
+    },
+    {
+      "clip_norm": 0.6029385924339294,
+      "cumulative_scored": 22016,
+      "cumulative_scored_by_category": {
+        "math": 16538,
+        "short": 5478
+      },
+      "fwd_bwd_s": 0.5519841170007567,
+      "kl_mean_by_category": {
+        "math": 0.15709870060284933,
+        "short": 0.2176032643765211
+      },
+      "loss": 0.17222484154626727,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.585033830000611,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005790939000689832,
+      "teacher_s": 0.17912038099984784,
+      "update": 86,
+      "wall_s": 12.348379948000002
+    },
+    {
+      "clip_norm": 0.4369623363018036,
+      "cumulative_scored": 22272,
+      "cumulative_scored_by_category": {
+        "math": 16730,
+        "short": 5542
+      },
+      "fwd_bwd_s": 1.1236603489987829,
+      "kl_mean_by_category": {
+        "math": 0.09917063514391582,
+        "short": 0.15898892366385553
+      },
+      "loss": 0.11412520727390074,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 7,
+      "rollout_s": 11.983778063002319,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005877728999621468,
+      "teacher_s": 0.3281094050016691,
+      "update": 87,
+      "wall_s": 13.503151218000312
+    },
+    {
+      "clip_norm": 0.32797864079475403,
+      "cumulative_scored": 22528,
+      "cumulative_scored_by_category": {
+        "math": 16922,
+        "short": 5606
+      },
+      "fwd_bwd_s": 0.5396806109993122,
+      "kl_mean_by_category": {
+        "math": 0.018702853471040726,
+        "short": 0.17045247368514538
+      },
+      "loss": 0.05664025852456689,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 3,
+      "rollout_s": 10.780483905999972,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0054656659995089285,
+      "teacher_s": 0.15716336500008765,
+      "update": 88,
+      "wall_s": 11.508741236999413
+    },
+    {
+      "clip_norm": 0.6191807985305786,
+      "cumulative_scored": 22784,
+      "cumulative_scored_by_category": {
+        "math": 17095,
+        "short": 5689
+      },
+      "fwd_bwd_s": 0.9578293910017237,
+      "kl_mean_by_category": {
+        "math": 0.16105607203665495,
+        "short": 0.11918931240664728
+      },
+      "loss": 0.1474820835628634,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 173,
+        "short": 83
+      },
+      "presentations_started": 6,
+      "rollout_s": 18.330718056001388,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005730746999688563,
+      "teacher_s": 0.32323406700197665,
+      "update": 89,
+      "wall_s": 19.670361746999333
+    },
+    {
+      "clip_norm": 1.376819133758545,
+      "cumulative_scored": 23040,
+      "cumulative_scored_by_category": {
+        "math": 17285,
+        "short": 5755
+      },
+      "fwd_bwd_s": 0.8548665690004782,
+      "kl_mean_by_category": {
+        "math": 0.5039624979621485,
+        "short": 0.2135763011421218
+      },
+      "loss": 0.4290973065944854,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 5,
+      "rollout_s": 12.002937115999885,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005890340999940236,
+      "teacher_s": 0.24786378700082423,
+      "update": 90,
+      "wall_s": 13.157273857999826
+    },
+    {
+      "clip_norm": 1.046997308731079,
+      "cumulative_scored": 23296,
+      "cumulative_scored_by_category": {
+        "math": 17477,
+        "short": 5819
+      },
+      "fwd_bwd_s": 0.5559710490006182,
+      "kl_mean_by_category": {
+        "math": 0.15821090092261633,
+        "short": 0.5268146991729736
+      },
+      "loss": 0.25036185048520565,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.455000395999377,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005756197000664542,
+      "teacher_s": 0.16819698800100014,
+      "update": 91,
+      "wall_s": 12.211014786000305
+    },
+    {
+      "clip_norm": 0.4084046185016632,
+      "cumulative_scored": 23552,
+      "cumulative_scored_by_category": {
+        "math": 17654,
+        "short": 5898
+      },
+      "fwd_bwd_s": 0.7207824969991634,
+      "kl_mean_by_category": {
+        "math": 0.07956304321181303,
+        "short": 0.13005961345720896
+      },
+      "loss": 0.09514596918597817,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 177,
+        "short": 79
+      },
+      "presentations_started": 4,
+      "rollout_s": 12.211699197998314,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005550069000491931,
+      "teacher_s": 0.20614268699955574,
+      "update": 92,
+      "wall_s": 13.178949085000568
+    },
+    {
+      "clip_norm": 0.5864072442054749,
+      "cumulative_scored": 23808,
+      "cumulative_scored_by_category": {
+        "math": 17844,
+        "short": 5964
+      },
+      "fwd_bwd_s": 0.6794110290011304,
+      "kl_mean_by_category": {
+        "math": 0.06007626135098307,
+        "short": 0.3882775900490356
+      },
+      "loss": 0.14469066640594974,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.459814064000966,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0056278480005858,
+      "teacher_s": 0.20642982600020332,
+      "update": 93,
+      "wall_s": 12.387206414000502
+    },
+    {
+      "clip_norm": 0.3235526382923126,
+      "cumulative_scored": 24064,
+      "cumulative_scored_by_category": {
+        "math": 18054,
+        "short": 6010
+      },
+      "fwd_bwd_s": 0.5416144999999233,
+      "kl_mean_by_category": {
+        "math": 0.04609741142817906,
+        "short": 0.2377175351847773
+      },
+      "loss": 0.0805291524156928,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 210,
+        "short": 46
+      },
+      "presentations_started": 3,
+      "rollout_s": 10.589101488999404,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0057276959996670485,
+      "teacher_s": 0.15097920300013357,
+      "update": 94,
+      "wall_s": 11.313508328000353
+    },
+    {
+      "clip_norm": 0.7459201216697693,
+      "cumulative_scored": 24320,
+      "cumulative_scored_by_category": {
+        "math": 18227,
+        "short": 6093
+      },
+      "fwd_bwd_s": 0.9636061240007621,
+      "kl_mean_by_category": {
+        "math": 0.19192544797252367,
+        "short": 0.13909065887242197
+      },
+      "loss": 0.17479541869397508,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 173,
+        "short": 83
+      },
+      "presentations_started": 6,
+      "rollout_s": 12.51237588999993,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00916206100009731,
+      "teacher_s": 0.317031833999863,
+      "update": 95,
+      "wall_s": 13.857909598000333
+    },
+    {
+      "clip_norm": 0.7193487882614136,
+      "cumulative_scored": 24576,
+      "cumulative_scored_by_category": {
+        "math": 18436,
+        "short": 6140
+      },
+      "fwd_bwd_s": 0.7195098639977004,
+      "kl_mean_by_category": {
+        "math": 0.3423532641105104,
+        "short": 0.15744429707844207
+      },
+      "loss": 0.30840513344446663,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 209,
+        "short": 47
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.856710742998075,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.008976272999461798,
+      "teacher_s": 0.20732012300049973,
+      "update": 96,
+      "wall_s": 11.838537134000035
+    },
+    {
+      "clip_norm": 0.47035014629364014,
+      "cumulative_scored": 24832,
+      "cumulative_scored_by_category": {
+        "math": 18628,
+        "short": 6204
+      },
+      "fwd_bwd_s": 0.5856400260017836,
+      "kl_mean_by_category": {
+        "math": 0.05608880644043287,
+        "short": 0.2754248082637787
+      },
+      "loss": 0.11092280689626932,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.680804276000345,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.010437920999720518,
+      "teacher_s": 0.16876870899977803,
+      "update": 97,
+      "wall_s": 12.480558383000243
+    },
+    {
+      "clip_norm": 0.9402760863304138,
+      "cumulative_scored": 25088,
+      "cumulative_scored_by_category": {
+        "math": 18793,
+        "short": 6295
+      },
+      "fwd_bwd_s": 0.7295682239982852,
+      "kl_mean_by_category": {
+        "math": 0.3966235998905066,
+        "short": 0.1276381267951085
+      },
+      "loss": 0.3010076700011268,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 165,
+        "short": 91
+      },
+      "presentations_started": 4,
+      "rollout_s": 4.366201656999692,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.008935718000429915,
+      "teacher_s": 0.17515516500043304,
+      "update": 98,
+      "wall_s": 5.325952762999805
+    },
+    {
+      "clip_norm": 0.7221920490264893,
+      "cumulative_scored": 25344,
+      "cumulative_scored_by_category": {
+        "math": 19015,
+        "short": 6329
+      },
+      "fwd_bwd_s": 0.609902293000232,
+      "kl_mean_by_category": {
+        "math": 0.152296280807203,
+        "short": 0.28114241580752763
+      },
+      "loss": 0.16940865811193362,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 222,
+        "short": 34
+      },
+      "presentations_started": 4,
+      "rollout_s": 19.35789777500031,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005968579000182217,
+      "teacher_s": 0.25486608799928945,
+      "update": 99,
+      "wall_s": 20.275425370999983
+    },
+    {
+      "clip_norm": 0.6032145619392395,
+      "cumulative_scored": 25600,
+      "cumulative_scored_by_category": {
+        "math": 19177,
+        "short": 6423
+      },
+      "fwd_bwd_s": 0.5590273849993537,
+      "kl_mean_by_category": {
+        "math": 0.014081769519382052,
+        "short": 0.3663926124572754
+      },
+      "loss": 0.14344590716063976,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 162,
+        "short": 94
+      },
+      "presentations_started": 3,
+      "rollout_s": 4.371318294000048,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005691241999556951,
+      "teacher_s": 0.13097978999940096,
+      "update": 100,
+      "wall_s": 5.0930605129997275
+    },
+    {
+      "clip_norm": 0.624356210231781,
+      "cumulative_scored": 25856,
+      "cumulative_scored_by_category": {
+        "math": 19401,
+        "short": 6455
+      },
+      "fwd_bwd_s": 0.4188781899993046,
+      "kl_mean_by_category": {
+        "math": 0.08332569684301104,
+        "short": 0.6467836499214172
+      },
+      "loss": 0.1537579409778118,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 224,
+        "short": 32
+      },
+      "presentations_started": 3,
+      "rollout_s": 18.26422568399994,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006550777000484231,
+      "teacher_s": 0.20575715800077887,
+      "update": 101,
+      "wall_s": 18.92095127200082
+    },
+    {
+      "clip_norm": 0.6021208167076111,
+      "cumulative_scored": 26112,
+      "cumulative_scored_by_category": {
+        "math": 19584,
+        "short": 6528
+      },
+      "fwd_bwd_s": 1.0770117040001423,
+      "kl_mean_by_category": {
+        "math": 0.15739474791646654,
+        "short": 0.10133431219074825
+      },
+      "loss": 0.1414087642915547,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 183,
+        "short": 73
+      },
+      "presentations_started": 7,
+      "rollout_s": 11.973430575999373,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006320645999949193,
+      "teacher_s": 0.3299981549998847,
+      "update": 102,
+      "wall_s": 13.447993337999833
+    },
+    {
+      "clip_norm": 0.7011317014694214,
+      "cumulative_scored": 26368,
+      "cumulative_scored_by_category": {
+        "math": 19777,
+        "short": 6591
+      },
+      "fwd_bwd_s": 1.0890410759966471,
+      "kl_mean_by_category": {
+        "math": 0.24423452856627154,
+        "short": 0.18117859125107763
+      },
+      "loss": 0.22871685649261053,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 193,
+        "short": 63
+      },
+      "presentations_started": 7,
+      "rollout_s": 10.175251695998668,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006038724000063667,
+      "teacher_s": 0.3321678709999105,
+      "update": 103,
+      "wall_s": 11.665269213000101
+    },
+    {
+      "clip_norm": 0.3778061866760254,
+      "cumulative_scored": 26624,
+      "cumulative_scored_by_category": {
+        "math": 19981,
+        "short": 6643
+      },
+      "fwd_bwd_s": 0.8767437190008422,
+      "kl_mean_by_category": {
+        "math": 0.06196940880195767,
+        "short": 0.16540315145483384
+      },
+      "loss": 0.08297938777832314,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 204,
+        "short": 52
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.046020455999496,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006646863000241865,
+      "teacher_s": 0.2526156979993175,
+      "update": 104,
+      "wall_s": 12.22576875499999
+    },
+    {
+      "clip_norm": 0.44405296444892883,
+      "cumulative_scored": 26880,
+      "cumulative_scored_by_category": {
+        "math": 20160,
+        "short": 6720
+      },
+      "fwd_bwd_s": 0.7121680260006542,
+      "kl_mean_by_category": {
+        "math": 0.07992036915358218,
+        "short": 0.255184209191954
+      },
+      "loss": 0.1326364460401237,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 179,
+        "short": 77
+      },
+      "presentations_started": 4,
+      "rollout_s": 12.230020062999756,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005971999999928812,
+      "teacher_s": 0.21281123199878493,
+      "update": 105,
+      "wall_s": 13.198755342999902
+    },
+    {
+      "clip_norm": 0.5855231285095215,
+      "cumulative_scored": 27136,
+      "cumulative_scored_by_category": {
+        "math": 20344,
+        "short": 6792
+      },
+      "fwd_bwd_s": 0.7075122809992536,
+      "kl_mean_by_category": {
+        "math": 0.1442801200825235,
+        "short": 0.16983200444115532
+      },
+      "loss": 0.1514665875583887,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 184,
+        "short": 72
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.897288535999905,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005662256000505295,
+      "teacher_s": 0.21178369000062958,
+      "update": 106,
+      "wall_s": 12.858003409000048
+    },
+    {
+      "clip_norm": 0.7570688724517822,
+      "cumulative_scored": 27392,
+      "cumulative_scored_by_category": {
+        "math": 20559,
+        "short": 6833
+      },
+      "fwd_bwd_s": 0.6314126530005524,
+      "kl_mean_by_category": {
+        "math": 0.31247824291850246,
+        "short": 0.16763854026794434
+      },
+      "loss": 0.289281259290874,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 215,
+        "short": 41
+      },
+      "presentations_started": 3,
+      "rollout_s": 10.63341967100041,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0057748420003918,
+      "teacher_s": 0.16954882799927873,
+      "update": 107,
+      "wall_s": 11.472685046000151
+    },
+    {
+      "clip_norm": 0.47431766986846924,
+      "cumulative_scored": 27648,
+      "cumulative_scored_by_category": {
+        "math": 20751,
+        "short": 6897
+      },
+      "fwd_bwd_s": 1.2495780229992306,
+      "kl_mean_by_category": {
+        "math": 0.11499882241090138,
+        "short": 0.09418661969539244
+      },
+      "loss": 0.10979577173202415,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 8,
+      "rollout_s": 12.066726868999467,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005988929000523058,
+      "teacher_s": 0.41455380099978356,
+      "update": 108,
+      "wall_s": 13.81151688600039
+    },
+    {
+      "clip_norm": 0.8808817267417908,
+      "cumulative_scored": 27904,
+      "cumulative_scored_by_category": {
+        "math": 20948,
+        "short": 6956
+      },
+      "fwd_bwd_s": 0.8184854529999939,
+      "kl_mean_by_category": {
+        "math": 0.2111658396454632,
+        "short": 0.29125240874492514
+      },
+      "loss": 0.22962329111760482,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 197,
+        "short": 59
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.475143831001333,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0061831540006096475,
+      "teacher_s": 0.25400644000001193,
+      "update": 109,
+      "wall_s": 12.597382900000412
+    },
+    {
+      "clip_norm": 0.49557438492774963,
+      "cumulative_scored": 28160,
+      "cumulative_scored_by_category": {
+        "math": 21113,
+        "short": 7047
+      },
+      "fwd_bwd_s": 0.9706509579982594,
+      "kl_mean_by_category": {
+        "math": 0.16724757570208926,
+        "short": 0.11696895134154257
+      },
+      "loss": 0.14937509594892617,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 165,
+        "short": 91
+      },
+      "presentations_started": 6,
+      "rollout_s": 13.037330228999963,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006167341999571363,
+      "teacher_s": 0.29730460300015693,
+      "update": 110,
+      "wall_s": 14.366492290999304
+    },
+    {
+      "clip_norm": 0.8274885416030884,
+      "cumulative_scored": 28416,
+      "cumulative_scored_by_category": {
+        "math": 21310,
+        "short": 7106
+      },
+      "fwd_bwd_s": 0.9945420589992864,
+      "kl_mean_by_category": {
+        "math": 0.20378116665757853,
+        "short": 0.3699583422897731
+      },
+      "loss": 0.24207981260406086,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 197,
+        "short": 59
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.788448420998975,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005995068000629544,
+      "teacher_s": 0.3151341160009906,
+      "update": 111,
+      "wall_s": 13.158945334000236
+    },
+    {
+      "clip_norm": 0.46576976776123047,
+      "cumulative_scored": 28672,
+      "cumulative_scored_by_category": {
+        "math": 21514,
+        "short": 7158
+      },
+      "fwd_bwd_s": 1.159731987001578,
+      "kl_mean_by_category": {
+        "math": 0.1262230265374277,
+        "short": 0.028771783475979015
+      },
+      "loss": 0.10642824279057095,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 204,
+        "short": 52
+      },
+      "presentations_started": 7,
+      "rollout_s": 11.40752360499937,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005831761000081315,
+      "teacher_s": 0.355687164000301,
+      "update": 112,
+      "wall_s": 12.995173424000313
+    },
+    {
+      "clip_norm": 0.415056437253952,
+      "cumulative_scored": 28928,
+      "cumulative_scored_by_category": {
+        "math": 21704,
+        "short": 7224
+      },
+      "fwd_bwd_s": 0.8213295780005865,
+      "kl_mean_by_category": {
+        "math": 0.13983697891235353,
+        "short": 0.08187914436513727
+      },
+      "loss": 0.12489472469314933,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 190,
+        "short": 66
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.796405942998717,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006051630000001751,
+      "teacher_s": 0.2527347790000931,
+      "update": 113,
+      "wall_s": 12.920760979000079
+    },
+    {
+      "clip_norm": 0.8600068688392639,
+      "cumulative_scored": 29184,
+      "cumulative_scored_by_category": {
+        "math": 21891,
+        "short": 7293
+      },
+      "fwd_bwd_s": 0.6933047330012414,
+      "kl_mean_by_category": {
+        "math": 0.2967528174905216,
+        "short": 0.31239229095154913
+      },
+      "loss": 0.3009681443218142,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 187,
+        "short": 69
+      },
+      "presentations_started": 4,
+      "rollout_s": 9.280945489999795,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005912435000027472,
+      "teacher_s": 0.19039376900036586,
+      "update": 114,
+      "wall_s": 10.205436438000106
+    },
+    {
+      "clip_norm": 0.5445809960365295,
+      "cumulative_scored": 29440,
+      "cumulative_scored_by_category": {
+        "math": 22115,
+        "short": 7325
+      },
+      "fwd_bwd_s": 0.5509781189985006,
+      "kl_mean_by_category": {
+        "math": 0.19104899891785213,
+        "short": 0.0797331650974229
+      },
+      "loss": 0.17713451969029848,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 224,
+        "short": 32
+      },
+      "presentations_started": 3,
+      "rollout_s": 10.221060128000317,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006334953000077803,
+      "teacher_s": 0.16920747499989375,
+      "update": 115,
+      "wall_s": 10.976241614000173
+    },
+    {
+      "clip_norm": 0.6083051562309265,
+      "cumulative_scored": 29696,
+      "cumulative_scored_by_category": {
+        "math": 22285,
+        "short": 7411
+      },
+      "fwd_bwd_s": 1.1066741820013704,
+      "kl_mean_by_category": {
+        "math": 0.2990531921386719,
+        "short": 0.1434407187409179
+      },
+      "loss": 0.2467771268566139,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 170,
+        "short": 86
+      },
+      "presentations_started": 7,
+      "rollout_s": 12.744442166999761,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005762693000178842,
+      "teacher_s": 0.33414702200116153,
+      "update": 116,
+      "wall_s": 14.252499072000319
+    },
+    {
+      "clip_norm": 0.714218258857727,
+      "cumulative_scored": 29952,
+      "cumulative_scored_by_category": {
+        "math": 22502,
+        "short": 7450
+      },
+      "fwd_bwd_s": 1.365459266000471,
+      "kl_mean_by_category": {
+        "math": 0.2972770022906466,
+        "short": 0.022327450653299306
+      },
+      "loss": 0.2553901565333945,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 217,
+        "short": 39
+      },
+      "presentations_started": 9,
+      "rollout_s": 10.700884474002123,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005549843000153487,
+      "teacher_s": 0.41999477599893,
+      "update": 117,
+      "wall_s": 12.569804185999601
+    },
+    {
+      "clip_norm": 0.5423275828361511,
+      "cumulative_scored": 30208,
+      "cumulative_scored_by_category": {
+        "math": 22689,
+        "short": 7519
+      },
+      "fwd_bwd_s": 0.9679681299994627,
+      "kl_mean_by_category": {
+        "math": 0.18398830597413415,
+        "short": 0.23390186553065112
+      },
+      "loss": 0.1974415700733516,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 187,
+        "short": 69
+      },
+      "presentations_started": 6,
+      "rollout_s": 12.231267653000941,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006116511000072933,
+      "teacher_s": 0.29504725100014184,
+      "update": 118,
+      "wall_s": 13.554034134000176
+    },
+    {
+      "clip_norm": 0.5553112626075745,
+      "cumulative_scored": 30464,
+      "cumulative_scored_by_category": {
+        "math": 22862,
+        "short": 7602
+      },
+      "fwd_bwd_s": 0.840222217999326,
+      "kl_mean_by_category": {
+        "math": 0.1335520771886572,
+        "short": 0.21632270461105438
+      },
+      "loss": 0.16038786654826254,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 173,
+        "short": 83
+      },
+      "presentations_started": 5,
+      "rollout_s": 12.533537197001351,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00591214799987938,
+      "teacher_s": 0.25562891899971873,
+      "update": 119,
+      "wall_s": 13.67911108699991
+    },
+    {
+      "clip_norm": 0.5335327982902527,
+      "cumulative_scored": 30720,
+      "cumulative_scored_by_category": {
+        "math": 23061,
+        "short": 7659
+      },
+      "fwd_bwd_s": 0.8204766860017116,
+      "kl_mean_by_category": {
+        "math": 0.1694414867228599,
+        "short": 0.32001998559816885
+      },
+      "loss": 0.20296873061306542,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 199,
+        "short": 57
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.419061852998311,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005588609999904293,
+      "teacher_s": 0.2420097779995558,
+      "update": 120,
+      "wall_s": 12.531125385999985
+    },
+    {
+      "clip_norm": 0.48486441373825073,
+      "cumulative_scored": 30976,
+      "cumulative_scored_by_category": {
+        "math": 23241,
+        "short": 7735
+      },
+      "fwd_bwd_s": 1.1145394469995153,
+      "kl_mean_by_category": {
+        "math": 0.155451234181722,
+        "short": 0.12175391929983896
+      },
+      "loss": 0.14544734382616298,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 180,
+        "short": 76
+      },
+      "presentations_started": 7,
+      "rollout_s": 12.890715270999863,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006123584999841114,
+      "teacher_s": 0.34319214200058923,
+      "update": 121,
+      "wall_s": 14.415585359000033
+    },
+    {
+      "clip_norm": 0.6725704669952393,
+      "cumulative_scored": 31232,
+      "cumulative_scored_by_category": {
+        "math": 23448,
+        "short": 7784
+      },
+      "fwd_bwd_s": 0.5693411229995036,
+      "kl_mean_by_category": {
+        "math": 0.29513690782629926,
+        "short": 0.17881256706860602
+      },
+      "loss": 0.27287170197814703,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 207,
+        "short": 49
+      },
+      "presentations_started": 3,
+      "rollout_s": 10.997837657000673,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006024427999363979,
+      "teacher_s": 0.17938634699930844,
+      "update": 122,
+      "wall_s": 11.780750383999475
+    },
+    {
+      "clip_norm": 0.77736896276474,
+      "cumulative_scored": 31488,
+      "cumulative_scored_by_category": {
+        "math": 23647,
+        "short": 7841
+      },
+      "fwd_bwd_s": 0.7126935020005476,
+      "kl_mean_by_category": {
+        "math": 0.3074723823585702,
+        "short": 0.28545973175450373
+      },
+      "loss": 0.3025711281225085,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 199,
+        "short": 57
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.728080392000265,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006225893000191718,
+      "teacher_s": 0.22404850100156182,
+      "update": 123,
+      "wall_s": 12.708553080999991
+    },
+    {
+      "clip_norm": 0.7117117643356323,
+      "cumulative_scored": 31744,
+      "cumulative_scored_by_category": {
+        "math": 23838,
+        "short": 7906
+      },
+      "fwd_bwd_s": 1.3277495149995957,
+      "kl_mean_by_category": {
+        "math": 0.19002588881247956,
+        "short": 0.2712629299395933
+      },
+      "loss": 0.21065248128616076,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 191,
+        "short": 65
+      },
+      "presentations_started": 8,
+      "rollout_s": 11.734103261998825,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006113192999691819,
+      "teacher_s": 0.3850696910003535,
+      "update": 124,
+      "wall_s": 13.525402878999557
+    },
+    {
+      "clip_norm": 0.7554451823234558,
+      "cumulative_scored": 32000,
+      "cumulative_scored_by_category": {
+        "math": 24013,
+        "short": 7987
+      },
+      "fwd_bwd_s": 0.8721956839999621,
+      "kl_mean_by_category": {
+        "math": 0.0836832891191755,
+        "short": 0.1630030259673978
+      },
+      "loss": 0.10878054960630834,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 175,
+        "short": 81
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.2079798019995,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006358167000144022,
+      "teacher_s": 0.24986773199907475,
+      "update": 125,
+      "wall_s": 12.379998549999982
+    },
+    {
+      "clip_norm": 0.5300055742263794,
+      "cumulative_scored": 32256,
+      "cumulative_scored_by_category": {
+        "math": 24237,
+        "short": 8019
+      },
+      "fwd_bwd_s": 0.4363177730001553,
+      "kl_mean_by_category": {
+        "math": 0.14944576658308506,
+        "short": 0.23735648393630981
+      },
+      "loss": 0.16043460625223815,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 224,
+        "short": 32
+      },
+      "presentations_started": 2,
+      "rollout_s": 10.175737933999699,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006178937000186124,
+      "teacher_s": 0.12602676300048188,
+      "update": 126,
+      "wall_s": 10.761774329999753
+    },
+    {
+      "clip_norm": 0.744946300983429,
+      "cumulative_scored": 32512,
+      "cumulative_scored_by_category": {
+        "math": 24425,
+        "short": 8087
+      },
+      "fwd_bwd_s": 0.6894346240005689,
+      "kl_mean_by_category": {
+        "math": 0.3104712966274708,
+        "short": 0.3765201364808223
+      },
+      "loss": 0.3280155197135173,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 188,
+        "short": 68
+      },
+      "presentations_started": 4,
+      "rollout_s": 12.147555791000741,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005663159000505402,
+      "teacher_s": 0.20848255100008828,
+      "update": 127,
+      "wall_s": 13.086576286000309
+    },
+    {
+      "clip_norm": 0.6064590215682983,
+      "cumulative_scored": 32768,
+      "cumulative_scored_by_category": {
+        "math": 24599,
+        "short": 8169
+      },
+      "fwd_bwd_s": 0.5902898379999897,
+      "kl_mean_by_category": {
+        "math": 0.22779762881925736,
+        "short": 0.17105374103639184
+      },
+      "loss": 0.20962185226380825,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 174,
+        "short": 82
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.564143825001338,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00605582099979074,
+      "teacher_s": 0.17505346799953259,
+      "update": 128,
+      "wall_s": 12.36319486100001
+    },
+    {
+      "clip_norm": 0.49639296531677246,
+      "cumulative_scored": 33024,
+      "cumulative_scored_by_category": {
+        "math": 24806,
+        "short": 8218
+      },
+      "fwd_bwd_s": 0.8513814650013956,
+      "kl_mean_by_category": {
+        "math": 0.08942862754858634,
+        "short": 0.40191189804095395
+      },
+      "loss": 0.14923987854126608,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 207,
+        "short": 49
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.046743910999794,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006146869999611226,
+      "teacher_s": 0.2741366950012889,
+      "update": 129,
+      "wall_s": 12.231677632000356
+    },
+    {
+      "clip_norm": 0.38137155771255493,
+      "cumulative_scored": 33280,
+      "cumulative_scored_by_category": {
+        "math": 24998,
+        "short": 8282
+      },
+      "fwd_bwd_s": 0.5733115700004419,
+      "kl_mean_by_category": {
+        "math": 0.03883666700373093,
+        "short": 0.3425919860601425
+      },
+      "loss": 0.11477549676783383,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.596703280999463,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.009305651999966358,
+      "teacher_s": 0.16673548699964158,
+      "update": 130,
+      "wall_s": 12.37296938899999
+    },
+    {
+      "clip_norm": 0.4632177948951721,
+      "cumulative_scored": 33536,
+      "cumulative_scored_by_category": {
+        "math": 25193,
+        "short": 8343
+      },
+      "fwd_bwd_s": 0.9768955500003358,
+      "kl_mean_by_category": {
+        "math": 0.10202313967240162,
+        "short": 0.06611940374628442
+      },
+      "loss": 0.09346795259625651,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 195,
+        "short": 61
+      },
+      "presentations_started": 6,
+      "rollout_s": 12.265369007000118,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005902937999962887,
+      "teacher_s": 0.29494793099911476,
+      "update": 131,
+      "wall_s": 13.597898870999416
+    },
+    {
+      "clip_norm": 0.5622133612632751,
+      "cumulative_scored": 33792,
+      "cumulative_scored_by_category": {
+        "math": 25385,
+        "short": 8407
+      },
+      "fwd_bwd_s": 0.854786743000659,
+      "kl_mean_by_category": {
+        "math": 0.33849382400512695,
+        "short": 0.09936535829911008
+      },
+      "loss": 0.27871170757862274,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.706213711998316,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.009342698999716958,
+      "teacher_s": 0.2523820189999242,
+      "update": 132,
+      "wall_s": 12.876414747999661
+    },
+    {
+      "clip_norm": 0.6017637252807617,
+      "cumulative_scored": 34048,
+      "cumulative_scored_by_category": {
+        "math": 25538,
+        "short": 8510
+      },
+      "fwd_bwd_s": 1.6966347319994384,
+      "kl_mean_by_category": {
+        "math": 0.15362968943477456,
+        "short": 0.14030992468475428
+      },
+      "loss": 0.1482705653361336,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 153,
+        "short": 103
+      },
+      "presentations_started": 11,
+      "rollout_s": 11.721757593999428,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006129119000434002,
+      "teacher_s": 0.4924411350002629,
+      "update": 133,
+      "wall_s": 14.022288264999588
+    },
+    {
+      "clip_norm": 0.452481746673584,
+      "cumulative_scored": 34304,
+      "cumulative_scored_by_category": {
+        "math": 25730,
+        "short": 8574
+      },
+      "fwd_bwd_s": 1.5345130759997119,
+      "kl_mean_by_category": {
+        "math": 0.0769627292950948,
+        "short": 0.03824303168221377
+      },
+      "loss": 0.06728280489187455,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 10,
+      "rollout_s": 13.05756462499994,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005957784000202082,
+      "teacher_s": 0.46936982500119484,
+      "update": 134,
+      "wall_s": 15.156388446000165
+    },
+    {
+      "clip_norm": 0.5220009684562683,
+      "cumulative_scored": 34560,
+      "cumulative_scored_by_category": {
+        "math": 25922,
+        "short": 8638
+      },
+      "fwd_bwd_s": 0.6845556589996704,
+      "kl_mean_by_category": {
+        "math": 0.31498412291208905,
+        "short": 0.17343168868683279
+      },
+      "loss": 0.27959601435577497,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.417128532001698,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005814059999465826,
+      "teacher_s": 0.21160795599917037,
+      "update": 135,
+      "wall_s": 12.354696074999993
+    },
+    {
+      "clip_norm": 0.48330071568489075,
+      "cumulative_scored": 34816,
+      "cumulative_scored_by_category": {
+        "math": 26114,
+        "short": 8702
+      },
+      "fwd_bwd_s": 0.8500737020012821,
+      "kl_mean_by_category": {
+        "math": 0.10775388280550639,
+        "short": 0.10202118390589021
+      },
+      "loss": 0.10632070808060234,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 5,
+      "rollout_s": 10.758595088999755,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005713352999919152,
+      "teacher_s": 0.25665001700053836,
+      "update": 136,
+      "wall_s": 11.914997603999836
+    },
+    {
+      "clip_norm": 0.5246937274932861,
+      "cumulative_scored": 35072,
+      "cumulative_scored_by_category": {
+        "math": 26306,
+        "short": 8766
+      },
+      "fwd_bwd_s": 2.015666581001824,
+      "kl_mean_by_category": {
+        "math": 0.25567495822906494,
+        "short": 0.07592273229238344
+      },
+      "loss": 0.21073690174489457,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 192,
+        "short": 64
+      },
+      "presentations_started": 13,
+      "rollout_s": 12.415475304997926,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.009544917000312125,
+      "teacher_s": 0.5956436830019811,
+      "update": 137,
+      "wall_s": 15.17435063100038
+    },
+    {
+      "clip_norm": 0.670762836933136,
+      "cumulative_scored": 35328,
+      "cumulative_scored_by_category": {
+        "math": 26474,
+        "short": 8854
+      },
+      "fwd_bwd_s": 1.4221919229994455,
+      "kl_mean_by_category": {
+        "math": 0.29209323156447636,
+        "short": 0.16947320610581135
+      },
+      "loss": 0.24994259781306027,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 168,
+        "short": 88
+      },
+      "presentations_started": 9,
+      "rollout_s": 11.710248482001589,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005881662999854598,
+      "teacher_s": 0.41004542199880234,
+      "update": 138,
+      "wall_s": 13.637616613000318
+    },
+    {
+      "clip_norm": 0.5547400116920471,
+      "cumulative_scored": 35584,
+      "cumulative_scored_by_category": {
+        "math": 26694,
+        "short": 8890
+      },
+      "fwd_bwd_s": 0.7055631529992752,
+      "kl_mean_by_category": {
+        "math": 0.08297630223360929,
+        "short": 0.16662193689909247
+      },
+      "loss": 0.09473896960844286,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 220,
+        "short": 36
+      },
+      "presentations_started": 4,
+      "rollout_s": 19.27580957199916,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005979108999781602,
+      "teacher_s": 0.2582756919982785,
+      "update": 139,
+      "wall_s": 20.281445654999516
+    },
+    {
+      "clip_norm": 0.6792287826538086,
+      "cumulative_scored": 35840,
+      "cumulative_scored_by_category": {
+        "math": 26871,
+        "short": 8969
+      },
+      "fwd_bwd_s": 1.1309744879981736,
+      "kl_mean_by_category": {
+        "math": 0.17528837077361717,
+        "short": 0.10318052534697743
+      },
+      "loss": 0.15303634034899005,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 177,
+        "short": 79
+      },
+      "presentations_started": 7,
+      "rollout_s": 12.122840810000525,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006099953000557434,
+      "teacher_s": 0.328095819999362,
+      "update": 140,
+      "wall_s": 13.650509703000353
+    },
+    {
+      "clip_norm": 0.5733039379119873,
+      "cumulative_scored": 36096,
+      "cumulative_scored_by_category": {
+        "math": 27058,
+        "short": 9038
+      },
+      "fwd_bwd_s": 1.1322432990009474,
+      "kl_mean_by_category": {
+        "math": 0.24865678271507835,
+        "short": 0.1329760762417446
+      },
+      "loss": 0.2174772172984376,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 187,
+        "short": 69
+      },
+      "presentations_started": 7,
+      "rollout_s": 12.210414768998817,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006102153999563598,
+      "teacher_s": 0.3319762860010087,
+      "update": 141,
+      "wall_s": 13.743302017999667
+    },
+    {
+      "clip_norm": 0.49944519996643066,
+      "cumulative_scored": 36352,
+      "cumulative_scored_by_category": {
+        "math": 27256,
+        "short": 9096
+      },
+      "fwd_bwd_s": 0.8538767780009948,
+      "kl_mean_by_category": {
+        "math": 0.048554685380723744,
+        "short": 0.14823374344870963
+      },
+      "loss": 0.07113822197425179,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 198,
+        "short": 58
+      },
+      "presentations_started": 5,
+      "rollout_s": 10.426001610999265,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006091558999287372,
+      "teacher_s": 0.2448491000022841,
+      "update": 142,
+      "wall_s": 11.578255458000058
+    },
+    {
+      "clip_norm": 0.5488903522491455,
+      "cumulative_scored": 36608,
+      "cumulative_scored_by_category": {
+        "math": 27467,
+        "short": 9141
+      },
+      "fwd_bwd_s": 0.8423594729993056,
+      "kl_mean_by_category": {
+        "math": 0.28453534926283414,
+        "short": 0.1465106174453265
+      },
+      "loss": 0.2602731893730379,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 211,
+        "short": 45
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.083483354998862,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005558845999985351,
+      "teacher_s": 0.2544732489996022,
+      "update": 143,
+      "wall_s": 12.23144280499946
+    },
+    {
+      "clip_norm": 0.6456403732299805,
+      "cumulative_scored": 36864,
+      "cumulative_scored_by_category": {
+        "math": 27661,
+        "short": 9203
+      },
+      "fwd_bwd_s": 0.8464804790000926,
+      "kl_mean_by_category": {
+        "math": 0.18281599418404176,
+        "short": 0.13090664532876783
+      },
+      "loss": 0.1702441987581551,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 194,
+        "short": 62
+      },
+      "presentations_started": 5,
+      "rollout_s": 7.4335784349996175,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00598747000003641,
+      "teacher_s": 0.22699472200019954,
+      "update": 144,
+      "wall_s": 8.556541320999713
+    },
+    {
+      "clip_norm": 0.5304259657859802,
+      "cumulative_scored": 37120,
+      "cumulative_scored_by_category": {
+        "math": 27882,
+        "short": 9238
+      },
+      "fwd_bwd_s": 0.6895294989999456,
+      "kl_mean_by_category": {
+        "math": 0.11873086005853851,
+        "short": 0.24289394171376313
+      },
+      "loss": 0.13570628137858876,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 221,
+        "short": 35
+      },
+      "presentations_started": 4,
+      "rollout_s": 10.423740991999694,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005480066000018269,
+      "teacher_s": 0.21260665899990272,
+      "update": 145,
+      "wall_s": 11.36676445500052
+    },
+    {
+      "clip_norm": 0.7706384062767029,
+      "cumulative_scored": 37376,
+      "cumulative_scored_by_category": {
+        "math": 28032,
+        "short": 9344
+      },
+      "fwd_bwd_s": 1.6647211550007341,
+      "kl_mean_by_category": {
+        "math": 0.21369261423746744,
+        "short": 0.176577405968927
+      },
+      "loss": 0.1983245983137749,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 150,
+        "short": 106
+      },
+      "presentations_started": 11,
+      "rollout_s": 19.100674004999746,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005965508999906888,
+      "teacher_s": 0.5192477360023986,
+      "update": 146,
+      "wall_s": 21.38788318799925
+    },
+    {
+      "clip_norm": 0.4973059296607971,
+      "cumulative_scored": 37632,
+      "cumulative_scored_by_category": {
+        "math": 28212,
+        "short": 9420
+      },
+      "fwd_bwd_s": 1.4076117779995911,
+      "kl_mean_by_category": {
+        "math": 0.1492394076453315,
+        "short": 0.14043959052804367
+      },
+      "loss": 0.14662696193863667,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 180,
+        "short": 76
+      },
+      "presentations_started": 9,
+      "rollout_s": 12.837423266999394,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005940357000326912,
+      "teacher_s": 0.4350869549989511,
+      "update": 147,
+      "wall_s": 14.766749070000515
+    },
+    {
+      "clip_norm": 0.2979773283004761,
+      "cumulative_scored": 37888,
+      "cumulative_scored_by_category": {
+        "math": 28428,
+        "short": 9460
+      },
+      "fwd_bwd_s": 1.000055168999097,
+      "kl_mean_by_category": {
+        "math": 0.04800931171134666,
+        "short": 0.13662681342102587
+      },
+      "loss": 0.06185579635348404,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 216,
+        "short": 40
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.029201068000475,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006626415999562596,
+      "teacher_s": 0.29955965599947376,
+      "update": 148,
+      "wall_s": 12.38950492099957
+    },
+    {
+      "clip_norm": 0.6559639573097229,
+      "cumulative_scored": 38144,
+      "cumulative_scored_by_category": {
+        "math": 28601,
+        "short": 9543
+      },
+      "fwd_bwd_s": 1.111136612998962,
+      "kl_mean_by_category": {
+        "math": 0.08101693329783534,
+        "short": 0.20322488248348236
+      },
+      "loss": 0.12063904182286933,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 173,
+        "short": 83
+      },
+      "presentations_started": 7,
+      "rollout_s": 12.735418951998327,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005652064000059909,
+      "teacher_s": 0.3441529410010844,
+      "update": 149,
+      "wall_s": 14.256552666999596
+    },
+    {
+      "clip_norm": 0.43589678406715393,
+      "cumulative_scored": 38400,
+      "cumulative_scored_by_category": {
+        "math": 28795,
+        "short": 9605
+      },
+      "fwd_bwd_s": 0.8347613249998176,
+      "kl_mean_by_category": {
+        "math": 0.10362388792726182,
+        "short": 0.15285035885960585
+      },
+      "loss": 0.11554592385618889,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 194,
+        "short": 62
+      },
+      "presentations_started": 5,
+      "rollout_s": 11.539690987999165,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005942839000454114,
+      "teacher_s": 0.2607997159984734,
+      "update": 150,
+      "wall_s": 12.689465157000086
+    },
+    {
+      "clip_norm": 0.3685363531112671,
+      "cumulative_scored": 38656,
+      "cumulative_scored_by_category": {
+        "math": 29004,
+        "short": 9652
+      },
+      "fwd_bwd_s": 1.009531392000099,
+      "kl_mean_by_category": {
+        "math": 0.06372600537167782,
+        "short": 0.05090363975614309
+      },
+      "loss": 0.06137189918445074,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 209,
+        "short": 47
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.069890096999188,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006037951000507746,
+      "teacher_s": 0.2832026850001057,
+      "update": 151,
+      "wall_s": 12.422449991000576
+    },
+    {
+      "clip_norm": 0.4521900415420532,
+      "cumulative_scored": 38912,
+      "cumulative_scored_by_category": {
+        "math": 29175,
+        "short": 9737
+      },
+      "fwd_bwd_s": 1.2664226850010891,
+      "kl_mean_by_category": {
+        "math": 0.07564158188669305,
+        "short": 0.22556609548080495
+      },
+      "loss": 0.125421205540988,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 171,
+        "short": 85
+      },
+      "presentations_started": 8,
+      "rollout_s": 12.890348626999184,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0061402290002661175,
+      "teacher_s": 0.3800255570004083,
+      "update": 152,
+      "wall_s": 14.620058597000025
+    },
+    {
+      "clip_norm": 0.6686266660690308,
+      "cumulative_scored": 39168,
+      "cumulative_scored_by_category": {
+        "math": 29370,
+        "short": 9798
+      },
+      "fwd_bwd_s": 0.5696269499994742,
+      "kl_mean_by_category": {
+        "math": 0.22772717842688928,
+        "short": 0.09939228511247479
+      },
+      "loss": 0.19714737962931395,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 195,
+        "short": 61
+      },
+      "presentations_started": 3,
+      "rollout_s": 11.742531378000422,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0063207069997588405,
+      "teacher_s": 0.16684590699969704,
+      "update": 153,
+      "wall_s": 12.512492523999754
+    },
+    {
+      "clip_norm": 0.7026562094688416,
+      "cumulative_scored": 39424,
+      "cumulative_scored_by_category": {
+        "math": 29551,
+        "short": 9873
+      },
+      "fwd_bwd_s": 0.7528760280010829,
+      "kl_mean_by_category": {
+        "math": 0.24253111122721466,
+        "short": 0.11553970019022623
+      },
+      "loss": 0.20532659627497196,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 181,
+        "short": 75
+      },
+      "presentations_started": 4,
+      "rollout_s": 12.245259219999753,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.005829249000271375,
+      "teacher_s": 0.21162589699815726,
+      "update": 154,
+      "wall_s": 13.264067537999836
+    },
+    {
+      "clip_norm": 0.6962745785713196,
+      "cumulative_scored": 39680,
+      "cumulative_scored_by_category": {
+        "math": 29757,
+        "short": 9923
+      },
+      "fwd_bwd_s": 0.7158863639997435,
+      "kl_mean_by_category": {
+        "math": 0.2292530096850349,
+        "short": 0.2902510388940573
+      },
+      "loss": 0.24116668726492207,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 206,
+        "short": 50
+      },
+      "presentations_started": 4,
+      "rollout_s": 11.067253345999234,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.0057098799998129834,
+      "teacher_s": 0.21325337999951444,
+      "update": 155,
+      "wall_s": 12.039163895999991
+    },
+    {
+      "clip_norm": 0.4920259416103363,
+      "cumulative_scored": 39936,
+      "cumulative_scored_by_category": {
+        "math": 29957,
+        "short": 9979
+      },
+      "fwd_bwd_s": 0.9698293979990922,
+      "kl_mean_by_category": {
+        "math": 0.19306302785873414,
+        "short": 0.18831006592206126
+      },
+      "loss": 0.19202331743508694,
+      "lr": 0.0003,
+      "positions": 256,
+      "positions_by_category": {
+        "math": 200,
+        "short": 56
+      },
+      "presentations_started": 6,
+      "rollout_s": 11.56509260599978,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.00584715100012545,
+      "teacher_s": 0.27020405500024935,
+      "update": 156,
+      "wall_s": 12.866351179000048
+    },
+    {
+      "clip_norm": 0.7478172183036804,
+      "cumulative_scored": 40000,
+      "cumulative_scored_by_category": {
+        "math": 30000,
+        "short": 10000
+      },
+      "fwd_bwd_s": 0.43635499799984245,
+      "kl_mean_by_category": {
+        "math": 0.22342524417611057,
+        "short": 0.02630420100121271
+      },
+      "loss": 0.1587449018843472,
+      "lr": 0.0003,
+      "positions": 64,
+      "positions_by_category": {
+        "math": 43,
+        "short": 21
+      },
+      "presentations_started": 2,
+      "rollout_s": 2.3873439079998207,
+      "scale_after": 65536.0,
+      "scale_before": 65536.0,
+      "skipped": false,
+      "step_s": 0.006828391000453848,
+      "teacher_s": 0.09117973699994764,
+      "update": 157,
+      "wall_s": 2.9399722710004426
+    }
+  ]
+}
