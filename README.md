@@ -163,6 +163,101 @@ The 42 final MQAR checkpoints (`model_final.safetensors`) are not committed; the
 | `results/task2/analysis/` | Tables A (`A_*.csv`), B1-B3 (`B*.csv`), C1-C5 (`C*.csv`), prediction outcomes `P_predictions.csv`, `C_qualitative.txt` and `.jsonl`, `summary.json`, figures A1-A2, B1-B3, C1-C2 (PDF); rebuilt with `.venv/bin/python -m task2.analysis --out results/task2/analysis` |
 | `results/task2/figures/` | Report figures, rebuilt with `.venv/bin/python -m task2.analysis --figures-only --out results/task2/figures` |
 
+## Task 3: draft-model distillation for speculative decoding
+
+Protocol, decisions D1-D20, metric definitions, predictions P1-P7 and dated amendments AM1-AM4: `task3/PROTOCOL.md`, fixed before the results they govern. Target and teacher `Qwen/Qwen2.5-1.5B-Instruct`, draft and student `Qwen/Qwen2.5-0.5B-Instruct` with LoRA (r 8, alpha 16, q/k/v/o projections); off-policy and on-policy forward-KL distillation, seeds 6304 and 6305, 40,000 teacher-scored tokens per run; exact speculative sampling (`task3/spec.py`) at gamma 2 and 4.
+
+### Data and models
+
+| Source | Pin | sha256 |
+| --- | --- | --- |
+| Course data repository | commit `6a0a9ec9da7ef3d313ee3036cfec493886723644` (`data_lock/public_assets.json`) | |
+| GSM8K training questions `data/public_locked/gsm8k_train_locked.jsonl.gz` (500) | data repository commit above | decompressed `70adc54a8dd45432b2be6b4ab76aad886e4282ae2e55c50dc3119075a71f45d1` |
+| GSM8K test questions `data/public_locked/gsm8k_test_locked.jsonl.gz` (60 held out) | data repository commit above | decompressed `44e2e357ee52b0da9e870e724b9bd8cf8ac25f3cf5db5fe9f01f5263ed069d7a` |
+| GSM8K test IDs `data/public_manifests/gsm8k_test_ids.jsonl` | data repository commit above | `b0ad559360962ffe9445161d9e01d3f1f2ab75aa54cba1ad2d91346366b6dd55` |
+| Short-form training set `data/short_form/short_train.jsonl` (300) | data repository commit above | `50eb7a8240bb1e8bd17eef6e4758d4309a0369d330608ef419df14cd8eda67e5` |
+| Short-form test set `data/short_form/short_test.jsonl` (60 held out: 30 familiar, 30 shifted templates) | data repository commit above | `2563b25d65f43b92a179a22dd2fd4621dfe209758927a6ee29022798ec4e6b5d` |
+| Held-out hash list `task3/heldout_hashes.json.gz` | this repository | `92e3b5c461f907269a8eb679c06b9ad08266bbc167c4684380403e1c76f5d624` |
+| `Qwen/Qwen2.5-1.5B-Instruct` | revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`, FP16 | |
+| `Qwen/Qwen2.5-0.5B-Instruct` | revision `7ae557604adf67be50417f59c2c2f167def9a775`, FP16 | |
+
+Every run JSON records the hashes of the data files it read and the model revisions. The trained adapters and merged drafts are not committed; they stay in the notebook 1 output (`/kaggle/working/t3_artifacts`) with the sha256 of every file in `results/task3/nb1_artifacts_manifest.json` and in each training and merge run JSON.
+
+Deviation (protocol D1): prefix banks (i) target and (ii) original draft are produced by this repository's generator (`task3/banks.py`), not by the data repository's `scripts/setup_data.py --prefix-banks`. That script fails at `generate(generator=...)` under the pinned transformers 4.57.1, and it uses the models' generation config (repetition penalty 1.1), which is not the temperature-1, top-p-1 sampling law of the assignment and would make banks (i) and (iii) differ by construction. The generator keeps the script's 120 held-out prompts, one generation of at most 192 tokens per prompt and bank, its seed rule and its position bins (1-16, 17-32, 33-64, 65-192); every bank run JSON records the deviation.
+
+### Runs, in order
+
+Kaggle notebooks use two T4 GPUs and follow the Task 1 and 2 pattern: clone this repository at a pushed commit, pin the preinstalled torch, install `requirements-kaggle.txt` (peft, torchao removed), run `python scripts/prepare_data.py` and `python scripts/env_check.py`, the real-model preflight, a smoke run of the real entry points, a plan, one queue per GPU, then `summary`, `check` and `zip` of the notebook module. Each zip is imported on the Mac (sha256-checked, never overwriting) with an import record in `results/task3/`.
+
+1. **Mac**: held-out hash list, fixed-64 prompt IDs and the sampler check (Markov toy, 100,000 sequences per gamma, negative control), all committed before any model output:
+
+   ```bash
+   .venv/bin/python -m task3.make_heldout_hashes --out task3/heldout_hashes.json.gz
+   .venv/bin/python -m task3.fixed64 --out task3/fixed64_ids.json
+   .venv/bin/python -m task3.sampler_check --out results/task3/sampler_check.json
+   ```
+
+2. **Kaggle, notebook `atml-pa4-t3-nb1`** (code commit `46a4b9f`; `python -m task3.kaggle_nb1 jobs --stage main --jobs-dir <dir> --artifacts /kaggle/working/t3_artifacts --preflight results/task3/preflight/nb1_preflight.json`): preflight, prefix banks (i)-(iii), teacher collection, the four training runs, merges and own-student banks.
+
+   ```bash
+   python -m task3.preflight --out results/task3/preflight/nb1_preflight.json
+   python -m task3.banks --kind teacher --out results/task3/banks/teacher.jsonl.gz
+   python -m task3.banks --kind exact_spec_original_gamma4 --preflight results/task3/preflight/nb1_preflight.json --out results/task3/banks/exact_spec_original_gamma4.jsonl.gz
+   python -m task3.collect --out results/task3/collection/teacher_collection.jsonl.gz
+   python -m task3.train --method off_policy --seed 6304 --collection results/task3/collection/teacher_collection.jsonl.gz --adapter-dir /kaggle/working/t3_artifacts/adapters/off_policy_6304 --out results/task3/train/off_policy_6304
+   python -m task3.train --method on_policy --seed 6304 --adapter-dir /kaggle/working/t3_artifacts/adapters/on_policy_6304 --out results/task3/train/on_policy_6304
+   python -m task3.merge --train-json results/task3/train/on_policy_6304/run.json --adapter-dir /kaggle/working/t3_artifacts/adapters/on_policy_6304 --merged-dir /kaggle/working/t3_artifacts/merged/on_policy_6304 --out results/task3/merge/on_policy_6304.json
+   python -m task3.banks --kind own --run-name on_policy_6304 --draft-path /kaggle/working/t3_artifacts/merged/on_policy_6304 --out results/task3/banks/own_on_policy_6304.jsonl.gz
+   ```
+
+   (likewise `original_draft` and every run; the full list is written by the `jobs` command). Import record `results/task3/nb1_import.json`, artifact hashes `results/task3/nb1_artifacts_manifest.json`.
+3. **Kaggle, notebook `atml-pa4-t3-nb2`** (code commit `33bd9e6`), with the notebook 1 output attached as input: `python -m task3.kaggle_nb2 locate --input-root /kaggle/input --manifest results/task3/nb1_artifacts_manifest.json --out <file>` finds the `t3_artifacts` directory and checks every file against the manifest; the preflight is repeated under the AM3 rules; then `python -m task3.kaggle_nb2 jobs --stage eval` (both GPUs) and `--stage timing` (GPU 0 alone, GPU 1 idle), each with `--jobs-dir <dir> --artifacts <t3_artifacts> --preflight results/task3/preflight/nb2_preflight.json`:
+
+   ```bash
+   python -m task3.preflight --out results/task3/preflight/nb2_preflight.json
+   python -m task3.bankeval --bank teacher --artifacts <t3_artifacts> --out results/task3/bankeval/teacher.json
+   python -m task3.standalone --draft on_policy_6304 --artifacts <t3_artifacts> --out results/task3/standalone/on_policy_6304.json
+   python -m task3.costs --artifacts <t3_artifacts> --out results/task3/costs/costs.json
+   python -m task3.bench --phase speed --reps 1 --artifacts <t3_artifacts> --out results/task3/bench/bench_rep1.json
+   python -m task3.bench --phase speed --reps 2 --artifacts <t3_artifacts> --out results/task3/bench/bench_rep2.json
+   python -m task3.bench --phase fixed64 --reps 1,2 --artifacts <t3_artifacts> --out results/task3/bench/fixed64.json
+   python -m task3.bench --phase unmerged --reps 1,2 --artifacts <t3_artifacts> --out results/task3/bench/unmerged.json
+   ```
+
+   (`bankeval` for all seven banks, `standalone` for all five drafts). Import record `results/task3/nb2_import.json`.
+4. **Mac, analysis**: every Task 3 table, prediction verdict, qualitative selection and figure, rebuilt from the committed results (stored summaries recomputed from the per-example files and asserted equal); the output directory must not exist:
+
+   ```bash
+   .venv/bin/python -m task3.analysis --out results/task3/analysis_v2
+   .venv/bin/python -m task3.analysis --figures-only --out results/task3/figures_v2
+   ```
+
+   The first command decodes the qualitative selections with the target tokenizer (Hugging Face cache or download). The first analysis directory (`results/task3/analysis`, commit `993b008`) labelled both P2 seed pairs with seed 6304; it was removed and replaced by `analysis_v2`, whose numbers are otherwise identical.
+
+On the Mac, `.venv/bin/python -m pytest -q tests/test_t3_*.py` covers the sampler, scorer, banks, distillation, evaluation entry points and notebook helpers end to end with tiny random models, and the analysis on a synthetic results tree.
+
+### Results
+
+| Path | Content |
+| --- | --- |
+| `results/task3/sampler_check.json` | Markov-toy chi-squared tests (correct sampler and negative control) with joint sequence probabilities |
+| `results/task3/preflight/` | FP32 and FP16 cache-path preflights of notebooks 1 and 2 |
+| `results/task3/banks/` | Prefix banks (i)-(iii) and the four own-student banks: sequences, saved positions, producing model and seed |
+| `results/task3/collection/` | Frozen teacher collection (5,300 responses) |
+| `results/task3/train/<run>/` | Per update: loss, KL by category, clip norm, gradient scale, timing; per presentation: source ID, rollout seed, response tokens, termination, scored tokens |
+| `results/task3/merge/` | Merged-draft hashes and the merged-versus-unmerged logit error (D20) |
+| `results/task3/bankeval/` | Per bank: per-position forward KL, reverse KL, TV, greedy agreement, target entropy and top-5 tokens of all six models (`.npz`), cell means |
+| `results/task3/bench/` | Speed benchmark (two repetitions), fixed-64 diagnostic and unmerged timing: one record per timed run (`*_runs.jsonl.gz`) and per-round arrays (`*_rounds.npz`) |
+| `results/task3/costs/` | Isolated decode and verification costs at context 64-512, c and v_gamma, parameter counts |
+| `results/task3/standalone/` | Standalone draft responses with extracted answers, correctness and format compliance (scorer `t3-scorer-v1`) |
+| `results/task3/analysis_v2/` | Tables (CSV and JSON) for sampler correctness, distillation, bank alignment, the (i) versus (iii) consistency check, speculative decoding, workload and length breakdowns, fixed-64, unmerged timing, standalone accuracy, deployment break-even, predictions P1-P7 (`predictions.csv`), `qualitative.txt` and `.jsonl`, `summary.json`, figures (PDF) |
+| `results/task3/figures_v2/` | Report figures, rebuilt with `.venv/bin/python -m task3.analysis --figures-only --out results/task3/figures_v2` |
+
+### Attribution (Task 3)
+
+- `task3/banks.py` re-implements the prompt list, seed rule and position bins of the course data repository's `scripts/setup_data.py --prefix-banks` (see the deviation above); no code is copied.
+- LoRA adapters, training and merging use [peft](https://github.com/huggingface/peft) 0.22.0; the speculative sampler, distillation loop and analysis are written in this repository.
+
 ## Attribution
 
 - Course data repository [AbDu11aHHH/atml-pa4-datasets](https://github.com/AbDu11aHHH/atml-pa4-datasets) (commit `6a0a9ec`), whose scripts prepare the fixed dataset selections and are called rather than copied. Its MQAR generator (`scripts/mqar_generator.py`) produces the Task 2 training streams; it is loaded from the data repository after a sha256 check, not copied.
