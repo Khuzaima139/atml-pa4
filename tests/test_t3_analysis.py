@@ -23,7 +23,8 @@ TABLES = {"train_curve", "bank_cells", "spec_conditions", "spec_depth", "spec_de
           "consistency_i_vs_iii", "spec_by_workload", "spec_compare_to_original", "spec_by_output_length", "fixed64",
           "unmerged_vs_merged", "merge_logit_error", "isolated_costs", "bank_expected_vs_measured", "standalone",
           "standalone_compare_to_original", "deployment_break_even", "seed_differences", "P2_contrast",
-          "P3_contrast", "P7_s2_minus_s4", "predictions"}
+          "P3_contrast", "P7_s2_minus_s4", "P7_throughput_s2_minus_s4", "predictions",
+          "standalone_by_template_family", "standalone_by_template_family_compare"}
 OUTPUTS = ({f"{t}.{e}" for t in TABLES for e in ("csv", "json")} | set(F.FIGURE_FILES)
            | {"qualitative.jsonl", "qualitative.txt", "summary.json", "sampler_extra.json", "run.json"})
 
@@ -57,7 +58,20 @@ def test_outputs(out):
     assert s["analysis_id"] == A.ANALYSIS_ID and s["tables"]["spec_conditions"] == 10
     assert s["tables"]["predictions"] == 7 and s["tables"]["bank_cells"] == 7 * 5 * 4 * 6
     assert {r["prediction"] for r in rows(out / "predictions.csv")} == {f"P{i}" for i in range(1, 8)}
-    assert all(r["verdict"] in ("supported", "contradicted", "inconclusive") for r in rows(out / "predictions.csv"))
+    pred = rows(out / "predictions.csv")
+    assert all(r["verdict"] in ("supported", "contradicted", "inconclusive") for r in pred)
+    for r in pred:
+        if r["prediction"] in ("P5", "P6", "P7"):
+            assert r["verdict_post_hoc_am5"] in ("supported", "contradicted", "inconclusive")
+            assert r["metric_post_hoc_am5"] == "throughput ratio"
+        else:
+            assert r["verdict_post_hoc_am5"] == "" and r["units_post_hoc_am5"] == ""
+    sc = rows(out / "spec_conditions.csv")
+    assert all(float(r["throughput_ratio_ci_low"]) <= float(r["throughput_ratio"]) <= float(r["throughput_ratio_ci_high"])
+               and float(r["pooled_tps_ratio"]) > 0 for r in sc)
+    assert len(rows(out / "standalone_by_template_family.csv")) == 6 * 5 * 2
+    assert len(rows(out / "standalone_by_template_family_compare.csv")) == 6 * 4 * 2
+    assert len(rows(out / "fixed64.csv")) == 10 and "throughput_ratio_ci_low" in rows(out / "fixed64.csv")[0]
     for name in TABLES:
         assert json.loads((out / f"{name}.json").read_text()) is not None
     q = (out / "qualitative.txt").read_text()
@@ -199,7 +213,7 @@ def test_figure_sizes_and_fonts(out):
     for n in F.FIGURE_FILES:
         w, h = info[n]
         assert w <= 5.5 + 1e-6 and h <= 4.0
-        if n in ("T3_speedup_vs_model.pdf", "T3_bank_vs_measured_acceptance.pdf"):
+        if n == "T3_bank_vs_measured_acceptance.pdf":
             assert w <= 2.7 + 1e-6
 
 
@@ -233,3 +247,74 @@ def test_committed_results_compute():
     assert len(R["T"]["predictions"]) == 7 and len(R["T"]["spec_conditions"]) == 10
     assert {"bankeval", "bench", "standalone", "train", "costs"} <= set(R["checks"])
     assert Path(root).exists()
+
+
+def _pair_records(specs):
+    """specs: [(item, spec_tokens, spec_s, target_tokens, target_s)] -> run records and rounds of one gamma-2 phase."""
+    recs, rows_ = [], {c: [] for c in A.ROUND_COLS}
+    mem = {"reported_peak_bytes": 1}
+    for i, (item, tok, ts, tok_t, tt) in enumerate(specs):
+        recs.append({"kind": "target_only", "rep": 1, "pair_index": i, "paired_draft": "original", "paired_gamma": 2,
+                     "seed": i, "item_index": item, "order_index": 2 * i, "total_s": tt, "output_tokens": tok_t,
+                     "termination": "cap", "prefill_s": 0.0, "memory": mem})
+        recs.append({"kind": "speculative", "rep": 1, "pair_index": i, "draft": "original", "gamma": 2, "seed": i,
+                     "item_index": item, "order_index": 2 * i + 1, "group": "math", "prompt_id": f"p{item}",
+                     "total_s": ts, "output_tokens": tok, "termination": "eos" if tok < 64 else "cap",
+                     "accepted": 1, "examined": 2, "proposed": 2, "target_verification_passes": 1,
+                     "draft_forward_calls": 2, "prefill_target_s": 0.0, "prefill_draft_s": 0.0, "host_s": 0.0,
+                     "memory": mem, "n_rounds": 1, **{f"{c}_s_total": 0.0 for c in ("draft", "verify", "accept", "cache")}})
+        for c in A.ROUND_COLS:
+            rows_[c].append(2 * i + 1 if c == "run_index" else (2 if c in ("proposed", "examined") else
+                                                                  (1 if c == "accepted" else 0)))
+    rounds = {c: np.array(v) for c, v in rows_.items()}
+    return {"runs": recs, "rounds": rounds}
+
+
+def test_throughput_ratio_differs_from_time_ratio_for_unequal_lengths():
+    """Pair 1: the speculative run stops at EOS after 16 tokens in 1 s; the target-only run returns 64 tokens in
+    6.4 s. Pair 2: both return 64 tokens, 5.12 s against 6.4 s."""
+    D = {"bench": {"x": _pair_records([(0, 16, 1.0, 64, 6.4), (1, 64, 5.12, 64, 6.4)])}}
+    P, runs = A.per_prompt(D, ("x",))
+    a = P[("original", 2)]
+    assert a["ratio"].tolist() == pytest.approx([6.4, 1.25])
+    assert a["thr"].tolist() == pytest.approx([1.6, 1.25])
+    assert a["ratio"].mean() == pytest.approx(3.825) and a["thr"].mean() == pytest.approx(1.425)
+    pooled = A._pooled_tps_ratio(a["tokens"].sum(), a["lat_sum"].sum(), a["tok_t"].sum(), a["lat_t_sum"].sum())
+    assert pooled == pytest.approx((80 / 6.12) / (128 / 12.8))
+    assert [r["thr"] for r in runs] == pytest.approx([1.6, 1.25])
+
+
+def test_length_bins_time_and_throughput_ratio():
+    D = {"bench": {"x": _pair_records([(0, 16, 1.0, 64, 6.4), (1, 64, 5.12, 64, 6.4), (2, 16, 2.0, 64, 6.4),
+                                       (3, 64, 6.4, 64, 6.4)])}}
+    P, runs = A.per_prompt(D, ("x",))
+    cells = {c["output_tokens_bin"]: c for c in A.length_bins(runs, A.Boot(200))
+             if c["draft"] == "original" and c["gamma"] == 2}
+    short = cells["1-16"]
+    assert short["n_runs"] == 2 and short["mean_time_ratio"] == pytest.approx((6.4 + 3.2) / 2)
+    assert short["mean_throughput_ratio"] == pytest.approx((1.6 + 0.8) / 2)
+    assert short["mean_throughput_ratio_ci_low"] <= short["mean_throughput_ratio"] <= short["mean_throughput_ratio_ci_high"]
+    full = cells["64"]
+    assert full["mean_time_ratio"] == pytest.approx(full["mean_throughput_ratio"])
+    assert cells["17-32"]["n_runs"] == 0 and cells["17-32"]["mean_throughput_ratio"] is None
+
+
+def test_p5_verdict_rule():
+    assert A.p5_verdict(True, 0.9, -0.2, -0.05)[0] == "supported"
+    assert A.p5_verdict(False, 1.1, 0.05, 0.2)[0] == "contradicted"
+    assert A.p5_verdict(True, 0.99, -0.1, 0.05)[0] == "inconclusive"
+
+
+def test_throughput_p7_and_per_template_tables(tree, out):
+    sc = {(r["draft"], r["gamma"]): r for r in rows(out / "spec_conditions.csv")}
+    p7 = {r["draft"]: r for r in rows(out / "P7_throughput_s2_minus_s4.csv")}
+    for d, r in p7.items():
+        assert float(r["point"]) == pytest.approx(float(sc[(d, "2")]["throughput_ratio"])
+                                                  - float(sc[(d, "4")]["throughput_ratio"]))
+    recs = read_jsonl(tree / "standalone" / "original_responses.jsonl.gz")
+    tpl = "0_familiar"
+    items = sorted({r["item_index"] for r in recs if r["template"] == tpl})
+    fo = np.mean([np.mean([r["format_ok"] for r in recs if r["item_index"] == j]) for j in items])
+    row = next(x for x in rows(out / "standalone_by_template_family.csv")
+               if x["draft"] == "original" and x["template"] == tpl and x["metric"] == "format_compliance")
+    assert float(row["point"]) == pytest.approx(fo) and int(row["n_items"]) == len(items)

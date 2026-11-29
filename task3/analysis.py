@@ -3,13 +3,17 @@ figures, from the committed Task 3 results only.
 
 Reads files under --results (default results/task3) and writes a new directory --out.
 
-    python -m task3.analysis --out results/task3/analysis_v2
-    python -m task3.analysis --figures-only --out results/task3/figures_v2
+    python -m task3.analysis --out results/task3/analysis_v3
+    python -m task3.analysis --figures-only --out results/task3/figures_v3
 
 Values stored in run JSONs (bank-evaluation cell means, benchmark summaries, standalone summaries and scores,
 training summaries, cost ratios) are recomputed from the per-example files and asserted equal before any table is
 written. Every table is written as CSV and JSON. --figures-only recomputes the figure tables from the committed
 results, checks them against the CSV files in --analysis and writes only the figures.
+
+Speedup metrics: the committed time ratio (target-only time / speculative time, protocol Section 3) and, added by
+protocol amendment AM5 (post hoc), the throughput ratio ((speculative tokens / speculative time) / (target-only tokens
+/ target-only time)) per prompt and the pooled tokens-per-second ratio; both are tabulated and neither replaces the other.
 
 Uncertainty (protocol D18): paired percentile bootstrap over prompts, 10,000 resamples, seed 6304; repetitions are
 averaged within a prompt first (pooled counts are summed over repetitions within a prompt); each training seed is
@@ -36,7 +40,7 @@ from task3.evalsetup import DRAFTS, GAMMAS, GROUPS, REPS, RUNS
 from task3.scorer import SCORER_ID, score_math, score_short
 from task3.standalone import summarize as standalone_summarize
 
-ANALYSIS_ID = "t3-analysis-v1"
+ANALYSIS_ID = "t3-analysis-v2"
 ROUND_RULE = "stored values are unrounded; displayed values use 4 significant digits (Python format '.4g')"
 REL_TOL = 1e-9
 BOOT_RESAMPLES = B.DEFAULT_RESAMPLES
@@ -483,6 +487,8 @@ def per_prompt(D, phases):
                    "passes": r["target_verification_passes"], "tokens": r["output_tokens"],
                    "draft_calls": r["draft_forward_calls"], "lat": r["total_s"], "lat_t": t["total_s"],
                    "tps": r["output_tokens"] / r["total_s"], "tps_t": t["output_tokens"] / t["total_s"],
+                   "thr": (r["output_tokens"] / r["total_s"]) / (t["output_tokens"] / t["total_s"]),
+                   "tok_t": t["output_tokens"], "lat_sum": r["total_s"], "lat_t_sum": t["total_s"],
                    "eos": float(r["termination"] == "eos"), "cap": float(r["termination"] == "cap"),
                    "eos_t": float(t["termination"] == "eos"),
                    "prefill": r["prefill_target_s"] + r["prefill_draft_s"], "prefill_t": t["prefill_s"],
@@ -499,10 +505,10 @@ def per_prompt(D, phases):
         check(len(nrep) == 1, f"{key}: unequal repetitions per item")
         arr = {"items": np.array(items), "group": [by[j][0]["group"] for j in items],
                "prompt_id": [by[j][0]["prompt_id"] for j in items], "n_reps": nrep.pop()}
-        for k in ("ratio", "lat", "lat_t", "tps", "tps_t", "prefill", "prefill_t", "host"):
+        for k in ("ratio", "thr", "lat", "lat_t", "tps", "tps_t", "prefill", "prefill_t", "host"):
             arr[k] = np.array([np.mean([r[k] for r in by[j]]) for j in items])
         for k in ("accepted", "examined", "proposed", "passes", "tokens", "draft_calls", "eos", "cap", "eos_t",
-                  "rounds", "draft_s", "verify_s", "accept_s", "cache_s"):
+                  "rounds", "draft_s", "verify_s", "accept_s", "cache_s", "tok_t", "lat_sum", "lat_t_sum"):
             arr[k] = np.array([np.sum([r[k] for r in by[j]]) for j in items], float)
         arr["ex_d"] = np.array([np.sum([r["ex_d"] for r in by[j]], axis=0) for j in items])
         arr["ac_d"] = np.array([np.sum([r["ac_d"] for r in by[j]], axis=0) for j in items])
@@ -523,6 +529,11 @@ def cv(D):
     return at["c"], at["v"]
 
 
+def _pooled_tps_ratio(tok, lat, tok_t, lat_t):
+    """Pooled tokens per second of the speculative runs over pooled tokens per second of the target-only runs."""
+    return (tok / lat) / (tok_t / lat_t)
+
+
 def spec_rows(D, P, boot, groups=("all",)):
     """Per draft x gamma (x group): system metrics, measured S with interval, S_hat, break-even alpha."""
     c, v = cv(D)
@@ -538,6 +549,12 @@ def spec_rows(D, P, boot, groups=("all",)):
                 alpha = sub["accepted"].sum() / sub["examined"].sum()
                 S = float(sub["ratio"].mean())
                 S_b = W @ sub["ratio"] / n
+                thr = float(sub["thr"].mean())
+                thr_b = W @ sub["thr"] / n
+                pool = _pooled_tps_ratio(sub["tokens"].sum(), sub["lat_sum"].sum(), sub["tok_t"].sum(),
+                                         sub["lat_t_sum"].sum())
+                pool_b = _pooled_tps_ratio(W @ sub["tokens"], W @ sub["lat_sum"], W @ sub["tok_t"],
+                                           W @ sub["lat_t_sum"])
                 a_b = (W @ sub["accepted"]) / (W @ sub["examined"])
                 sh = float(shat(alpha, g, c[d], v[f"gamma{g}"]))
                 sh_b = shat(a_b, g, c[d], v[f"gamma{g}"])
@@ -565,6 +582,14 @@ def spec_rows(D, P, boot, groups=("all",)):
                        "alpha_hat": float(alpha), "c": c[d], "v_gamma": v[f"gamma{g}"], "S_hat": sh,
                        "S_hat_ci": interval(sh_b), "S_minus_S_hat": S - sh, "S_minus_S_hat_ci": interval(S_b - sh_b),
                        "abs_rel_gap_S_vs_S_hat": abs(S - sh) / sh,
+                       "throughput_ratio": thr, "throughput_ratio_ci": interval(thr_b),
+                       "throughput_ratio_minus_1_ci": interval(thr_b - 1),
+                       "pooled_tps_ratio": float(pool), "pooled_tps_ratio_ci": interval(pool_b),
+                       "throughput_ratio_minus_S_hat": thr - sh,
+                       "throughput_ratio_minus_S_hat_ci": interval(thr_b - sh_b),
+                       "abs_rel_gap_throughput_vs_S_hat": abs(thr - sh) / sh,
+                       "mean_output_tokens": float(sub["tokens"].sum() / (n * A["n_reps"])),
+                       "mean_output_tokens_target_only": float(sub["tok_t"].sum() / (n * A["n_reps"])),
                        "break_even_alpha": "none" if be is None else be,
                        "n_resamples": BOOT_RESAMPLES, "seed": BOOT_SEED}
                 if grp == "all":
@@ -603,6 +628,7 @@ def spec_compare(P, boot):
             check(np.array_equal(A["items"], o["items"]), f"spec compare {d}: items differ")
             for metric, f_point, f_boot in (
                     ("S_measured", lambda X: X["ratio"].mean(), lambda X: W @ X["ratio"] / n),
+                    ("throughput_ratio", lambda X: X["thr"].mean(), lambda X: W @ X["thr"] / n),
                     ("tokens_per_s", lambda X: X["tps"].mean(), lambda X: W @ X["tps"] / n),
                     ("accepted_per_examined", lambda X: X["accepted"].sum() / X["examined"].sum(),
                      lambda X: (W @ X["accepted"]) / (W @ X["examined"]))):
@@ -612,7 +638,21 @@ def spec_compare(P, boot):
     return out
 
 
-def length_bins(runs):
+def _valid_interval(num, den):
+    """Percentile interval of num / den over the resamples with a positive denominator, and their count."""
+    ok = den > 0
+    if not ok.any():
+        return [None, None], 0
+    return interval(num[ok] / den[ok]), int(ok.sum())
+
+
+def length_bins(runs, boot):
+    """Per draft x gamma x speculative output-length bin: counts, acceptance, and the mean time ratio and mean
+    throughput ratio over the runs in the bin with prompt-level bootstrap intervals (resamples in which no run of
+    the bin is drawn are left out; their number is reported)."""
+    items = sorted({r["item"] for r in runs})
+    pos = {j: i for i, j in enumerate(items)}
+    W = boot.W(len(items))
     out = []
     for d in DRAFTS:
         for g in GAMMAS:
@@ -622,13 +662,20 @@ def length_bins(runs):
                         "n_runs": len(rows)}
                 if rows:
                     s = {k: sum(r[k] for r in rows) for k in ("accepted", "examined", "passes", "tokens")}
+                    idx = np.array([pos[r["item"]] for r in rows])
+                    cnt = np.bincount(idx, minlength=len(items)).astype(float)
                     cell.update(accepted_per_examined=s["accepted"] / s["examined"] if s["examined"] else None,
                                 target_passes_per_output_token=s["passes"] / s["tokens"],
-                                mean_time_ratio=float(np.mean([r["ratio"] for r in rows])),
                                 eos_count=int(sum(r["eos"] for r in rows)))
+                    for name, key in (("mean_time_ratio", "ratio"), ("mean_throughput_ratio", "thr")):
+                        v = np.bincount(idx, weights=[r[key] for r in rows], minlength=len(items))
+                        ci, nv = _valid_interval(W @ v, W @ cnt)
+                        cell.update({name: float(v.sum() / cnt.sum()), f"{name}_ci_low": ci[0],
+                                     f"{name}_ci_high": ci[1], f"{name}_n_valid_resamples": nv})
                 else:
-                    cell.update(accepted_per_examined=None, target_passes_per_output_token=None,
-                                mean_time_ratio=None, eos_count=None)
+                    cell.update(accepted_per_examined=None, target_passes_per_output_token=None, eos_count=None,
+                                **{k: None for n in ("mean_time_ratio", "mean_throughput_ratio")
+                                   for k in (n, f"{n}_ci_low", f"{n}_ci_high", f"{n}_n_valid_resamples")})
                 out.append(cell)
     return out
 
@@ -660,10 +707,11 @@ def depth_rows(P, boot):
 def fixed64_rows(D, boot):
     P, _ = per_prompt(D, ("fixed64",))
     rows = spec_rows(D, P, boot)
-    keep = ("draft", "draft_label", "gamma", "n_prompts", "n_runs", "S_measured", "S_ci", "accepted_per_examined",
+    keep = ("draft", "draft_label", "gamma", "n_prompts", "n_runs", "S_measured", "S_ci", "throughput_ratio",
+            "throughput_ratio_ci", "pooled_tps_ratio", "pooled_tps_ratio_ci", "accepted_per_examined",
             "target_passes_per_output_token", "tokens_per_s", "tokens_per_s_target_only", "latency_s",
             "latency_s_target_only", "S_hat", "eos_count", "cap_count", "n_resamples", "seed")
-    return [{k: r[k] for k in keep} for r in rows]
+    return flat_ci([{k: r[k] for k in keep} for r in rows])
 
 
 def unmerged_rows(D, boot):
@@ -831,6 +879,42 @@ def standalone_rows(D, boot):
     return out, diffs
 
 
+def standalone_templates(D, boot):
+    """Post hoc breakdown (AM5): accuracy and format compliance per short-form template family (family index x
+    familiar or shifted split), per draft, with prompt-level bootstrap intervals and paired differences against the
+    original draft. A breakdown of the committed standalone responses; no new metric."""
+    def per_item(d, tpl):
+        recs = [r for r in D["standalone"][d]["responses"] if r["template"] == tpl]
+        items = sorted({r["item_index"] for r in recs})
+        by = {j: [r for r in recs if r["item_index"] == j] for j in items}
+        return (items, np.array([np.mean([x["correct"] for x in by[j]]) for j in items]),
+                np.array([np.mean([x["format_ok"] for x in by[j]]) for j in items]),
+                sum(r["termination"] == "cap" for r in recs), len(recs))
+    templates = sorted({r["template"] for r in D["standalone"]["original"]["responses"] if r["template"]})
+    out, diffs = [], []
+    for tpl in templates:
+        fam, split = tpl.split("_")
+        io, ao, fo, _, _ = per_item("original", tpl)
+        W = boot.W(len(io))
+        for d in DRAFTS:
+            items, acc, fmt_, trunc, nresp = per_item(d, tpl)
+            check(items == io, f"standalone {d} {tpl}: items differ from the original draft")
+            out.append(boot_row(float(acc.mean()), interval(W @ acc / len(io)), draft=d, draft_label=DRAFT_LABEL[d],
+                                template=tpl, family=int(fam), split=split, metric="accuracy",
+                                n_items=len(io), n_responses=nresp,
+                                truncated=int(trunc)))
+            out.append(boot_row(float(fmt_.mean()), interval(W @ fmt_ / len(io)), draft=d,
+                                draft_label=DRAFT_LABEL[d], template=tpl, family=int(fam), split=split,
+                                metric="format_compliance", n_items=len(io), n_responses=nresp, truncated=int(trunc)))
+            if d != "original":
+                for metric, x, y in (("accuracy", acc, ao), ("format_compliance", fmt_, fo)):
+                    dif = x - y
+                    diffs.append(boot_row(float(dif.mean()), interval(W @ dif / len(io)), draft=d, template=tpl,
+                                          comparison=f"{DRAFT_LABEL[d]} minus original", metric=metric,
+                                          n_items=len(io)))
+    return out, diffs
+
+
 def deployment(D, P, costs):
     """Distillation cost / measured per-request time saved, per trained draft and gamma; 'none' without saving."""
     out = []
@@ -881,6 +965,14 @@ def sampler_tables(D):
 
 
 # ------------------------------------------------------------------------------------------------ predictions
+def _posthoc(v="", why="", units=(), measured=None, notes=""):
+    """Columns of the post hoc (AM5) throughput-ratio verdict; empty for predictions it does not concern."""
+    return {"verdict_post_hoc_am5": v, "reason_post_hoc_am5": why,
+            "units_post_hoc_am5": json.dumps([[u[0], u[1], u[2], u[3]] for u in units]) if units else "",
+            "measured_post_hoc_am5": json.dumps(measured) if measured is not None else "",
+            "metric_post_hoc_am5": "throughput ratio" if v else "", "notes_post_hoc_am5": notes}
+
+
 def verdict(units, sign):
     """units: [(name, point, lo, hi)]; sign +1 predicts > 0, -1 predicts < 0 (protocol Section 5 rule)."""
     def holds(p, lo, hi, s):
@@ -959,14 +1051,38 @@ def s2_minus_s4(P, boot):
     return out
 
 
+def s2_minus_s4_throughput(P, boot):
+    """Post hoc (AM5): the P7 contrast under the throughput ratio."""
+    out = []
+    for d in DRAFTS:
+        a, b = P[(d, 2)], P[(d, 4)]
+        check(np.array_equal(a["items"], b["items"]), f"{d}: items differ between gammas")
+        n = len(a["items"])
+        W = boot.W(n)
+        dif = a["thr"] - b["thr"]
+        out.append(boot_row(float(dif.mean()), interval(W @ dif / n), draft=d,
+                            statistic="throughput ratio at gamma 2 minus at gamma 4 (post hoc, AM5)",
+                            throughput_2=float(a["thr"].mean()), throughput_4=float(b["thr"].mean()), n_prompts=n))
+    return out
+
+
+def p5_verdict(c_ok, s, lo, hi):
+    """P5 rule: c >= 0.5 and the original draft's S_4 < 1 (interval of S_4 - 1 below 0); the rival needs c < 0.5
+    and S_4 > 1 with the interval above 0."""
+    less = s < 1 and hi < 0
+    more = s > 1 and lo > 0
+    v = "supported" if c_ok and less else ("contradicted" if (not c_ok) and more else "inconclusive")
+    return v, ("" if v != "inconclusive" else f"c >= 0.5: {c_ok}; S_4 - 1 interval [{lo}, {hi}]")
+
+
 def predictions(D, T, boot):
     rows = []
 
-    def add(pid, text, metric, units, sign, measured, notes=""):
+    def add(pid, text, metric, units, sign, measured, notes="", post=None):
         v, why = verdict(units, sign)
         rows.append({"prediction": pid, "protocol_text": text, "metric": metric, "verdict": v,
                      "reason": why, "units": json.dumps([[u[0], u[1], u[2], u[3]] for u in units]),
-                     "measured": json.dumps(measured), "notes": notes})
+                     "measured": json.dumps(measured), "notes": notes, **(post or _posthoc())})
 
     u = []
     for d in RUNS:
@@ -1002,10 +1118,9 @@ def predictions(D, T, boot):
     s4 = next(r for r in T["spec_conditions"] if r["draft"] == "original" and r["gamma"] == 4)
     c_ok = c["original"] >= 0.5
     s_lo, s_hi = s4["S_minus_1_ci_low"], s4["S_minus_1_ci_high"]
-    s_less = s4["S_measured"] < 1 and s_hi < 0
-    s_more = s4["S_measured"] > 1 and s_lo > 0
-    v = "supported" if c_ok and s_less else ("contradicted" if (not c_ok) and s_more else "inconclusive")
-    why = "" if v != "inconclusive" else (f"c >= 0.5: {c_ok}; S_4 - 1 interval [{s_lo}, {s_hi}]")
+    v, why = p5_verdict(c_ok, s4["S_measured"], s_lo, s_hi)
+    t_lo, t_hi = s4["throughput_ratio_minus_1_ci_low"], s4["throughput_ratio_minus_1_ci_high"]
+    vh, whyh = p5_verdict(c_ok, s4["throughput_ratio"], t_lo, t_hi)
     rows.append({"prediction": "P5", "protocol_text": "Measured c >= 0.5 on the T4 at batch 1, and the original "
                                                       "draft's measured S_4 < 1.",
                  "metric": "c (original draft, L = 128, no interval); S_4 - 1 of the original draft",
@@ -1013,21 +1128,34 @@ def predictions(D, T, boot):
                  "units": json.dumps([["c original", c["original"], None, None],
                                       ["S_4 - 1 original", s4["S_measured"] - 1, s_lo, s_hi]]),
                  "measured": json.dumps({"c": c, "S_4_original": s4["S_measured"]}),
-                 "notes": "c of every draft reported; c has no interval and is read as measured"})
+                 "notes": "c of every draft reported; c has no interval and is read as measured",
+                 **_posthoc(vh, whyh, [["c original", c["original"], None, None],
+                                       ["throughput ratio at gamma 4 - 1, original", s4["throughput_ratio"] - 1,
+                                        t_lo, t_hi]], {"c": c, "throughput_ratio_4_original": s4["throughput_ratio"]})})
 
     sp = T["spec_conditions"]
     u = [(f"{r['draft']} gamma {r['gamma']}", r["S_minus_S_hat"], r["S_minus_S_hat_ci_low"],
           r["S_minus_S_hat_ci_high"]) for r in sp]
     rival = {f"{r['draft']} gamma {r['gamma']}": r["abs_rel_gap_S_vs_S_hat"] for r in sp}
+    uh = [(f"{r['draft']} gamma {r['gamma']}", r["throughput_ratio_minus_S_hat"],
+           r["throughput_ratio_minus_S_hat_ci_low"], r["throughput_ratio_minus_S_hat_ci_high"]) for r in sp]
+    rivalh = {f"{r['draft']} gamma {r['gamma']}": r["abs_rel_gap_throughput_vs_S_hat"] for r in sp}
+    vh, whyh = verdict(uh, -1)
     add("P6", "Measured S_gamma is below S_hat_gamma for every draft and gamma.",
         "S - S_hat; prompts resampled and both S and S_hat (through alpha_hat) recomputed", u, -1,
         {"S_minus_S_hat": {x[0]: x[1] for x in u}, "abs_rel_gap": rival},
         notes="rival |S - S_hat| / S_hat < 5% holds for " + str(sum(v < 0.05 for v in rival.values()))
-              + f" of {len(rival)} conditions")
+              + f" of {len(rival)} conditions",
+        post=_posthoc(vh, whyh, uh, {"throughput_ratio_minus_S_hat": {x[0]: x[1] for x in uh},
+                                     "abs_rel_gap": rivalh},
+                      notes="rival |throughput ratio - S_hat| / S_hat < 5% holds for "
+                            + str(sum(v < 0.05 for v in rivalh.values())) + f" of {len(rivalh)} conditions"))
 
     u = [(r["draft"], r["point"], r["ci_low"], r["ci_high"]) for r in T["P7_s2_minus_s4"]]
+    uh = [(r["draft"], r["point"], r["ci_low"], r["ci_high"]) for r in T["P7_throughput_s2_minus_s4"]]
+    vh, whyh = verdict(uh, +1)
     add("P7", "For every draft, S_2 >= S_4.", "S_2 - S_4 per draft (paired over prompts)", u, +1,
-        {x[0]: x[1] for x in u})
+        {x[0]: x[1] for x in u}, post=_posthoc(vh, whyh, uh, {x[0]: x[1] for x in uh}))
     return rows
 
 
@@ -1102,7 +1230,7 @@ def qualitative(D, P, decode):
 
 
 # ------------------------------------------------------------------------------------------------ building
-FIGURE_TABLES = ("train_curve", "bank_cells", "spec_conditions")
+FIGURE_TABLES = ("train_curve", "bank_cells", "spec_conditions", "fixed64")
 
 
 def seed_differences(T):
@@ -1120,6 +1248,8 @@ def seed_differences(T):
                 "bank_i_one_minus_tv_1_64": lambda r: bc[("teacher", r, "all", "1-64")]["one_minus_tv"],
                 "bank_i_forward_kl_1_64": lambda r: bc[("teacher", r, "all", "1-64")]["forward_kl"],
                 **{f"S_{g}": (lambda g: lambda r: sp[(r, g)]["S_measured"])(g) for g in GAMMAS},
+                **{f"throughput_ratio_{g}": (lambda g: lambda r: sp[(r, g)]["throughput_ratio"])(g)
+                   for g in GAMMAS},
                 **{f"accepted_per_examined_gamma{g}": (lambda g: lambda r: sp[(r, g)]["accepted_per_examined"])(g)
                    for g in GAMMAS},
                 **{f"standalone_accuracy_{g}": (lambda g: lambda r: st[(r, g)]["accuracy"])(g)
@@ -1137,6 +1267,7 @@ def compute(inp: Inputs, boot=None, full=True) -> dict:
     P, runs = per_prompt(D, ("bench_rep1", "bench_rep2"))
     T = {"train_curve": train_curve(D), "bank_cells": bank_cells(D)}
     T["spec_conditions"] = flat_ci(spec_rows(D, P, boot))
+    T["fixed64"] = fixed64_rows(D, boot)
     depth, depth_test = depth_rows(P, boot)
     T["spec_depth"], T["spec_depth_test"] = depth, depth_test
     if not full:
@@ -1146,8 +1277,8 @@ def compute(inp: Inputs, boot=None, full=True) -> dict:
               "train_summary": train_summary(D), "train_costs": train_costs(D),
               "bank_differences": bank_diffs(D, boot), "consistency_i_vs_iii": consistency(D, boot),
               "spec_by_workload": flat_ci(spec_rows(D, P, boot, groups=GROUPS)),
-              "spec_compare_to_original": spec_compare(P, boot), "spec_by_output_length": length_bins(runs),
-              "fixed64": flat_ci(fixed64_rows(D, boot)), "unmerged_vs_merged": unmerged_rows(D, boot),
+              "spec_compare_to_original": spec_compare(P, boot),
+              "spec_by_output_length": flat_ci(length_bins(runs, boot)), "unmerged_vs_merged": unmerged_rows(D, boot),
               "merge_logit_error": d20_rows(D), "isolated_costs": cost_rows(D)})
     T["bank_expected_vs_measured"] = [
         {"draft": d, "draft_label": DRAFT_LABEL[d], "gamma": g,
@@ -1158,11 +1289,13 @@ def compute(inp: Inputs, boot=None, full=True) -> dict:
         for d in DRAFTS for g in GAMMAS]
     sa, sa_d = standalone_rows(D, boot)
     T["standalone"], T["standalone_compare_to_original"] = sa, sa_d
+    T["standalone_by_template_family"], T["standalone_by_template_family_compare"] = standalone_templates(D, boot)
     T["deployment_break_even"] = deployment(D, P, T["train_costs"])
     T["seed_differences"] = seed_differences(T)
     T["P2_contrast"] = p2_contrast(D, boot)
     T["P3_contrast"] = p3_contrast(D, boot)
     T["P7_s2_minus_s4"] = s2_minus_s4(P, boot)
+    T["P7_throughput_s2_minus_s4"] = s2_minus_s4_throughput(P, boot)
     T["predictions"] = predictions(D, T, boot)
     return {"D": D, "T": T, "checks": chk, "P": P, "sampler_extra": extra}
 
@@ -1262,7 +1395,7 @@ def parse(argv=None):
     ap.add_argument("--allow-uncommitted", action="store_true", help="skip the committed-inputs check (tests)")
     ap.add_argument("--no-figures", action="store_true")
     ap.add_argument("--figures-only", action="store_true", help="only rebuild the figures")
-    ap.add_argument("--analysis", default=str(REPO_ROOT / "results" / "task3" / "analysis_v2"),
+    ap.add_argument("--analysis", default=str(REPO_ROOT / "results" / "task3" / "analysis_v3"),
                     help="analysis outputs whose figure tables --figures-only checks")
     return ap.parse_args(argv)
 

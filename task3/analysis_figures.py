@@ -111,32 +111,45 @@ def fig_round_time(T, out):
 
 
 def fig_speedup(T, out):
-    rows = T["spec_conditions"]
+    """Time ratio, throughput ratio and predicted S_hat per draft, one panel per gamma; the fixed-64 diagnostic
+    (both runs return 64 tokens, so time ratio and throughput ratio coincide) is the length-matched reference."""
+    rows = {(r["draft"], int(r["gamma"])): r for r in T["spec_conditions"]}
+    fixed = {(r["draft"], int(r["gamma"])): r for r in T["fixed64"]}
+    short = {"original": "orig.", "off_policy_6304": "off\n6304", "off_policy_6305": "off\n6305",
+             "on_policy_6304": "on\n6304", "on_policy_6305": "on\n6305"}
+    marks = (("time", "Time ratio (95% CI)", "o", "#1f5fa8", -0.27), ("thr", "Throughput ratio (95% CI)", "s", "#b3401f", -0.09),
+             ("fix", "Fixed-64 ratio (95% CI)", "D", "#2a8a4a", 0.09))
     with plt.rc_context(RC):
-        fig, ax = plt.subplots(figsize=(HALF, 2.7), layout="constrained")
-        xs_all, ys_all = [], []
-        for r in rows:
-            st = DRAFT_STYLE[r["draft"]]
-            x, y = _f(r["S_hat"]), _f(r["S_measured"])
-            lo, hi = _f(r["S_ci_low"]), _f(r["S_ci_high"])
-            ax.errorbar([x], [y], yerr=[[y - lo], [hi - y]], color=st["color"], marker=st["marker"],
-                        fillstyle=GAMMA_FILL[int(r["gamma"])], markerfacecolor=st["color"]
-                        if int(r["gamma"]) == 2 else "white", linestyle="none", elinewidth=0.8, capsize=2)
-            xs_all += [x]
-            ys_all += [lo, hi]
-        lo = min(xs_all + ys_all) - 0.02
-        hi = max(xs_all + ys_all) + 0.02
-        ax.plot([lo, hi], [lo, hi], color="gray", linewidth=0.8, linestyle="--")
-        ax.axhline(1.0, color="gray", linewidth=0.6)
-        ax.set_xlim(lo, hi)
-        ax.set_ylim(lo, hi)
-        ax.set_xlabel("Predicted speedup Ŝ")
-        ax.set_ylabel("Measured speedup S (95% CI)")
-        ax.xaxis.set_major_locator(MultipleLocator(0.1))
-        ax.yaxis.set_major_locator(MultipleLocator(0.1))
-        h = [Line2D([], [], color="gray", marker="o", linestyle="none", markerfacecolor="gray", label="γ = 2"),
-             Line2D([], [], color="gray", marker="o", linestyle="none", markerfacecolor="white", label="γ = 4")]
-        ax.legend(handles=h, frameon=False, loc="upper left")
+        fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.9), layout="constrained", sharey=True)
+        lows, highs = [], []
+        for ax, g in zip(axes, (2, 4)):
+            for k, d in enumerate(DRAFTS):
+                r, f = rows[(d, g)], fixed[(d, g)]
+                vals = {"time": (_f(r["S_measured"]), _f(r["S_ci_low"]), _f(r["S_ci_high"])),
+                        "thr": (_f(r["throughput_ratio"]), _f(r["throughput_ratio_ci_low"]),
+                                _f(r["throughput_ratio_ci_high"])),
+                        "fix": (_f(f["S_measured"]), _f(f["S_ci_low"]), _f(f["S_ci_high"]))}
+                for key, _, mk, col, off in marks:
+                    y, lo, hi = vals[key]
+                    ax.errorbar([k + off], [y], yerr=[[y - lo], [hi - y]], color=col, marker=mk, markersize=4,
+                                linestyle="none", elinewidth=0.8, capsize=1.5)
+                    lows.append(lo)
+                    highs.append(hi)
+                sh = _f(r["S_hat"])
+                ax.plot([k + 0.2, k + 0.34], [sh, sh], color="black", linewidth=2.0)
+                lows.append(sh)
+                highs.append(sh)
+            ax.axhline(1.0, color="gray", linewidth=0.6)
+            ax.set_xticks(range(len(DRAFTS)), [short[d] for d in DRAFTS])
+            ax.set_xlim(-0.5, len(DRAFTS) - 0.5)
+            ax.set_title(f"γ = {g}")
+            ax.yaxis.set_major_locator(MultipleLocator(0.1))
+        axes[0].set_ylabel("Speedup over target-only")
+        pad = 0.03
+        axes[0].set_ylim(min(lows) - pad, max(highs) + pad)
+        h = [Line2D([], [], color=c, marker=m, linestyle="none", markersize=4, label=lab) for _, lab, m, c, _ in marks]
+        h.append(Line2D([], [], color="black", linewidth=2.0, label="Predicted Ŝ"))
+        fig.legend(handles=h, frameon=False, loc="outside lower center", ncol=2)
         return _save(fig, out / "T3_speedup_vs_model.pdf")
 
 
