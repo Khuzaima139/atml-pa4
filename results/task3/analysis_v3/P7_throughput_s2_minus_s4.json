@@ -1,0 +1,62 @@
+[
+  {
+    "ci_high": 0.11357762908656074,
+    "ci_low": 0.06970866823475398,
+    "draft": "original",
+    "n_prompts": 120,
+    "n_resamples": 10000,
+    "point": 0.09161080572709257,
+    "seed": 6304,
+    "statistic": "throughput ratio at gamma 2 minus at gamma 4 (post hoc, AM5)",
+    "throughput_2": 0.8850530621008799,
+    "throughput_4": 0.7934422563737873
+  },
+  {
+    "ci_high": 0.10284880892307136,
+    "ci_low": 0.06565197617056297,
+    "draft": "off_policy_6304",
+    "n_prompts": 120,
+    "n_resamples": 10000,
+    "point": 0.08497103715578576,
+    "seed": 6304,
+    "statistic": "throughput ratio at gamma 2 minus at gamma 4 (post hoc, AM5)",
+    "throughput_2": 0.8907552349301577,
+    "throughput_4": 0.805784197774372
+  },
+  {
+    "ci_high": 0.10557122964561913,
+    "ci_low": 0.07074190735909075,
+    "draft": "off_policy_6305",
+    "n_prompts": 120,
+    "n_resamples": 10000,
+    "point": 0.08809892790857209,
+    "seed": 6304,
+    "statistic": "throughput ratio at gamma 2 minus at gamma 4 (post hoc, AM5)",
+    "throughput_2": 0.8943379006689651,
+    "throughput_4": 0.8062389727603929
+  },
+  {
+    "ci_high": 0.11424703706640507,
+    "ci_low": 0.07524555567275575,
+    "draft": "on_policy_6304",
+    "n_prompts": 120,
+    "n_resamples": 10000,
+    "point": 0.09470762061895094,
+    "seed": 6304,
+    "statistic": "throughput ratio at gamma 2 minus at gamma 4 (post hoc, AM5)",
+    "throughput_2": 0.8862849984264599,
+    "throughput_4": 0.7915773778075089
+  },
+  {
+    "ci_high": 0.10128009854051925,
+    "ci_low": 0.06053144097998103,
+    "draft": "on_policy_6305",
+    "n_prompts": 120,
+    "n_resamples": 10000,
+    "point": 0.08080560367324056,
+    "seed": 6304,
+    "statistic": "throughput ratio at gamma 2 minus at gamma 4 (post hoc, AM5)",
+    "throughput_2": 0.8858214068632787,
+    "throughput_4": 0.8050158031900381
+  }
+]

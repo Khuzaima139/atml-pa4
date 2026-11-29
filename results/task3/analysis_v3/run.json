@@ -1,20 +1,20 @@
 {
   "config": {
-    "analysis_id": "t3-analysis-v1",
+    "analysis_id": "t3-analysis-v2",
     "args": {
       "allow_uncommitted": false,
-      "analysis": "/Users/khuzaimairshad/atml-pa4/results/task3/analysis_v2",
+      "analysis": "/Users/khuzaimairshad/atml-pa4/results/task3/analysis_v3",
       "figures_only": false,
       "no_figures": false,
-      "out": "results/task3/analysis_v2",
+      "out": "results/task3/analysis_v3",
       "results": "/Users/khuzaimairshad/atml-pa4/results/task3"
     },
     "entry_point": "task3.analysis"
   },
-  "elapsed_wall_s": 0.10399087499899906,
-  "end_time": "2026-11-29T00:55:15.151316+00:00",
+  "elapsed_wall_s": 0.10759120800139499,
+  "end_time": "2026-11-29T01:09:52.417839+00:00",
   "inputs_committed": {
-    "head": "8b3a786fd78e9b182d06fa61c5afa1965d66fa7a",
+    "head": "d71b1beca3351b2a5f0162ac43e51d2f6fc619c0",
     "identical_to_head": true,
     "n_files": 67,
     "tracked": true
@@ -23,8 +23,8 @@
     "cuda_available": false,
     "device_count": 0,
     "device_names": [],
-    "git_commit": "8b3a786fd78e9b182d06fa61c5afa1965d66fa7a",
-    "git_dirty": false,
+    "git_commit": "d71b1beca3351b2a5f0162ac43e51d2f6fc619c0",
+    "git_dirty": true,
     "hostname": "Khuzaimas-MacBook-Pro.local",
     "mps_available": true,
     "package_versions": {
@@ -55,6 +55,8 @@
     "P3_contrast.json",
     "P7_s2_minus_s4.csv",
     "P7_s2_minus_s4.json",
+    "P7_throughput_s2_minus_s4.csv",
+    "P7_throughput_s2_minus_s4.json",
     "T3_bank_alignment.pdf",
     "T3_bank_vs_measured_acceptance.pdf",
     "T3_distill_loss.pdf",
@@ -103,6 +105,10 @@
     "spec_depth_test.json",
     "standalone.csv",
     "standalone.json",
+    "standalone_by_template_family.csv",
+    "standalone_by_template_family.json",
+    "standalone_by_template_family_compare.csv",
+    "standalone_by_template_family_compare.json",
     "standalone_compare_to_original.csv",
     "standalone_compare_to_original.json",
     "summary.json",
@@ -115,7 +121,7 @@
     "unmerged_vs_merged.csv",
     "unmerged_vs_merged.json"
   ],
-  "start_time": "2026-11-29T00:55:15.150884+00:00",
+  "start_time": "2026-11-29T01:09:52.417300+00:00",
   "status": "ok",
-  "updated_time": "2026-11-29T00:55:15.151348+00:00"
+  "updated_time": "2026-11-29T01:09:52.417867+00:00"
 }

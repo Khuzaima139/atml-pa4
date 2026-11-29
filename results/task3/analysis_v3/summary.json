@@ -1,5 +1,5 @@
 {
-  "analysis_id": "t3-analysis-v1",
+  "analysis_id": "t3-analysis-v2",
   "bootstrap": {
     "method": "paired percentile bootstrap; one index draw per resample applied to both conditions; numpy linear percentiles",
     "percentiles": [
@@ -60,8 +60,8 @@
         2.386
       ],
       "T3_speedup_vs_model.pdf": [
-        2.657,
-        2.657
+        5.457,
+        2.843
       ]
     }
   },
@@ -142,7 +142,7 @@
     "train/on_policy_6305/run.json": "b947ca338f97e73277c2876c96f49ee9208a98b12f43954839f57462006f9742"
   },
   "inputs_committed": {
-    "head": "8b3a786fd78e9b182d06fa61c5afa1965d66fa7a",
+    "head": "d71b1beca3351b2a5f0162ac43e51d2f6fc619c0",
     "identical_to_head": true,
     "n_files": 67,
     "tracked": true
@@ -155,6 +155,7 @@
     "P2_contrast": 10,
     "P3_contrast": 4,
     "P7_s2_minus_s4": 5,
+    "P7_throughput_s2_minus_s4": 5,
     "bank_cells": 840,
     "bank_differences": 2520,
     "bank_expected_vs_measured": 10,
@@ -167,14 +168,16 @@
     "preflight_summary": 36,
     "sampler_chi_squared": 4,
     "sampler_joint_table": 27,
-    "seed_differences": 24,
+    "seed_differences": 28,
     "spec_by_output_length": 40,
     "spec_by_workload": 30,
-    "spec_compare_to_original": 24,
+    "spec_compare_to_original": 32,
     "spec_conditions": 10,
     "spec_depth": 30,
     "spec_depth_test": 10,
     "standalone": 50,
+    "standalone_by_template_family": 60,
+    "standalone_by_template_family_compare": 48,
     "standalone_compare_to_original": 16,
     "train_costs": 4,
     "train_curve": 628,
