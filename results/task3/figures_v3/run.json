@@ -1,0 +1,82 @@
+{
+  "config": {
+    "analysis_id": "t3-analysis-v2",
+    "args": {
+      "allow_uncommitted": false,
+      "analysis": "results/task3/analysis_v3",
+      "figures_only": true,
+      "no_figures": false,
+      "out": "results/task3/figures_v3",
+      "results": "/Users/khuzaimairshad/atml-pa4/results/task3"
+    },
+    "entry_point": "task3.analysis --figures-only"
+  },
+  "elapsed_wall_s": 0.0942732090006757,
+  "end_time": "2026-11-29T01:10:10.045085+00:00",
+  "figures": [
+    "T3_distill_loss.pdf",
+    "T3_bank_alignment.pdf",
+    "T3_round_time.pdf",
+    "T3_speedup_vs_model.pdf",
+    "T3_bank_vs_measured_acceptance.pdf"
+  ],
+  "inputs_committed": {
+    "head": "4d32e8bea5f83e73f9f8d87087b0a29785e47089",
+    "identical_to_head": true,
+    "n_files": 71,
+    "tracked": true
+  },
+  "meta": {
+    "cuda_available": false,
+    "device_count": 0,
+    "device_names": [],
+    "git_commit": "4d32e8bea5f83e73f9f8d87087b0a29785e47089",
+    "git_dirty": false,
+    "hostname": "Khuzaimas-MacBook-Pro.local",
+    "mps_available": true,
+    "package_versions": {
+      "accelerate": "1.16.0",
+      "datasets": "4.8.5",
+      "huggingface_hub": "0.36.2",
+      "lm_eval": "0.4.13",
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "peft": "0.22.0",
+      "safetensors": "0.8.0",
+      "scipy": "1.17.1",
+      "tokenizers": "0.22.2",
+      "torch": "2.15.0",
+      "transformers": "4.57.1"
+    },
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python_version": "3.11.18",
+    "torch_cuda_build": null,
+    "torch_cudnn_build": null,
+    "torch_version": "2.15.0"
+  },
+  "size_inches": {
+    "T3_bank_alignment.pdf": [
+      5.457,
+      3.563
+    ],
+    "T3_bank_vs_measured_acceptance.pdf": [
+      2.666,
+      2.865
+    ],
+    "T3_distill_loss.pdf": [
+      5.457,
+      2.157
+    ],
+    "T3_round_time.pdf": [
+      5.457,
+      2.386
+    ],
+    "T3_speedup_vs_model.pdf": [
+      5.457,
+      2.843
+    ]
+  },
+  "start_time": "2026-11-29T01:10:10.044648+00:00",
+  "status": "ok",
+  "updated_time": "2026-11-29T01:10:10.045115+00:00"
+}

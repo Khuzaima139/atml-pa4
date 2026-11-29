@@ -228,11 +228,11 @@ Kaggle notebooks use two T4 GPUs and follow the Task 1 and 2 pattern: clone this
 4. **Mac, analysis**: every Task 3 table, prediction verdict, qualitative selection and figure, rebuilt from the committed results (stored summaries recomputed from the per-example files and asserted equal); the output directory must not exist:
 
    ```bash
-   .venv/bin/python -m task3.analysis --out results/task3/analysis_v2
-   .venv/bin/python -m task3.analysis --figures-only --out results/task3/figures_v2
+   .venv/bin/python -m task3.analysis --out results/task3/analysis_v3
+   .venv/bin/python -m task3.analysis --figures-only --out results/task3/figures_v3
    ```
 
-   The first command decodes the qualitative selections with the target tokenizer (Hugging Face cache or download). The first analysis directory (`results/task3/analysis`, commit `993b008`) labelled both P2 seed pairs with seed 6304; it was removed and replaced by `analysis_v2`, whose numbers are otherwise identical.
+   The first command decodes the qualitative selections with the target tokenizer (Hugging Face cache or download). The first analysis directory (`results/task3/analysis`, commit `993b008`) labelled both P2 seed pairs with seed 6304; it was removed and replaced by `analysis_v2` (removed in turn); `analysis_v3` adds the throughput ratio, the pooled tokens-per-second ratio, post hoc throughput-ratio verdicts for P5 to P7 (columns `*_post_hoc_am5` in `predictions.csv`) and the per-template standalone breakdown, as set out in protocol amendment AM5. Every earlier table keeps its values.
 
 On the Mac, `.venv/bin/python -m pytest -q tests/test_t3_*.py` covers the sampler, scorer, banks, distillation, evaluation entry points and notebook helpers end to end with tiny random models, and the analysis on a synthetic results tree.
 
@@ -250,8 +250,8 @@ On the Mac, `.venv/bin/python -m pytest -q tests/test_t3_*.py` covers the sample
 | `results/task3/bench/` | Speed benchmark (two repetitions), fixed-64 diagnostic and unmerged timing: one record per timed run (`*_runs.jsonl.gz`) and per-round arrays (`*_rounds.npz`) |
 | `results/task3/costs/` | Isolated decode and verification costs at context 64-512, c and v_gamma, parameter counts |
 | `results/task3/standalone/` | Standalone draft responses with extracted answers, correctness and format compliance (scorer `t3-scorer-v1`) |
-| `results/task3/analysis_v2/` | Tables (CSV and JSON) for sampler correctness, distillation, bank alignment, the (i) versus (iii) consistency check, speculative decoding, workload and length breakdowns, fixed-64, unmerged timing, standalone accuracy, deployment break-even, predictions P1-P7 (`predictions.csv`), `qualitative.txt` and `.jsonl`, `summary.json`, figures (PDF) |
-| `results/task3/figures_v2/` | Report figures, rebuilt with `.venv/bin/python -m task3.analysis --figures-only --out results/task3/figures_v2` |
+| `results/task3/analysis_v3/` | Tables (CSV and JSON) for sampler correctness, distillation, bank alignment, the (i) versus (iii) consistency check, speculative decoding, workload and length breakdowns, fixed-64, unmerged timing, standalone accuracy, deployment break-even, predictions P1-P7 (`predictions.csv`), `qualitative.txt` and `.jsonl`, `summary.json`, figures (PDF) |
+| `results/task3/figures_v3/` | Report figures, rebuilt with `.venv/bin/python -m task3.analysis --figures-only --out results/task3/figures_v3` |
 
 ### Attribution (Task 3)
 
