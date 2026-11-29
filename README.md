@@ -232,7 +232,7 @@ Kaggle notebooks use two T4 GPUs and follow the Task 1 and 2 pattern: clone this
    .venv/bin/python -m task3.analysis --figures-only --out results/task3/figures_v3
    ```
 
-   The first command decodes the qualitative selections with the target tokenizer (Hugging Face cache or download). The first analysis directory (`results/task3/analysis`, commit `993b008`) labelled both P2 seed pairs with seed 6304; it was removed and replaced by `analysis_v2` (removed in turn); `analysis_v3` adds the throughput ratio, the pooled tokens-per-second ratio, post hoc throughput-ratio verdicts for P5 to P7 (columns `*_post_hoc_am5` in `predictions.csv`) and the per-template standalone breakdown, as set out in protocol amendment AM5. Every earlier table keeps its values.
+   The first command decodes the qualitative selections with the target tokenizer (Hugging Face cache or download). The first analysis directory (`results/task3/analysis`, commit `993b008`) labelled both P2 seed pairs with seed 6304; it was removed and replaced by `analysis_v2` (removed in turn); `analysis_v3` adds the throughput ratio, the pooled tokens-per-second ratio, post hoc throughput-ratio verdicts for P5 to P7 (columns `*_post_hoc_am5` in `predictions.csv`) and the per-template standalone breakdown, as set out in protocol amendment AM5. Existing rows and columns keep their values; `seed_differences` and `spec_compare_to_original` gain throughput-ratio rows.
 
 On the Mac, `.venv/bin/python -m pytest -q tests/test_t3_*.py` covers the sampler, scorer, banks, distillation, evaluation entry points and notebook helpers end to end with tiny random models, and the analysis on a synthetic results tree.
 
