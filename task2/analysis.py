@@ -5,7 +5,7 @@ Also writes the Part C qualitative export.
 Reads committed result files under --results (default results/task2) and writes a new directory --out.
 
     python -m task2.analysis --out results/task2/analysis
-    python -m task2.analysis --figures-only --out results/task2/figures
+    python -m task2.analysis --figures-only --out results/task2/figures_v2
 
 Headline numbers are recomputed from the per-example files (query npz files, per-prompt JSONL rows and npz
 arrays) and asserted equal to the values stored in each run.json. --figures-only recomputes the figure sources from

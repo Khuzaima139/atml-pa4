@@ -6,13 +6,13 @@
       "analysis": "/Users/khuzaimairshad/atml-pa4/results/task2/analysis",
       "figures_only": true,
       "no_figures": false,
-      "out": "results/task2/figures",
+      "out": "results/task2/figures_v2",
       "results": "/Users/khuzaimairshad/atml-pa4/results/task2"
     },
     "entry_point": "task2.analysis --figures-only"
   },
-  "elapsed_wall_s": 1.3863050829968415,
-  "end_time": "2026-11-28T11:41:23.906160+00:00",
+  "elapsed_wall_s": 1.4854252500008442,
+  "end_time": "2026-11-29T11:53:00.972824+00:00",
   "figures": [
     "A1_error_latency_memory.pdf",
     "A2_gradient_error.pdf",
@@ -23,7 +23,7 @@
     "C2_bench.pdf"
   ],
   "inputs_committed": {
-    "head": "0ed00541531ad85f1995ee816e3cb4f0258d9aae",
+    "head": "717822e26d623cb8198c1a2f5b6819ab227929a3",
     "identical_to_head": true,
     "n_files": 439,
     "tracked": true
@@ -32,7 +32,7 @@
     "cuda_available": false,
     "device_count": 0,
     "device_names": [],
-    "git_commit": "0ed00541531ad85f1995ee816e3cb4f0258d9aae",
+    "git_commit": "717822e26d623cb8198c1a2f5b6819ab227929a3",
     "git_dirty": false,
     "hostname": "Khuzaimas-MacBook-Pro.local",
     "mps_available": true,
@@ -43,7 +43,7 @@
       "lm_eval": "0.4.13",
       "matplotlib": "3.11.2",
       "numpy": "2.4.6",
-      "peft": null,
+      "peft": "0.22.0",
       "safetensors": "0.8.0",
       "scipy": "1.17.1",
       "tokenizers": "0.22.2",
@@ -82,11 +82,11 @@
       4.143
     ],
     "C2_bench.pdf": [
-      5.457,
+      5.456,
       2.643
     ]
   },
-  "start_time": "2026-11-28T11:41:23.905774+00:00",
+  "start_time": "2026-11-29T11:53:00.972477+00:00",
   "status": "ok",
-  "updated_time": "2026-11-28T11:41:23.906213+00:00"
+  "updated_time": "2026-11-29T11:53:00.972851+00:00"
 }

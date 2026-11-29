@@ -147,7 +147,7 @@ Kaggle notebooks use two T4 GPUs and follow the Task 1 pattern: clone this repos
 
    ```bash
    .venv/bin/python -m task2.analysis --out results/task2/analysis
-   .venv/bin/python -m task2.analysis --figures-only --out results/task2/figures
+   .venv/bin/python -m task2.analysis --figures-only --out results/task2/figures_v2
    ```
 
 The 42 final MQAR checkpoints (`model_final.safetensors`) are not committed; they are preserved in the outputs of the notebook versions above, with sha256 in `IMPORT_MANIFEST.json` and `IMPORT_MANIFEST_nb2.json` and in each run's `run.json` (`checkpoint_sha256`).
@@ -161,7 +161,7 @@ The 42 final MQAR checkpoints (`model_final.safetensors`) are not committed; the
 | `results/task2/mqar_sweep/` | Forward-only sweep at T 256-8192 |
 | `results/task2/part_c/validate/`, `eval/`, `bench/`, `diag/` | Cache-pipeline validation; per-prompt rows of every method and per-prompt position arrays (`npz/`); qualitative text files; packed-cache benchmark; AM4 diagnostic |
 | `results/task2/analysis/` | Tables A (`A_*.csv`), B1-B3 (`B*.csv`), C1-C5 (`C*.csv`), prediction outcomes `P_predictions.csv`, `C_qualitative.txt` and `.jsonl`, `summary.json`, figures A1-A2, B1-B3, C1-C2 (PDF); rebuilt with `.venv/bin/python -m task2.analysis --out results/task2/analysis` |
-| `results/task2/figures/` | Report figures, rebuilt with `.venv/bin/python -m task2.analysis --figures-only --out results/task2/figures` |
+| `results/task2/figures_v2/` | Report figures, rebuilt with `.venv/bin/python -m task2.analysis --figures-only --out results/task2/figures_v2` |
 
 ## Task 3: draft-model distillation for speculative decoding
 
