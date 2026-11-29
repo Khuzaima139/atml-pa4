@@ -1,0 +1,326 @@
+{
+  "config": {
+    "artifacts": {
+      "off_policy_6304": {
+        "merge_json_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+        "merged_dir": "/kaggle/input/notebooks/khuzaima13/atml-pa4-t3-nb1/t3_artifacts/merged/off_policy_6304",
+        "merged_files_sha256": {
+          "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+          "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+          "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+        }
+      }
+    },
+    "caps": {
+      "math": 512,
+      "short": 32
+    },
+    "data_provenance": {
+      "gsm8k_test_ids_sha256": "b0ad559360962ffe9445161d9e01d3f1f2ab75aa54cba1ad2d91346366b6dd55",
+      "gsm8k_test_locked_content_sha256": "44e2e357ee52b0da9e870e724b9bd8cf8ac25f3cf5db5fe9f01f5263ed069d7a",
+      "short_test_sha256": "2563b25d65f43b92a179a22dd2fd4621dfe209758927a6ee29022798ec4e6b5d"
+    },
+    "decode": "tokenizer.decode(output_ids, skip_special_tokens=True)",
+    "device": "cuda",
+    "draft": "off_policy_6304",
+    "draft_path": "model_draft",
+    "dtype": "float16",
+    "eos_ids": [
+      151645,
+      151643
+    ],
+    "eval_id": "t3-eval-v1",
+    "generation_settings": {
+      "batch_size": 1,
+      "draw": "torch.multinomial with an explicit torch.Generator per sequence",
+      "eos_ids": [
+        151645,
+        151643
+      ],
+      "model_generate_used": false,
+      "padding": "none (batch size 1, no padding exists)",
+      "repetition_penalty": null,
+      "sampler_id": "t3-sampler-v1",
+      "softmax_dtype": "float32",
+      "temperature": 1.0,
+      "top_k": null,
+      "top_p": 1.0,
+      "vocab_rows": 151936
+    },
+    "item_ids": [
+      "GSM8K-0000",
+      "GSM8K-0001",
+      "GSM8K-0002",
+      "GSM8K-0003",
+      "GSM8K-0004",
+      "GSM8K-0005",
+      "GSM8K-0006",
+      "GSM8K-0007",
+      "GSM8K-0008",
+      "GSM8K-0009",
+      "GSM8K-0010",
+      "GSM8K-0011",
+      "GSM8K-0012",
+      "GSM8K-0013",
+      "GSM8K-0014",
+      "GSM8K-0015",
+      "GSM8K-0016",
+      "GSM8K-0017",
+      "GSM8K-0018",
+      "GSM8K-0019",
+      "GSM8K-0020",
+      "GSM8K-0021",
+      "GSM8K-0022",
+      "GSM8K-0023",
+      "GSM8K-0024",
+      "GSM8K-0025",
+      "GSM8K-0026",
+      "GSM8K-0027",
+      "GSM8K-0028",
+      "GSM8K-0029",
+      "GSM8K-0030",
+      "GSM8K-0031",
+      "GSM8K-0032",
+      "GSM8K-0033",
+      "GSM8K-0034",
+      "GSM8K-0035",
+      "GSM8K-0036",
+      "GSM8K-0037",
+      "GSM8K-0038",
+      "GSM8K-0039",
+      "GSM8K-0040",
+      "GSM8K-0041",
+      "GSM8K-0042",
+      "GSM8K-0043",
+      "GSM8K-0044",
+      "GSM8K-0045",
+      "GSM8K-0046",
+      "GSM8K-0047",
+      "GSM8K-0048",
+      "GSM8K-0049",
+      "GSM8K-0050",
+      "GSM8K-0051",
+      "GSM8K-0052",
+      "GSM8K-0053",
+      "GSM8K-0054",
+      "GSM8K-0055",
+      "GSM8K-0056",
+      "GSM8K-0057",
+      "GSM8K-0058",
+      "GSM8K-0059",
+      "SHORT-familiar-0000",
+      "SHORT-familiar-0001",
+      "SHORT-familiar-0002",
+      "SHORT-familiar-0003",
+      "SHORT-familiar-0004",
+      "SHORT-familiar-0005",
+      "SHORT-familiar-0006",
+      "SHORT-familiar-0007",
+      "SHORT-familiar-0008",
+      "SHORT-familiar-0009",
+      "SHORT-familiar-0010",
+      "SHORT-familiar-0011",
+      "SHORT-familiar-0012",
+      "SHORT-familiar-0013",
+      "SHORT-familiar-0014",
+      "SHORT-familiar-0015",
+      "SHORT-familiar-0016",
+      "SHORT-familiar-0017",
+      "SHORT-familiar-0018",
+      "SHORT-familiar-0019",
+      "SHORT-familiar-0020",
+      "SHORT-familiar-0021",
+      "SHORT-familiar-0022",
+      "SHORT-familiar-0023",
+      "SHORT-familiar-0024",
+      "SHORT-familiar-0025",
+      "SHORT-familiar-0026",
+      "SHORT-familiar-0027",
+      "SHORT-familiar-0028",
+      "SHORT-familiar-0029",
+      "SHORT-shifted-0000",
+      "SHORT-shifted-0001",
+      "SHORT-shifted-0002",
+      "SHORT-shifted-0003",
+      "SHORT-shifted-0004",
+      "SHORT-shifted-0005",
+      "SHORT-shifted-0006",
+      "SHORT-shifted-0007",
+      "SHORT-shifted-0008",
+      "SHORT-shifted-0009",
+      "SHORT-shifted-0010",
+      "SHORT-shifted-0011",
+      "SHORT-shifted-0012",
+      "SHORT-shifted-0013",
+      "SHORT-shifted-0014",
+      "SHORT-shifted-0015",
+      "SHORT-shifted-0016",
+      "SHORT-shifted-0017",
+      "SHORT-shifted-0018",
+      "SHORT-shifted-0019",
+      "SHORT-shifted-0020",
+      "SHORT-shifted-0021",
+      "SHORT-shifted-0022",
+      "SHORT-shifted-0023",
+      "SHORT-shifted-0024",
+      "SHORT-shifted-0025",
+      "SHORT-shifted-0026",
+      "SHORT-shifted-0027",
+      "SHORT-shifted-0028",
+      "SHORT-shifted-0029"
+    ],
+    "limit_items": null,
+    "n_items": 120,
+    "only_ids": null,
+    "reps": [
+      1,
+      2
+    ],
+    "sampler_id": "t3-sampler-v1",
+    "scorer": {
+      "input": "decoded response text, special tokens skipped",
+      "math": "first number after the last '####' if present, else the last number; commas removed; exact decimal equality with the number after '####' in the gold solution; no number = unextractable = wrong",
+      "scorer_id": "t3-scorer-v1",
+      "short_exact": "response.strip() == gold.strip()",
+      "short_format": "re.fullmatch(template regex, response.strip())",
+      "templates": {
+        "0_familiar": {
+          "instruction": "Return only the month.",
+          "regex": "(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+        },
+        "0_shifted": {
+          "instruction": "Answer with the full month name.",
+          "regex": "(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+        },
+        "1_familiar": {
+          "instruction": "Give the integer.",
+          "regex": "-?\\d+"
+        },
+        "1_shifted": {
+          "instruction": "Give count as digits, nothing else.",
+          "regex": "\\d+"
+        },
+        "2_familiar": {
+          "instruction": "Output the destination code.",
+          "regex": "[A-Z]{2}"
+        },
+        "2_shifted": {
+          "instruction": "Extract the two-letter code only.",
+          "regex": "[A-Z]{2}"
+        }
+      }
+    },
+    "scorer_id": "t3-scorer-v1",
+    "seed_rule": "6304 + 10007*j + 4000 + r",
+    "standalone_id": "t3-standalone-v1",
+    "target_path": "model_target"
+  },
+  "elapsed_wall_s": 1097.675400467,
+  "end_time": "2026-11-28T19:57:55.976069+00:00",
+  "meta": {
+    "cuda_available": true,
+    "device_count": 1,
+    "device_names": [
+      "Tesla T4"
+    ],
+    "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+    "git_dirty": false,
+    "hostname": "cfbdfcbd7805",
+    "mps_available": false,
+    "package_versions": {
+      "accelerate": "1.16.0",
+      "datasets": "4.8.5",
+      "huggingface_hub": "0.36.2",
+      "lm_eval": "0.4.13",
+      "matplotlib": "3.10.0",
+      "numpy": "2.4.6",
+      "peft": "0.22.0",
+      "safetensors": "0.8.0",
+      "scipy": "1.16.3",
+      "tokenizers": "0.22.2",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.1"
+    },
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python_version": "3.13.16",
+    "torch_cuda_build": "13.0",
+    "torch_cudnn_build": 92700,
+    "torch_version": "2.11.0+cu130"
+  },
+  "model_revisions": {
+    "off_policy_6304": {
+      "dtype": "float16",
+      "file_sha256": {
+        "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+        "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+        "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+      },
+      "path": "/kaggle/input/notebooks/khuzaima13/atml-pa4-t3-nb1/t3_artifacts/merged/off_policy_6304",
+      "source": "local",
+      "vocab_size": 151936
+    }
+  },
+  "n_responses": 240,
+  "peak_vram_allocated_bytes": {
+    "0": 1144478720
+  },
+  "peak_vram_reserved_bytes": {
+    "0": 1329594368
+  },
+  "progress": {
+    "n_responses": 240,
+    "responses_done": 240
+  },
+  "responses_file": {
+    "content_sha256": "5202d9f2e9c2ac673712adea7d187582c68baa1be682ea73b62b5be125082d07",
+    "path": "results/task3/standalone/off_policy_6304_responses.jsonl.gz"
+  },
+  "start_time": "2026-11-28T19:39:38.359258+00:00",
+  "status": "ok",
+  "summary": {
+    "all": {
+      "accuracy_mean_over_reps": 0.4083333333333333,
+      "accuracy_rep1": 0.39166666666666666,
+      "accuracy_rep2": 0.425,
+      "format_ok_rate": 0.5583333333333333,
+      "n_responses": 240,
+      "truncated": 34,
+      "unextractable": 0
+    },
+    "familiar": {
+      "accuracy_mean_over_reps": 0.35,
+      "accuracy_rep1": 0.3333333333333333,
+      "accuracy_rep2": 0.36666666666666664,
+      "format_ok_rate": 0.35,
+      "n_responses": 60,
+      "truncated": 15,
+      "unextractable": null
+    },
+    "math": {
+      "accuracy_mean_over_reps": 0.275,
+      "accuracy_rep1": 0.3,
+      "accuracy_rep2": 0.25,
+      "format_ok_rate": null,
+      "n_responses": 120,
+      "truncated": 16,
+      "unextractable": 0
+    },
+    "shifted": {
+      "accuracy_mean_over_reps": 0.7333333333333333,
+      "accuracy_rep1": 0.6333333333333333,
+      "accuracy_rep2": 0.8333333333333334,
+      "format_ok_rate": 0.7666666666666667,
+      "n_responses": 60,
+      "truncated": 3,
+      "unextractable": null
+    }
+  },
+  "timing": {
+    "generation_s": 1085.3125256240016,
+    "load_s": 10.868480447000024,
+    "max_math_response_s": 15.64733088700018,
+    "max_response_s": 15.64733088700018,
+    "max_s_per_token": 0.04854259199998978
+  },
+  "updated_time": "2026-11-28T19:57:55.976371+00:00"
+}

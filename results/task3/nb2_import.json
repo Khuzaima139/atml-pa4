@@ -1,0 +1,282 @@
+{
+  "checks": [
+    "results/task3/bankeval/exact_spec_original_gamma4.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bankeval/original_draft.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bankeval/own_off_policy_6304.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bankeval/own_off_policy_6305.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bankeval/own_on_policy_6304.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bankeval/own_on_policy_6305.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bankeval/teacher.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bench/bench_rep1.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bench/bench_rep2.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bench/fixed64.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bench/unmerged.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/costs/costs.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/preflight/nb2_preflight.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/standalone/off_policy_6304.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/standalone/off_policy_6305.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/standalone/on_policy_6304.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/standalone/on_policy_6305.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/standalone/original.json: status ok, commit 33bd9e6fab9be291a1e492cba253a4fcef57482c, dirty False",
+    "results/task3/bankeval/exact_spec_original_gamma4.npz: sha256 == run JSON",
+    "results/task3/bankeval/original_draft.npz: sha256 == run JSON",
+    "results/task3/bankeval/own_off_policy_6304.npz: sha256 == run JSON",
+    "results/task3/bankeval/own_off_policy_6305.npz: sha256 == run JSON",
+    "results/task3/bankeval/own_on_policy_6304.npz: sha256 == run JSON",
+    "results/task3/bankeval/own_on_policy_6305.npz: sha256 == run JSON",
+    "results/task3/bankeval/teacher.npz: sha256 == run JSON",
+    "results/task3/bench/bench_rep1_runs.jsonl.gz: content sha256 == run JSON",
+    "results/task3/bench/bench_rep1_rounds.npz: sha256 == run JSON",
+    "results/task3/bench/bench_rep2_runs.jsonl.gz: content sha256 == run JSON",
+    "results/task3/bench/bench_rep2_rounds.npz: sha256 == run JSON",
+    "results/task3/bench/fixed64_runs.jsonl.gz: content sha256 == run JSON",
+    "results/task3/bench/fixed64_rounds.npz: sha256 == run JSON",
+    "results/task3/bench/unmerged_runs.jsonl.gz: content sha256 == run JSON",
+    "results/task3/bench/unmerged_rounds.npz: sha256 == run JSON",
+    "results/task3/standalone/off_policy_6304_responses.jsonl.gz: content sha256 == run JSON",
+    "results/task3/standalone/off_policy_6305_responses.jsonl.gz: content sha256 == run JSON",
+    "results/task3/standalone/on_policy_6304_responses.jsonl.gz: content sha256 == run JSON",
+    "results/task3/standalone/on_policy_6305_responses.jsonl.gz: content sha256 == run JSON",
+    "results/task3/standalone/original_responses.jsonl.gz: content sha256 == run JSON",
+    "20 data files, each matched to its run JSON hash; 0 unmatched",
+    "nb2 preflight all_pass True, precision_pass {'float16': True, 'float32': True}, id t3-preflight-v3",
+    "check_nb2: 17 jobs, 0 failed, 0 problems; wait tables: 17/17 ok with exit 0"
+  ],
+  "files": [
+    {
+      "bytes": 50256,
+      "path": "results/task3/bankeval/exact_spec_original_gamma4.json",
+      "sha256": "01f907d8dd5e91e54b18e8a19aeb8a76eb7f769bf476a8bf58e2661f698d60b9",
+      "zip_path": "results/task3/bankeval/exact_spec_original_gamma4.json"
+    },
+    {
+      "bytes": 1031653,
+      "path": "results/task3/bankeval/exact_spec_original_gamma4.npz",
+      "sha256": "54a7779b8d8ac184986327b32e96c2970c854ab025e71f34237c324f69305eb2",
+      "zip_path": "results/task3/bankeval/exact_spec_original_gamma4.npz"
+    },
+    {
+      "bytes": 49694,
+      "path": "results/task3/bankeval/original_draft.json",
+      "sha256": "16b3cd4b0d3cb7c049f07dff219756f957178bd92fe464f144ad20f0eade4776",
+      "zip_path": "results/task3/bankeval/original_draft.json"
+    },
+    {
+      "bytes": 1077674,
+      "path": "results/task3/bankeval/original_draft.npz",
+      "sha256": "c029039958c621980cc65b524c4d4f04ce9befcc9d7ac5b2eaa13d6567520bc0",
+      "zip_path": "results/task3/bankeval/original_draft.npz"
+    },
+    {
+      "bytes": 49478,
+      "path": "results/task3/bankeval/own_off_policy_6304.json",
+      "sha256": "b20281cd56ae0ae0c407078148a2f8522b25b59d560101e1b105e6125c9ecae7",
+      "zip_path": "results/task3/bankeval/own_off_policy_6304.json"
+    },
+    {
+      "bytes": 992089,
+      "path": "results/task3/bankeval/own_off_policy_6304.npz",
+      "sha256": "d01dce4303450b6b2857492e35171fd7d5375d04addc3d54b43407f0e7bd5292",
+      "zip_path": "results/task3/bankeval/own_off_policy_6304.npz"
+    },
+    {
+      "bytes": 50082,
+      "path": "results/task3/bankeval/own_off_policy_6305.json",
+      "sha256": "460a073d612e47f7523ac2ab028a4c125a725f67ba5806b6a91b7dff83affa4a",
+      "zip_path": "results/task3/bankeval/own_off_policy_6305.json"
+    },
+    {
+      "bytes": 1051327,
+      "path": "results/task3/bankeval/own_off_policy_6305.npz",
+      "sha256": "79b33fcafe332093e276ad04023fed2e0916a3883063e04cf405647cbdbc73f1",
+      "zip_path": "results/task3/bankeval/own_off_policy_6305.npz"
+    },
+    {
+      "bytes": 49957,
+      "path": "results/task3/bankeval/own_on_policy_6304.json",
+      "sha256": "9f2d51c1695971fcff73da91004309c4863beb1a4f57b0339c84aa4f19e6d7b8",
+      "zip_path": "results/task3/bankeval/own_on_policy_6304.json"
+    },
+    {
+      "bytes": 1090675,
+      "path": "results/task3/bankeval/own_on_policy_6304.npz",
+      "sha256": "09a2e70a9ed2c07d1f4b3948a6792ce4b3d10968e033af217b6594d13ac940ef",
+      "zip_path": "results/task3/bankeval/own_on_policy_6304.npz"
+    },
+    {
+      "bytes": 49559,
+      "path": "results/task3/bankeval/own_on_policy_6305.json",
+      "sha256": "8246ede29d1ea9463da40a6f7fa2f12c0baf6443687749cd6a3608fd44982f6f",
+      "zip_path": "results/task3/bankeval/own_on_policy_6305.json"
+    },
+    {
+      "bytes": 1059417,
+      "path": "results/task3/bankeval/own_on_policy_6305.npz",
+      "sha256": "39fae08b058fdd4efcf520d8ce0661aefba5b6d710131ba64175bdf399165eb9",
+      "zip_path": "results/task3/bankeval/own_on_policy_6305.npz"
+    },
+    {
+      "bytes": 50304,
+      "path": "results/task3/bankeval/teacher.json",
+      "sha256": "e1d8c7b33f89528dfe93b1c52a703772fc3d201181583a8b5df125b6068f6489",
+      "zip_path": "results/task3/bankeval/teacher.json"
+    },
+    {
+      "bytes": 1028901,
+      "path": "results/task3/bankeval/teacher.npz",
+      "sha256": "ad7fb2cebbdadc2f99195ed48974a0c42d49238c5420eae225345b9ce7c9e198",
+      "zip_path": "results/task3/bankeval/teacher.npz"
+    },
+    {
+      "bytes": 19058,
+      "path": "results/task3/bench/bench_rep1.json",
+      "sha256": "23c14814f9854aaf624066cd9eaec539b147806fa09350e30cdbdb1d49c9da94",
+      "zip_path": "results/task3/bench/bench_rep1.json"
+    },
+    {
+      "bytes": 377973,
+      "path": "results/task3/bench/bench_rep1_rounds.npz",
+      "sha256": "c3baa3f78b2841dc17d69502c0863a52c62fa201eea9af1e5099a8f4e7f22bdd",
+      "zip_path": "results/task3/bench/bench_rep1_rounds.npz"
+    },
+    {
+      "bytes": 1138579,
+      "path": "results/task3/bench/bench_rep1_runs.jsonl.gz",
+      "sha256": "a4d9a2272bb4a0a77cb3c12693450f41e002eea31c482e4f3f6877fd6164a0f4",
+      "zip_path": "results/task3/bench/bench_rep1_runs.jsonl.gz"
+    },
+    {
+      "bytes": 19046,
+      "path": "results/task3/bench/bench_rep2.json",
+      "sha256": "239ca4bc80082843442107300cbee631ee79317a8d4b94d70195d4a04e6769d3",
+      "zip_path": "results/task3/bench/bench_rep2.json"
+    },
+    {
+      "bytes": 383638,
+      "path": "results/task3/bench/bench_rep2_rounds.npz",
+      "sha256": "412b320f40ae8124308c6a2c790b6190197c98731f836db70dd58f90ead9fdb5",
+      "zip_path": "results/task3/bench/bench_rep2_rounds.npz"
+    },
+    {
+      "bytes": 1162772,
+      "path": "results/task3/bench/bench_rep2_runs.jsonl.gz",
+      "sha256": "ba15a4dbe0a17a396784ea7f28171e49f13396caff8f2855b1690dcf093b9855",
+      "zip_path": "results/task3/bench/bench_rep2_runs.jsonl.gz"
+    },
+    {
+      "bytes": 16495,
+      "path": "results/task3/bench/fixed64.json",
+      "sha256": "87c2ee35f2d3be2bc9c52cf71d30e41e816ee0c3b1ed67d566519806c66107fa",
+      "zip_path": "results/task3/bench/fixed64.json"
+    },
+    {
+      "bytes": 235515,
+      "path": "results/task3/bench/fixed64_rounds.npz",
+      "sha256": "6ad9f7e6e79762aee62644e8caad1affb68c262eadbf18a29adc90f4e6d0981a",
+      "zip_path": "results/task3/bench/fixed64_rounds.npz"
+    },
+    {
+      "bytes": 671888,
+      "path": "results/task3/bench/fixed64_runs.jsonl.gz",
+      "sha256": "1b8eac07f68532289f2297c881305e3409918130932bf07a8780ffff48612b2f",
+      "zip_path": "results/task3/bench/fixed64_runs.jsonl.gz"
+    },
+    {
+      "bytes": 13012,
+      "path": "results/task3/bench/unmerged.json",
+      "sha256": "24e72bb7fa88436638d2a76fb6d6292b11dc83d241a9117a81a5f925383b1f91",
+      "zip_path": "results/task3/bench/unmerged.json"
+    },
+    {
+      "bytes": 297145,
+      "path": "results/task3/bench/unmerged_rounds.npz",
+      "sha256": "bd7c67fd7952a95d948b558441f2249fe13fe5e749867ca692d44ba0f2c73862",
+      "zip_path": "results/task3/bench/unmerged_rounds.npz"
+    },
+    {
+      "bytes": 171416,
+      "path": "results/task3/bench/unmerged_runs.jsonl.gz",
+      "sha256": "c7997e33b9f70c2988915145d71ddfabe9293da55529162623f8130221ba6b70",
+      "zip_path": "results/task3/bench/unmerged_runs.jsonl.gz"
+    },
+    {
+      "bytes": 79479,
+      "path": "results/task3/costs/costs.json",
+      "sha256": "4008b1452537564789aca8d8b5127c20cbb00e880fca48924aabd268111e6608",
+      "zip_path": "results/task3/costs/costs.json"
+    },
+    {
+      "bytes": 166725,
+      "path": "results/task3/preflight/nb2_preflight.json",
+      "sha256": "44a83bb1b3680c91ec8c3f9b9c7bf2bb2fa8388698449e56f8fc03f2ca78c4b5",
+      "zip_path": "results/task3/preflight/nb2_preflight.json"
+    },
+    {
+      "bytes": 9621,
+      "path": "results/task3/standalone/off_policy_6304.json",
+      "sha256": "f4882e736751fbb54eefd37bd1f743858d5f12152af964578ad4b8286c73350b",
+      "zip_path": "results/task3/standalone/off_policy_6304.json"
+    },
+    {
+      "bytes": 97694,
+      "path": "results/task3/standalone/off_policy_6304_responses.jsonl.gz",
+      "sha256": "ec547bec2ec5560de920ba3a1f3ed75702a2abfac8d32ae6806384a475b7a8ca",
+      "zip_path": "results/task3/standalone/off_policy_6304_responses.jsonl.gz"
+    },
+    {
+      "bytes": 9661,
+      "path": "results/task3/standalone/off_policy_6305.json",
+      "sha256": "fc72abb4578ce5b1e87d6248586fddef5ff9d0bc758f84bec4cb8a8996cfbce7",
+      "zip_path": "results/task3/standalone/off_policy_6305.json"
+    },
+    {
+      "bytes": 103036,
+      "path": "results/task3/standalone/off_policy_6305_responses.jsonl.gz",
+      "sha256": "45922d7d4f541c961b7276d8ec5339d19501d250c47839622f04d75e3ccb2bc1",
+      "zip_path": "results/task3/standalone/off_policy_6305_responses.jsonl.gz"
+    },
+    {
+      "bytes": 9662,
+      "path": "results/task3/standalone/on_policy_6304.json",
+      "sha256": "9c312d31de6b54db45b9a4d8562b85493006a17f14d88571ab369840c2607527",
+      "zip_path": "results/task3/standalone/on_policy_6304.json"
+    },
+    {
+      "bytes": 138008,
+      "path": "results/task3/standalone/on_policy_6304_responses.jsonl.gz",
+      "sha256": "60e45861625bec8e9ab619c7bf15deb94eea762b47310311e31af261dc7c9228",
+      "zip_path": "results/task3/standalone/on_policy_6304_responses.jsonl.gz"
+    },
+    {
+      "bytes": 9618,
+      "path": "results/task3/standalone/on_policy_6305.json",
+      "sha256": "4ea7bead011850bcf0a13c63781dc8c0fededef57ed13e2c0c1ba51ac1b6f50d",
+      "zip_path": "results/task3/standalone/on_policy_6305.json"
+    },
+    {
+      "bytes": 143280,
+      "path": "results/task3/standalone/on_policy_6305_responses.jsonl.gz",
+      "sha256": "3a7892e32ba15e7d6bf436a9681dc7684cb9760ae6f8240fe480d8ec29fd5c1e",
+      "zip_path": "results/task3/standalone/on_policy_6305_responses.jsonl.gz"
+    },
+    {
+      "bytes": 8744,
+      "path": "results/task3/standalone/original.json",
+      "sha256": "4e54c4c3515d66210dbdf7b014c0b756883b38d089f33819a67cfc98fab9da7d",
+      "zip_path": "results/task3/standalone/original.json"
+    },
+    {
+      "bytes": 96035,
+      "path": "results/task3/standalone/original_responses.jsonl.gz",
+      "sha256": "32ea5b62c726acf5ea91ad4af2ff754e64ccb2347dfe3cbd855753b83323d9b1",
+      "zip_path": "results/task3/standalone/original_responses.jsonl.gz"
+    }
+  ],
+  "n_files": 38,
+  "notes": "notebook logs, job tables and status files kept outside the repository; not committed",
+  "problems": [],
+  "source": "Kaggle notebook 2 output task3_nb2_results.zip",
+  "source_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+  "zip_bytes": 12527568,
+  "zip_sha256": "12d23785cb5698546b8a2c269f9937cf21061855a069f1d1ae8351735c2a422f"
+}
