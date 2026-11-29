@@ -3,16 +3,16 @@
     "analysis_id": "t3-analysis-v1",
     "args": {
       "allow_uncommitted": false,
-      "analysis": "/Users/khuzaimairshad/atml-pa4/results/task3/analysis",
+      "analysis": "/Users/khuzaimairshad/atml-pa4/results/task3/analysis_v2",
       "figures_only": true,
       "no_figures": false,
-      "out": "results/task3/figures",
+      "out": "results/task3/figures_v2",
       "results": "/Users/khuzaimairshad/atml-pa4/results/task3"
     },
     "entry_point": "task3.analysis --figures-only"
   },
-  "elapsed_wall_s": 0.09257175000129791,
-  "end_time": "2026-11-29T00:53:36.154616+00:00",
+  "elapsed_wall_s": 0.08815316700020048,
+  "end_time": "2026-11-29T00:55:19.725513+00:00",
   "figures": [
     "T3_distill_loss.pdf",
     "T3_bank_alignment.pdf",
@@ -21,7 +21,7 @@
     "T3_bank_vs_measured_acceptance.pdf"
   ],
   "inputs_committed": {
-    "head": "993b00856519d470edfd24338ade9912a3422f03",
+    "head": "4d5ad645cbc2bab49ffdb7e4741a7996d7502c24",
     "identical_to_head": true,
     "n_files": 70,
     "tracked": true
@@ -30,7 +30,7 @@
     "cuda_available": false,
     "device_count": 0,
     "device_names": [],
-    "git_commit": "993b00856519d470edfd24338ade9912a3422f03",
+    "git_commit": "4d5ad645cbc2bab49ffdb7e4741a7996d7502c24",
     "git_dirty": false,
     "hostname": "Khuzaimas-MacBook-Pro.local",
     "mps_available": true,
@@ -76,7 +76,7 @@
       2.657
     ]
   },
-  "start_time": "2026-11-29T00:53:36.154278+00:00",
+  "start_time": "2026-11-29T00:55:19.725192+00:00",
   "status": "ok",
-  "updated_time": "2026-11-29T00:53:36.154639+00:00"
+  "updated_time": "2026-11-29T00:55:19.725545+00:00"
 }
