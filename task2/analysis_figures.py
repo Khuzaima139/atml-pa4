@@ -277,16 +277,25 @@ def fig_c2(T, out):
         for ax, key, ylab in ((axes[0], "pack_ms_median", "Pack time (ms)"),
                               (axes[1], "unpack_dequant_ms_median", "Unpack + dequantize (ms)"),
                               (axes[2], "decode_step_ratio_to_fp16", "Decode step / FP16 decode step")):
+            ratio = key == "decode_step_ratio_to_fp16"
+            shown = []
             for k, c in enumerate(BENCH_CONFIGS):
                 ys = [next(r[key] for r in rows if r["config"] == c and r["L"] == L and r["batch"] == b) for L, b in groups]
-                ax.bar(np.arange(len(groups)) + (k - 1) * w, ys, w, color=METHOD_STYLE[c]["color"],
-                       label=METHOD_STYLE[c]["label"])
+                xs = np.arange(len(groups)) + (k - 1) * w
+                if ratio:
+                    ax.plot(xs, ys, linestyle="none", marker=METHOD_STYLE[c]["marker"], markersize=4,
+                            color=METHOD_STYLE[c]["color"], label=METHOD_STYLE[c]["label"])
+                    shown.extend(ys)
+                else:
+                    ax.bar(xs, ys, w, color=METHOD_STYLE[c]["color"], label=METHOD_STYLE[c]["label"])
             ax.set_xticks(range(len(groups)), [f"{L // 1024}k, b{b}" for L, b in groups], rotation=30)
             ax.set_ylabel(ylab)
             ax.set_xlabel("Context length, batch")
-            if key == "decode_step_ratio_to_fp16":
+            if ratio:
                 ax.axhline(1.0, color="black", linewidth=0.8)
-                ax.set_ylim(0.9, max(r[key] for r in rows) * 1.05)
+                lo, hi = min(shown + [1.0]), max(shown + [1.0])
+                pad = 0.08 * (hi - lo)
+                ax.set_ylim(lo - pad, hi + pad)
             ax.yaxis.set_major_locator(MaxNLocator(5))
         h, lab = axes[0].get_legend_handles_labels()
         fig.legend(h, lab, frameon=False, loc="outside lower center", ncol=3)
