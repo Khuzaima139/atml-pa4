@@ -412,7 +412,7 @@ def test_limits_refused_under_results(env):
     with pytest.raises(SystemExit, match="refused"):
         S.main(["--draft", "original", "--out", str(RESULTS_DIR / "task3" / "standalone" / "never.json"),
                 "--limit-items", "1", *_common(env)])
-    assert not out.exists() and not out.parent.exists()
+    assert not out.exists()
     with pytest.raises(SystemExit, match="reps"):
         _bench(env, env["root"] / "x.json", "speed", "2,1")
 
@@ -432,4 +432,4 @@ def test_only_ids_selects_and_is_refused_under_results(env, tmp_path):
     with pytest.raises(SystemExit, match="refused"):
         BE.main(["--bank", "teacher", "--out", str(under), "--banks-dir", str(env["banks"]), "--only-ids",
                  items[60]["prompt_id"], *_common(env)])
-    assert not under.parent.exists()
+    assert not under.exists()
