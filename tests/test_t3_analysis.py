@@ -64,6 +64,17 @@ def test_outputs(out):
     assert q.count("== a:") == 12 and q.count("== b:") == 6
 
 
+def test_p2_contrast_keeps_training_seeds(out):
+    r = rows(out / "P2_contrast.csv")
+    assert [x["training_seed"] for x in r] == ["6304"] * 5 + ["6305"] * 5
+    assert all(x["seed"] == str(A.BOOT_SEED) for x in r)
+    p2 = next(x for x in rows(out / "predictions.csv") if x["prediction"] == "P2")
+    names = [u[0] for u in json.loads(p2["units"])]
+    assert len(set(names)) == 10 and sum(n.startswith("seed 6305") for n in names) == 5
+    with pytest.raises(ValueError, match="reserved"):
+        A.boot_row(0.0, [0.0, 0.0], seed=1)
+
+
 def test_speedup_recomputed_from_run_files(tree, out):
     """S, alpha_hat and S_hat of one condition recomputed directly from the run records."""
     recs = read_jsonl(tree / "bench" / "bench_rep1_runs.jsonl.gz") + read_jsonl(tree / "bench" / "bench_rep2_runs.jsonl.gz")

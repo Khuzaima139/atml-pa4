@@ -3,8 +3,8 @@ figures, from the committed Task 3 results only.
 
 Reads files under --results (default results/task3) and writes a new directory --out.
 
-    python -m task3.analysis --out results/task3/analysis
-    python -m task3.analysis --figures-only --out results/task3/figures
+    python -m task3.analysis --out results/task3/analysis_v2
+    python -m task3.analysis --figures-only --out results/task3/figures_v2
 
 Values stored in run JSONs (bank-evaluation cell means, benchmark summaries, standalone summaries and scores,
 training summaries, cost ratios) are recomputed from the per-example files and asserted equal before any table is
@@ -299,6 +299,8 @@ def ratio_ci(W, num, den):
 
 
 def boot_row(point, ci, **kw):
+    if {"point", "ci_low", "ci_high", "n_resamples", "seed"} & set(kw):
+        raise ValueError(f"reserved bootstrap keys in {sorted(kw)}")
     return {**kw, "point": point, "ci_low": ci[0], "ci_high": ci[1], "n_resamples": BOOT_RESAMPLES,
             "seed": BOOT_SEED}
 
@@ -916,7 +918,7 @@ def p2_contrast(D, boot):
             sb, cb = bank_sums(D, b, units, PRIMARY_BIN, "one_minus_tv", drafts=(on, off))
             db = sb[:, 0] - sb[:, 1]
             pt = float(db.sum() / cb.sum() - base)
-            out.append(boot_row(pt, interval((W @ db) / (W @ cb) - base_b), seed=s, bank=b,
+            out.append(boot_row(pt, interval((W @ db) / (W @ cb) - base_b), training_seed=s, bank=b,
                                 on_minus_off_bank=float(db.sum() / cb.sum()), on_minus_off_bank_i=float(base),
                                 statistic="(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), "
                                           "positions 1-64", n_prompts=len(units)))
@@ -977,7 +979,7 @@ def predictions(D, T, boot):
         u, +1, {x[0]: x[1] for x in u})
 
     c2 = T["P2_contrast"]
-    u = [(f"seed {r['seed']} {r['bank']}", r["point"], r["ci_low"], r["ci_high"]) for r in c2]
+    u = [(f"seed {r['training_seed']} {r['bank']}", r["point"], r["ci_low"], r["ci_high"]) for r in c2]
     add("P2", "The on-policy minus off-policy difference in 1 - TV is larger on student-produced banks than on "
               "bank (i).", "contrast per seed pair and student-produced bank (bank (ii) and the four own-student "
                            "banks), positions 1-64", u, +1, {x[0]: x[1] for x in u})
@@ -1260,7 +1262,7 @@ def parse(argv=None):
     ap.add_argument("--allow-uncommitted", action="store_true", help="skip the committed-inputs check (tests)")
     ap.add_argument("--no-figures", action="store_true")
     ap.add_argument("--figures-only", action="store_true", help="only rebuild the figures")
-    ap.add_argument("--analysis", default=str(REPO_ROOT / "results" / "task3" / "analysis"),
+    ap.add_argument("--analysis", default=str(REPO_ROOT / "results" / "task3" / "analysis_v2"),
                     help="analysis outputs whose figure tables --figures-only checks")
     return ap.parse_args(argv)
 
