@@ -43,6 +43,18 @@ Model: `Qwen/Qwen2.5-1.5B` at the revision locked in `task1/config.py`, FP16. Co
 
 `scripts/prepare_data.py` (above) produces the locked files used by Task 1: 128 C4 calibration sequences and 32 C4 development sequences of 512 tokens, WikiText-2 test and C4 validation windows (50,000 scored tokens each) and 2,000 HellaSwag validation IDs. Calibration, probes and allocation selection read only the calibration and development files; the held-out files are refused inside these steps (`task1.data.forbid_held_out`).
 
+| Source | Pin | sha256 |
+| --- | --- | --- |
+| Course data repository | commit `6a0a9ec9da7ef3d313ee3036cfec493886723644` (`data_lock/public_assets.json`) | |
+| C4 calibration `data/public_locked/c4_calibration_locked.jsonl.gz` (128 sequences, `en` train split) | `allenai/c4` revision `1588ec454efa1a09f29cd18ddd04fe05fc8653a2`; data repository commit above | decompressed `eaa0452a7b6830b665debecc5df6960876bc7d3ad89ced339bcfc85fa4db6fe3` |
+| C4 development `data/public_locked/c4_development_locked.jsonl.gz` (32 sequences, `en` train split) | `allenai/c4` revision `1588ec454efa1a09f29cd18ddd04fe05fc8653a2`; data repository commit above | decompressed `85b71a7beeaaf06ea84d99510b4414f50d3a9fc3ddee6c15c1f52c2be3d5f7e2` |
+| WikiText-2 test windows `data/public_locked/wikitext2_test_windows_locked.jsonl.gz` (437 windows, 50,000 scored tokens, `wikitext-2-raw-v1` test split) | `Salesforce/wikitext` revision `b08601e04326c79dfdd32d625aee71d232d685c3`; data repository commit above | decompressed `879b5c741918fa58f5ce929e61a0ac83e4acf97d368d3a4f1b456e711fc560b3` |
+| C4 validation windows `data/public_locked/c4_validation_windows_locked.jsonl.gz` (177 windows, 50,000 scored tokens, `en` validation split) | `allenai/c4` revision `1588ec454efa1a09f29cd18ddd04fe05fc8653a2`; data repository commit above | decompressed `dd36c6eefb4a4f06b9606e28e5135556389ce98d9f86598a6b61fec3f292e8b5` |
+| HellaSwag validation `data/public_locked/hellaswag_val_locked.jsonl.gz` (2,000 items) | `Rowan/hellaswag` revision `218ec52e09a7e7462a5400043bb9a69a41d06b76`; data repository commit above | decompressed `8686d379fe103478679199c744fa6779e4014d70f2af3941f64a3215dc677feb` |
+| `Qwen/Qwen2.5-1.5B` | revision `8faed761d45a263340a0528343f099c05c9a4323` (`data_lock/local_source_revisions.json`), FP16 | |
+
+Dataset revisions are those in `data_lock/local_source_revisions.json`; the content hashes are those in `data_lock/public_assets.json` and are checked before every use.
+
 ### Runs, in order
 
 Kaggle runs use two T4 GPUs. Each Kaggle notebook clones this repository at a pushed commit into `/kaggle/working/atml-pa4`, records the preinstalled torch and installs `requirements-kaggle.txt` with it pinned, runs `python scripts/prepare_data.py` and `python scripts/env_check.py`, runs a GPU preflight and a timing smoke of the real code paths, writes the job lists with `python -m task1.kaggle_runN jobs`, runs one `python -m common.kaggle_queue` process per GPU, then `summary`, `check` and `zip` of the same module. The zip is imported on the Mac into `results/task1/` (sha256-checked, `IMPORT_MANIFEST.json` per run).
@@ -165,7 +177,7 @@ The 42 final MQAR checkpoints (`model_final.safetensors`) are not committed; the
 
 ## Task 3: draft-model distillation for speculative decoding
 
-Protocol, decisions D1-D20, metric definitions, predictions P1-P7 and dated amendments AM1-AM4: `task3/PROTOCOL.md`, fixed before the results they govern. Target and teacher `Qwen/Qwen2.5-1.5B-Instruct`, draft and student `Qwen/Qwen2.5-0.5B-Instruct` with LoRA (r 8, alpha 16, q/k/v/o projections); off-policy and on-policy forward-KL distillation, seeds 6304 and 6305, 40,000 teacher-scored tokens per run; exact speculative sampling (`task3/spec.py`) at gamma 2 and 4.
+Protocol, decisions D1-D20, metric definitions, predictions P1-P7 and dated amendments AM1-AM5: `task3/PROTOCOL.md`, fixed before the results they govern. Target and teacher `Qwen/Qwen2.5-1.5B-Instruct`, draft and student `Qwen/Qwen2.5-0.5B-Instruct` with LoRA (r 8, alpha 16, q/k/v/o projections); off-policy and on-policy forward-KL distillation, seeds 6304 and 6305, 40,000 teacher-scored tokens per run; exact speculative sampling (`task3/spec.py`) at gamma 2 and 4.
 
 ### Data and models
 
@@ -182,6 +194,8 @@ Protocol, decisions D1-D20, metric definitions, predictions P1-P7 and dated amen
 | `Qwen/Qwen2.5-0.5B-Instruct` | revision `7ae557604adf67be50417f59c2c2f167def9a775`, FP16 | |
 
 Every run JSON records the hashes of the data files it read and the model revisions. The trained adapters and merged drafts are not committed; they stay in the notebook 1 output (`/kaggle/working/t3_artifacts`) with the sha256 of every file in `results/task3/nb1_artifacts_manifest.json` and in each training and merge run JSON.
+
+Every Task 3 model is loaded with `attn_implementation="sdpa"` (`task3/data.py`), and the tokenizer of every run is loaded from `Qwen/Qwen2.5-1.5B-Instruct` at its recorded revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`; `results/task3/provenance.json` lists, per run JSON, the attention implementation, the models with their revisions (merged drafts by file sha256 and base draft revision) and the tokenizer with the loading lines at the run's commit, rebuilt with `.venv/bin/python -m task3.provenance --out <new file> --expect-runs 38`.
 
 Deviation (protocol D1): prefix banks (i) target and (ii) original draft are produced by this repository's generator (`task3/banks.py`), not by the data repository's `scripts/setup_data.py --prefix-banks`. That script fails at `generate(generator=...)` under the pinned transformers 4.57.1, and it uses the models' generation config (repetition penalty 1.1), which is not the temperature-1, top-p-1 sampling law of the assignment and would make banks (i) and (iii) differ by construction. The generator keeps the script's 120 held-out prompts, one generation of at most 192 tokens per prompt and bank, its seed rule and its position bins (1-16, 17-32, 33-64, 65-192); every bank run JSON records the deviation.
 
@@ -252,6 +266,9 @@ On the Mac, `.venv/bin/python -m pytest -q tests/test_t3_*.py` covers the sample
 | `results/task3/standalone/` | Standalone draft responses with extracted answers, correctness and format compliance (scorer `t3-scorer-v1`) |
 | `results/task3/analysis_v3/` | Tables (CSV and JSON) for sampler correctness, distillation, bank alignment, the (i) versus (iii) consistency check, speculative decoding, workload and length breakdowns, fixed-64, unmerged timing, standalone accuracy, deployment break-even, predictions P1-P7 (`predictions.csv`), `qualitative.txt` and `.jsonl`, `summary.json`, figures (PDF) |
 | `results/task3/figures_v3/` | Report figures, rebuilt with `.venv/bin/python -m task3.analysis --figures-only --out results/task3/figures_v3` |
+| `results/task3/provenance.json` | Attention implementation, models and tokenizer per Task 3 run JSON, rebuilt with `.venv/bin/python -m task3.provenance --out <new file> --expect-runs 38` |
+
+`results/task3/analysis_v3/run.json` records `git_dirty` true because the removal of `analysis_v2` and `figures_v2` was pending in the working tree when it ran (its committed inputs were identical to its head commit). Rebuilding at a later HEAD reproduces every table and figure in `analysis_v3` and `figures_v3` byte-identically; only `summary.json` (the recorded head commit) and `run.json` (run metadata) differ.
 
 ### Attribution (Task 3)
 
