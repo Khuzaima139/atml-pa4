@@ -1,0 +1,46 @@
+[
+  {
+    "ci_high": 0.15078182314772387,
+    "ci_low": 0.08233952400690993,
+    "draft": "off_policy_6304",
+    "gain_familiar": 0.0996797497861843,
+    "gain_shifted": -0.013013636862472495,
+    "n_resamples": 10000,
+    "point": 0.11269338664865679,
+    "seed": 6304,
+    "statistic": "gain in 1 - TV over the original: familiar minus shifted, bank (i), positions 1-64, groups resampled independently"
+  },
+  {
+    "ci_high": 0.1471911212929839,
+    "ci_low": 0.07933642834985237,
+    "draft": "off_policy_6305",
+    "gain_familiar": 0.09961077521619133,
+    "gain_shifted": -0.009854420796249357,
+    "n_resamples": 10000,
+    "point": 0.10946519601244069,
+    "seed": 6304,
+    "statistic": "gain in 1 - TV over the original: familiar minus shifted, bank (i), positions 1-64, groups resampled independently"
+  },
+  {
+    "ci_high": 0.15207362502426686,
+    "ci_low": 0.08368881284007765,
+    "draft": "on_policy_6304",
+    "gain_familiar": 0.08244420789209901,
+    "gain_shifted": -0.03163163019445102,
+    "n_resamples": 10000,
+    "point": 0.11407583808655003,
+    "seed": 6304,
+    "statistic": "gain in 1 - TV over the original: familiar minus shifted, bank (i), positions 1-64, groups resampled independently"
+  },
+  {
+    "ci_high": 0.1261711937868912,
+    "ci_low": 0.06574171269850244,
+    "draft": "on_policy_6305",
+    "gain_familiar": 0.08098051649359496,
+    "gain_shifted": -0.012602176243119177,
+    "n_resamples": 10000,
+    "point": 0.09358269273671413,
+    "seed": 6304,
+    "statistic": "gain in 1 - TV over the original: familiar minus shifted, bank (i), positions 1-64, groups resampled independently"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "draft_label": "off-policy seed 6304",
+    "forward_backward_s": 144.9204751240086,
+    "merging_s": 1.2196463700001914,
+    "optimizer_step_s": 1.0525845459933407,
+    "other_train_loop_s": 2.3084116969967,
+    "rule": "train_loop_s split into its recorded parts plus the remainder; merging = merge + save; model load times excluded; full teacher collection counted for each off-policy run",
+    "run": "off_policy_6304",
+    "student_rollout_s": 0.0,
+    "teacher_collection_s": 6061.342043727988,
+    "teacher_scoring_s": 40.98970110600203,
+    "total_s": 6251.832862570989
+  },
+  {
+    "draft_label": "off-policy seed 6305",
+    "forward_backward_s": 139.46330026599753,
+    "merging_s": 1.2240321420003966,
+    "optimizer_step_s": 1.04227199199795,
+    "other_train_loop_s": 5.9963047990031555,
+    "rule": "train_loop_s split into its recorded parts plus the remainder; merging = merge + save; model load times excluded; full teacher collection counted for each off-policy run",
+    "run": "off_policy_6305",
+    "student_rollout_s": 0.0,
+    "teacher_collection_s": 6061.342043727988,
+    "teacher_scoring_s": 40.06692480900165,
+    "total_s": 6249.134877735989
+  },
+  {
+    "draft_label": "on-policy seed 6304",
+    "forward_backward_s": 135.1492877639987,
+    "merging_s": 1.2043013050001719,
+    "optimizer_step_s": 1.0328508869994266,
+    "other_train_loop_s": 8.71972340000093,
+    "rule": "train_loop_s split into its recorded parts plus the remainder; merging = merge + save; model load times excluded; full teacher collection counted for each off-policy run",
+    "run": "on_policy_6304",
+    "student_rollout_s": 1831.0359049930014,
+    "teacher_collection_s": 0.0,
+    "teacher_scoring_s": 41.11786270099924,
+    "total_s": 2018.25993105
+  },
+  {
+    "draft_label": "on-policy seed 6305",
+    "forward_backward_s": 139.5978744389995,
+    "merging_s": 1.198894196000765,
+    "optimizer_step_s": 1.0336587530036923,
+    "other_train_loop_s": 9.125379600001907,
+    "rule": "train_loop_s split into its recorded parts plus the remainder; merging = merge + save; model load times excluded; full teacher collection counted for each off-policy run",
+    "run": "on_policy_6305",
+    "student_rollout_s": 1830.3998618919832,
+    "teacher_collection_s": 0.0,
+    "teacher_scoring_s": 42.13804566901217,
+    "total_s": 2023.4937145490012
+  }
+]

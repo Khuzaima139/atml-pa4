@@ -1,0 +1,242 @@
+[
+  {
+    "acceptance": 0.8596349973161568,
+    "accepted": 3203,
+    "depth": 1,
+    "draft": "original",
+    "examined": 3726,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8680379746835443,
+    "accepted": 2743,
+    "depth": 2,
+    "draft": "original",
+    "examined": 3160,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8450810403317,
+    "accepted": 2242,
+    "depth": 1,
+    "draft": "original",
+    "examined": 2653,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.869192602616148,
+    "accepted": 1927,
+    "depth": 2,
+    "draft": "original",
+    "examined": 2217,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8931016324381253,
+    "accepted": 1696,
+    "depth": 3,
+    "draft": "original",
+    "examined": 1899,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8938848920863309,
+    "accepted": 1491,
+    "depth": 4,
+    "draft": "original",
+    "examined": 1668,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8704496788008566,
+    "accepted": 3252,
+    "depth": 1,
+    "draft": "off_policy_6304",
+    "examined": 3736,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8846153846153846,
+    "accepted": 2829,
+    "depth": 2,
+    "draft": "off_policy_6304",
+    "examined": 3198,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8628401043607902,
+    "accepted": 2315,
+    "depth": 1,
+    "draft": "off_policy_6304",
+    "examined": 2683,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8722659667541557,
+    "accepted": 1994,
+    "depth": 2,
+    "draft": "off_policy_6304",
+    "examined": 2286,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8843017329255861,
+    "accepted": 1735,
+    "depth": 3,
+    "draft": "off_policy_6304",
+    "examined": 1962,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8886283704572099,
+    "accepted": 1516,
+    "depth": 4,
+    "draft": "off_policy_6304",
+    "examined": 1706,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.870039946737683,
+    "accepted": 3267,
+    "depth": 1,
+    "draft": "off_policy_6305",
+    "examined": 3755,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8833229620410703,
+    "accepted": 2839,
+    "depth": 2,
+    "draft": "off_policy_6305",
+    "examined": 3214,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8567669172932331,
+    "accepted": 2279,
+    "depth": 1,
+    "draft": "off_policy_6305",
+    "examined": 2660,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8850779510022272,
+    "accepted": 1987,
+    "depth": 2,
+    "draft": "off_policy_6305",
+    "examined": 2245,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.898157625383828,
+    "accepted": 1755,
+    "depth": 3,
+    "draft": "off_policy_6305",
+    "examined": 1954,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8881159420289855,
+    "accepted": 1532,
+    "depth": 4,
+    "draft": "off_policy_6305",
+    "examined": 1725,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8616236162361623,
+    "accepted": 3269,
+    "depth": 1,
+    "draft": "on_policy_6304",
+    "examined": 3794,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8695382708397893,
+    "accepted": 2806,
+    "depth": 2,
+    "draft": "on_policy_6304",
+    "examined": 3227,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8524712002972873,
+    "accepted": 2294,
+    "depth": 1,
+    "draft": "on_policy_6304",
+    "examined": 2691,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8700839593460009,
+    "accepted": 1969,
+    "depth": 2,
+    "draft": "on_policy_6304",
+    "examined": 2263,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8763523956723338,
+    "accepted": 1701,
+    "depth": 3,
+    "draft": "on_policy_6304",
+    "examined": 1941,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8765652951699463,
+    "accepted": 1470,
+    "depth": 4,
+    "draft": "on_policy_6304",
+    "examined": 1677,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8563927540036755,
+    "accepted": 3262,
+    "depth": 1,
+    "draft": "on_policy_6305",
+    "examined": 3809,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8742236024844721,
+    "accepted": 2815,
+    "depth": 2,
+    "draft": "on_policy_6305",
+    "examined": 3220,
+    "gamma": 2
+  },
+  {
+    "acceptance": 0.8680241327300151,
+    "accepted": 2302,
+    "depth": 1,
+    "draft": "on_policy_6305",
+    "examined": 2652,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8778558875219684,
+    "accepted": 1998,
+    "depth": 2,
+    "draft": "on_policy_6305",
+    "examined": 2276,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8735398679532758,
+    "accepted": 1720,
+    "depth": 3,
+    "draft": "on_policy_6305",
+    "examined": 1969,
+    "gamma": 4
+  },
+  {
+    "acceptance": 0.8875809299587993,
+    "accepted": 1508,
+    "depth": 4,
+    "draft": "on_policy_6305",
+    "examined": 1699,
+    "gamma": 4
+  }
+]

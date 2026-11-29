@@ -1,0 +1,34 @@
+[
+  {
+    "accepted_per_examined_merged": 0.876982982405538,
+    "accepted_per_examined_unmerged": 0.8777601385481311,
+    "ci_high": 1.3250834066603405,
+    "ci_low": 1.311929280916299,
+    "gamma": 2,
+    "latency_s_merged": 1.4540268129666098,
+    "latency_s_unmerged": 1.9321057152375716,
+    "n_prompts": 120,
+    "n_resamples": 10000,
+    "per_round_draft_ms_merged": 55.66146360519322,
+    "per_round_draft_ms_unmerged": 85.36065584379712,
+    "point": 1.3186057964423026,
+    "seed": 6304,
+    "statistic": "mean over prompts of unmerged / merged speculative time (paired, same seed)"
+  },
+  {
+    "accepted_per_examined_merged": 0.8753039249739493,
+    "accepted_per_examined_unmerged": 0.8730876216968011,
+    "ci_high": 1.4292505996338194,
+    "ci_low": 1.3751665587650919,
+    "gamma": 4,
+    "latency_s_merged": 1.689520870245906,
+    "latency_s_unmerged": 2.3746956204291565,
+    "n_prompts": 120,
+    "n_resamples": 10000,
+    "per_round_draft_ms_merged": 111.20468436639763,
+    "per_round_draft_ms_unmerged": 170.30630889630962,
+    "point": 1.3973490083915194,
+    "seed": 6304,
+    "statistic": "mean over prompts of unmerged / merged speculative time (paired, same seed)"
+  }
+]

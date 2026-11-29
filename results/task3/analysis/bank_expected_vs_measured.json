@@ -1,0 +1,72 @@
+[
+  {
+    "bank_i_expected_acceptance_1_64": 0.8688514534107645,
+    "draft": "original",
+    "draft_label": "original",
+    "gamma": 2,
+    "measured_accepted_per_examined": 0.863491141446413
+  },
+  {
+    "bank_i_expected_acceptance_1_64": 0.8688514534107645,
+    "draft": "original",
+    "draft_label": "original",
+    "gamma": 4,
+    "measured_accepted_per_examined": 0.8718738888230414
+  },
+  {
+    "bank_i_expected_acceptance_1_64": 0.8790363857313161,
+    "draft": "off_policy_6304",
+    "draft_label": "off-policy seed 6304",
+    "gamma": 2,
+    "measured_accepted_per_examined": 0.876982982405538
+  },
+  {
+    "bank_i_expected_acceptance_1_64": 0.8790363857313161,
+    "draft": "off_policy_6304",
+    "draft_label": "off-policy seed 6304",
+    "gamma": 4,
+    "measured_accepted_per_examined": 0.8753039249739493
+  },
+  {
+    "bank_i_expected_acceptance_1_64": 0.8792030961243649,
+    "draft": "off_policy_6305",
+    "draft_label": "off-policy seed 6305",
+    "gamma": 2,
+    "measured_accepted_per_examined": 0.8761658774573109
+  },
+  {
+    "bank_i_expected_acceptance_1_64": 0.8792030961243649,
+    "draft": "off_policy_6305",
+    "draft_label": "off-policy seed 6305",
+    "gamma": 4,
+    "measured_accepted_per_examined": 0.8798928238583411
+  },
+  {
+    "bank_i_expected_acceptance_1_64": 0.8697168102764146,
+    "draft": "on_policy_6304",
+    "draft_label": "on-policy seed 6304",
+    "gamma": 2,
+    "measured_accepted_per_examined": 0.8652613587808005
+  },
+  {
+    "bank_i_expected_acceptance_1_64": 0.8697168102764146,
+    "draft": "on_policy_6304",
+    "draft_label": "on-policy seed 6304",
+    "gamma": 4,
+    "measured_accepted_per_examined": 0.8672421838544097
+  },
+  {
+    "bank_i_expected_acceptance_1_64": 0.8708500224289231,
+    "draft": "on_policy_6305",
+    "draft_label": "on-policy seed 6305",
+    "gamma": 2,
+    "measured_accepted_per_examined": 0.8645611039977237
+  },
+  {
+    "bank_i_expected_acceptance_1_64": 0.8708500224289231,
+    "draft": "on_policy_6305",
+    "draft_label": "on-policy seed 6305",
+    "gamma": 4,
+    "measured_accepted_per_examined": 0.8757561656584458
+  }
+]

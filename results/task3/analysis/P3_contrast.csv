@@ -1,0 +1,5 @@
+draft,gain_familiar,gain_shifted,statistic,point,ci_low,ci_high,n_resamples,seed
+off_policy_6304,0.0996797497861843,-0.013013636862472495,"gain in 1 - TV over the original: familiar minus shifted, bank (i), positions 1-64, groups resampled independently",0.11269338664865679,0.08233952400690993,0.15078182314772387,10000,6304
+off_policy_6305,0.09961077521619133,-0.009854420796249357,"gain in 1 - TV over the original: familiar minus shifted, bank (i), positions 1-64, groups resampled independently",0.10946519601244069,0.07933642834985237,0.1471911212929839,10000,6304
+on_policy_6304,0.08244420789209901,-0.03163163019445102,"gain in 1 - TV over the original: familiar minus shifted, bank (i), positions 1-64, groups resampled independently",0.11407583808655003,0.08368881284007765,0.15207362502426686,10000,6304
+on_policy_6305,0.08098051649359496,-0.012602176243119177,"gain in 1 - TV over the original: familiar minus shifted, bank (i), positions 1-64, groups resampled independently",0.09358269273671413,0.06574171269850244,0.1261711937868912,10000,6304

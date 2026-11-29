@@ -1,0 +1,402 @@
+[
+  {
+    "accepted_per_examined": 0.8940568475452196,
+    "draft": "original",
+    "eos_count": 86,
+    "gamma": 2,
+    "mean_time_ratio": 1.2221830937877434,
+    "n_runs": 86,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.443010752688172
+  },
+  {
+    "accepted_per_examined": 0.7926267281105991,
+    "draft": "original",
+    "eos_count": 14,
+    "gamma": 2,
+    "mean_time_ratio": 1.0272641967242875,
+    "n_runs": 14,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.43727598566308246
+  },
+  {
+    "accepted_per_examined": 0.7925925925925926,
+    "draft": "original",
+    "eos_count": 12,
+    "gamma": 2,
+    "mean_time_ratio": 0.8544389604980799,
+    "n_runs": 12,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.4230055658627087
+  },
+  {
+    "accepted_per_examined": 0.8689807725029777,
+    "draft": "original",
+    "eos_count": 0,
+    "gamma": 2,
+    "mean_time_ratio": 0.9501102722598764,
+    "n_runs": 128,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.386962890625
+  },
+  {
+    "accepted_per_examined": 0.9245689655172413,
+    "draft": "original",
+    "eos_count": 80,
+    "gamma": 4,
+    "mean_time_ratio": 0.8635531529136529,
+    "n_runs": 80,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.3383838383838384
+  },
+  {
+    "accepted_per_examined": 0.7905759162303665,
+    "draft": "original",
+    "eos_count": 17,
+    "gamma": 4,
+    "mean_time_ratio": 0.9488043109565484,
+    "n_runs": 17,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.33496332518337407
+  },
+  {
+    "accepted_per_examined": 0.803921568627451,
+    "draft": "original",
+    "eos_count": 13,
+    "gamma": 4,
+    "mean_time_ratio": 0.7058067700496728,
+    "n_runs": 13,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.31504424778761064
+  },
+  {
+    "accepted_per_examined": 0.877700889704844,
+    "draft": "original",
+    "eos_count": 0,
+    "gamma": 4,
+    "mean_time_ratio": 0.8638492922440257,
+    "n_runs": 130,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.26490384615384616
+  },
+  {
+    "accepted_per_examined": 0.9131578947368421,
+    "draft": "off_policy_6304",
+    "eos_count": 87,
+    "gamma": 2,
+    "mean_time_ratio": 1.302989339706978,
+    "n_runs": 87,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.44789356984478934
+  },
+  {
+    "accepted_per_examined": 0.889763779527559,
+    "draft": "off_policy_6304",
+    "eos_count": 8,
+    "gamma": 2,
+    "mean_time_ratio": 0.7992455564519416,
+    "n_runs": 8,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.40588235294117647
+  },
+  {
+    "accepted_per_examined": 0.863013698630137,
+    "draft": "off_policy_6304",
+    "eos_count": 14,
+    "gamma": 2,
+    "mean_time_ratio": 0.9287808081849306,
+    "n_runs": 14,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.3933333333333333
+  },
+  {
+    "accepted_per_examined": 0.8754383035565203,
+    "draft": "off_policy_6304",
+    "eos_count": 1,
+    "gamma": 2,
+    "mean_time_ratio": 0.9466745550201119,
+    "n_runs": 131,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.38513835877862596
+  },
+  {
+    "accepted_per_examined": 0.9292730844793713,
+    "draft": "off_policy_6304",
+    "eos_count": 82,
+    "gamma": 4,
+    "mean_time_ratio": 0.8221442538161573,
+    "n_runs": 82,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.33256880733944955
+  },
+  {
+    "accepted_per_examined": 0.8669064748201439,
+    "draft": "off_policy_6304",
+    "eos_count": 12,
+    "gamma": 4,
+    "mean_time_ratio": 0.9952882095014662,
+    "n_runs": 12,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.28664495114006516
+  },
+  {
+    "accepted_per_examined": 0.8579654510556622,
+    "draft": "off_policy_6304",
+    "eos_count": 12,
+    "gamma": 4,
+    "mean_time_ratio": 0.8134889173899058,
+    "n_runs": 12,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.28209459459459457
+  },
+  {
+    "accepted_per_examined": 0.8731068358575522,
+    "draft": "off_policy_6304",
+    "eos_count": 0,
+    "gamma": 4,
+    "mean_time_ratio": 0.8544082681106804,
+    "n_runs": 134,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.2662080223880597
+  },
+  {
+    "accepted_per_examined": 0.9032258064516129,
+    "draft": "off_policy_6305",
+    "eos_count": 83,
+    "gamma": 2,
+    "mean_time_ratio": 1.3127702444201104,
+    "n_runs": 83,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.4595959595959596
+  },
+  {
+    "accepted_per_examined": 0.8805970149253731,
+    "draft": "off_policy_6305",
+    "eos_count": 12,
+    "gamma": 2,
+    "mean_time_ratio": 1.0869651634887751,
+    "n_runs": 12,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.3897058823529412
+  },
+  {
+    "accepted_per_examined": 0.8703703703703703,
+    "draft": "off_policy_6305",
+    "eos_count": 15,
+    "gamma": 2,
+    "mean_time_ratio": 0.8262419942875737,
+    "n_runs": 15,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.3889716840536513
+  },
+  {
+    "accepted_per_examined": 0.8749368793132469,
+    "draft": "off_policy_6305",
+    "eos_count": 0,
+    "gamma": 2,
+    "mean_time_ratio": 0.9544757869311494,
+    "n_runs": 130,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.3853365384615385
+  },
+  {
+    "accepted_per_examined": 0.9357277882797732,
+    "draft": "off_policy_6305",
+    "eos_count": 84,
+    "gamma": 4,
+    "mean_time_ratio": 0.8807759112908354,
+    "n_runs": 84,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.3225806451612903
+  },
+  {
+    "accepted_per_examined": 0.8624338624338624,
+    "draft": "off_policy_6305",
+    "eos_count": 8,
+    "gamma": 4,
+    "mean_time_ratio": 0.7920979897400509,
+    "n_runs": 8,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.2857142857142857
+  },
+  {
+    "accepted_per_examined": 0.8336980306345733,
+    "draft": "off_policy_6305",
+    "eos_count": 12,
+    "gamma": 4,
+    "mean_time_ratio": 0.8726605032389773,
+    "n_runs": 12,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.2966601178781925
+  },
+  {
+    "accepted_per_examined": 0.8792009717910649,
+    "draft": "off_policy_6305",
+    "eos_count": 0,
+    "gamma": 4,
+    "mean_time_ratio": 0.8568990063584375,
+    "n_runs": 136,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.2643612132352941
+  },
+  {
+    "accepted_per_examined": 0.8969359331476323,
+    "draft": "on_policy_6304",
+    "eos_count": 83,
+    "gamma": 2,
+    "mean_time_ratio": 1.295957364498642,
+    "n_runs": 83,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.45454545454545453
+  },
+  {
+    "accepted_per_examined": 0.8465116279069768,
+    "draft": "on_policy_6304",
+    "eos_count": 13,
+    "gamma": 2,
+    "mean_time_ratio": 0.8331556455378805,
+    "n_runs": 13,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.40418118466898956
+  },
+  {
+    "accepted_per_examined": 0.823943661971831,
+    "draft": "on_policy_6304",
+    "eos_count": 16,
+    "gamma": 2,
+    "mean_time_ratio": 0.7841634089267255,
+    "n_runs": 16,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.4088541666666667
+  },
+  {
+    "accepted_per_examined": 0.8680047627147474,
+    "draft": "on_policy_6304",
+    "eos_count": 0,
+    "gamma": 2,
+    "mean_time_ratio": 0.9528257583637031,
+    "n_runs": 128,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.387451171875
+  },
+  {
+    "accepted_per_examined": 0.9157509157509157,
+    "draft": "on_policy_6304",
+    "eos_count": 86,
+    "gamma": 4,
+    "mean_time_ratio": 0.8684459390361324,
+    "n_runs": 86,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.33542976939203356
+  },
+  {
+    "accepted_per_examined": 0.8228571428571428,
+    "draft": "on_policy_6304",
+    "eos_count": 8,
+    "gamma": 4,
+    "mean_time_ratio": 0.8365926815836033,
+    "n_runs": 8,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.2893401015228426
+  },
+  {
+    "accepted_per_examined": 0.8426966292134831,
+    "draft": "on_policy_6304",
+    "eos_count": 11,
+    "gamma": 4,
+    "mean_time_ratio": 0.7104591308946454,
+    "n_runs": 11,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.2874251497005988
+  },
+  {
+    "accepted_per_examined": 0.8661895760194437,
+    "draft": "on_policy_6304",
+    "eos_count": 0,
+    "gamma": 4,
+    "mean_time_ratio": 0.8539160477461974,
+    "n_runs": 135,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.26967592592592593
+  },
+  {
+    "accepted_per_examined": 0.9017341040462428,
+    "draft": "on_policy_6305",
+    "eos_count": 84,
+    "gamma": 2,
+    "mean_time_ratio": 1.3552083352019861,
+    "n_runs": 84,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.45905707196029777
+  },
+  {
+    "accepted_per_examined": 0.8770949720670391,
+    "draft": "on_policy_6305",
+    "eos_count": 11,
+    "gamma": 2,
+    "mean_time_ratio": 1.089134351314421,
+    "n_runs": 11,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.3951612903225806
+  },
+  {
+    "accepted_per_examined": 0.8501291989664083,
+    "draft": "on_policy_6305",
+    "eos_count": 12,
+    "gamma": 2,
+    "mean_time_ratio": 0.7152214942827494,
+    "n_runs": 12,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.39807692307692305
+  },
+  {
+    "accepted_per_examined": 0.8630047408860553,
+    "draft": "on_policy_6305",
+    "eos_count": 0,
+    "gamma": 2,
+    "mean_time_ratio": 0.9356024201072957,
+    "n_runs": 133,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.3899201127819549
+  },
+  {
+    "accepted_per_examined": 0.9102112676056338,
+    "draft": "on_policy_6305",
+    "eos_count": 87,
+    "gamma": 4,
+    "mean_time_ratio": 0.8146351723791512,
+    "n_runs": 87,
+    "output_tokens_bin": "1-16",
+    "target_passes_per_output_token": 0.3346534653465347
+  },
+  {
+    "accepted_per_examined": 0.8807947019867549,
+    "draft": "on_policy_6305",
+    "eos_count": 6,
+    "gamma": 4,
+    "mean_time_ratio": 0.9764239935202909,
+    "n_runs": 6,
+    "output_tokens_bin": "17-32",
+    "target_passes_per_output_token": 0.2883435582822086
+  },
+  {
+    "accepted_per_examined": 0.8720292504570384,
+    "draft": "on_policy_6305",
+    "eos_count": 13,
+    "gamma": 4,
+    "mean_time_ratio": 0.7909147915749414,
+    "n_runs": 13,
+    "output_tokens_bin": "33-63",
+    "target_passes_per_output_token": 0.2669902912621359
+  },
+  {
+    "accepted_per_examined": 0.8732605729877216,
+    "draft": "on_policy_6305",
+    "eos_count": 0,
+    "gamma": 4,
+    "mean_time_ratio": 0.8607858445803759,
+    "n_runs": 134,
+    "output_tokens_bin": "64",
+    "target_passes_per_output_token": 0.26480876865671643
+  }
+]

@@ -1,0 +1,51 @@
+draft,draft_label,cell,n_items,n_responses,accuracy,accuracy_rep1,accuracy_rep2,format_compliance,format_ok_count,truncated,unextractable,with_hash_marker
+original,original,all,120,240,0.4666666666666667,0.475,0.4583333333333333,0.5166666666666667,62,46,0,2
+original,original,math,60,120,0.425,0.4666666666666667,0.38333333333333336,,,19,0,2
+original,original,familiar,30,60,0.31666666666666665,0.3,0.3333333333333333,0.31666666666666665,19,25,,
+original,original,shifted,30,60,0.7,0.6666666666666666,0.7333333333333333,0.7166666666666667,43,2,,
+original,original,0_familiar,10,20,0.95,0.9,1.0,0.95,19,0,,
+original,original,0_shifted,10,20,0.75,0.6,0.9,0.8,16,0,,
+original,original,1_familiar,10,20,0.0,0.0,0.0,0.0,0,18,,
+original,original,1_shifted,10,20,0.9,1.0,0.8,0.9,18,1,,
+original,original,2_familiar,10,20,0.0,0.0,0.0,0.0,0,7,,
+original,original,2_shifted,10,20,0.45,0.4,0.5,0.45,9,1,,
+off_policy_6304,off-policy seed 6304,all,120,240,0.4083333333333333,0.39166666666666666,0.425,0.5583333333333333,67,34,0,1
+off_policy_6304,off-policy seed 6304,math,60,120,0.275,0.3,0.25,,,16,0,1
+off_policy_6304,off-policy seed 6304,familiar,30,60,0.35,0.3333333333333333,0.36666666666666664,0.35,21,15,,
+off_policy_6304,off-policy seed 6304,shifted,30,60,0.7333333333333333,0.6333333333333333,0.8333333333333334,0.7666666666666667,46,3,,
+off_policy_6304,off-policy seed 6304,0_familiar,10,20,1.0,1.0,1.0,1.0,20,0,,
+off_policy_6304,off-policy seed 6304,0_shifted,10,20,0.75,0.5,1.0,0.8,16,0,,
+off_policy_6304,off-policy seed 6304,1_familiar,10,20,0.05,0.0,0.1,0.05,1,10,,
+off_policy_6304,off-policy seed 6304,1_shifted,10,20,0.8,0.8,0.8,0.85,17,1,,
+off_policy_6304,off-policy seed 6304,2_familiar,10,20,0.0,0.0,0.0,0.0,0,5,,
+off_policy_6304,off-policy seed 6304,2_shifted,10,20,0.65,0.6,0.7,0.65,13,2,,
+off_policy_6305,off-policy seed 6305,all,120,240,0.44583333333333336,0.4666666666666667,0.425,0.5416666666666666,65,36,0,0
+off_policy_6305,off-policy seed 6305,math,60,120,0.36666666666666664,0.43333333333333335,0.3,,,16,0,0
+off_policy_6305,off-policy seed 6305,familiar,30,60,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,20,16,,
+off_policy_6305,off-policy seed 6305,shifted,30,60,0.7166666666666667,0.6666666666666666,0.7666666666666667,0.75,45,4,,
+off_policy_6305,off-policy seed 6305,0_familiar,10,20,1.0,1.0,1.0,1.0,20,0,,
+off_policy_6305,off-policy seed 6305,0_shifted,10,20,0.75,0.6,0.9,0.85,17,0,,
+off_policy_6305,off-policy seed 6305,1_familiar,10,20,0.0,0.0,0.0,0.0,0,13,,
+off_policy_6305,off-policy seed 6305,1_shifted,10,20,0.85,0.9,0.8,0.85,17,2,,
+off_policy_6305,off-policy seed 6305,2_familiar,10,20,0.0,0.0,0.0,0.0,0,3,,
+off_policy_6305,off-policy seed 6305,2_shifted,10,20,0.55,0.5,0.6,0.55,11,2,,
+on_policy_6304,on-policy seed 6304,all,120,240,0.38333333333333336,0.3416666666666667,0.425,0.5333333333333333,64,61,0,5
+on_policy_6304,on-policy seed 6304,math,60,120,0.25833333333333336,0.21666666666666667,0.3,,,38,0,5
+on_policy_6304,on-policy seed 6304,familiar,30,60,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,20,21,,
+on_policy_6304,on-policy seed 6304,shifted,30,60,0.6833333333333333,0.6,0.7666666666666667,0.7333333333333333,44,2,,
+on_policy_6304,on-policy seed 6304,0_familiar,10,20,1.0,1.0,1.0,1.0,20,0,,
+on_policy_6304,on-policy seed 6304,0_shifted,10,20,0.65,0.5,0.8,0.75,15,0,,
+on_policy_6304,on-policy seed 6304,1_familiar,10,20,0.0,0.0,0.0,0.0,0,13,,
+on_policy_6304,on-policy seed 6304,1_shifted,10,20,0.8,0.8,0.8,0.85,17,1,,
+on_policy_6304,on-policy seed 6304,2_familiar,10,20,0.0,0.0,0.0,0.0,0,8,,
+on_policy_6304,on-policy seed 6304,2_shifted,10,20,0.6,0.5,0.7,0.6,12,1,,
+on_policy_6305,on-policy seed 6305,all,120,240,0.375,0.35,0.4,0.55,66,68,0,3
+on_policy_6305,on-policy seed 6305,math,60,120,0.20833333333333334,0.2,0.21666666666666667,,,46,0,3
+on_policy_6305,on-policy seed 6305,familiar,30,60,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,20,20,,
+on_policy_6305,on-policy seed 6305,shifted,30,60,0.75,0.6666666666666666,0.8333333333333334,0.7666666666666667,46,2,,
+on_policy_6305,on-policy seed 6305,0_familiar,10,20,1.0,1.0,1.0,1.0,20,0,,
+on_policy_6305,on-policy seed 6305,0_shifted,10,20,0.75,0.5,1.0,0.8,16,0,,
+on_policy_6305,on-policy seed 6305,1_familiar,10,20,0.0,0.0,0.0,0.0,0,14,,
+on_policy_6305,on-policy seed 6305,1_shifted,10,20,0.85,0.9,0.8,0.85,17,1,,
+on_policy_6305,on-policy seed 6305,2_familiar,10,20,0.0,0.0,0.0,0.0,0,6,,
+on_policy_6305,on-policy seed 6305,2_shifted,10,20,0.65,0.6,0.7,0.65,13,1,,

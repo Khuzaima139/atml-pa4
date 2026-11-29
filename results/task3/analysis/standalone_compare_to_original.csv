@@ -1,0 +1,17 @@
+draft,group,comparison,metric,n_items,point,ci_low,ci_high,n_resamples,seed
+off_policy_6304,all,off-policy seed 6304 minus original,accuracy,120,-0.058333333333333334,-0.11666666666666667,0.0,10000,6304
+off_policy_6305,all,off-policy seed 6305 minus original,accuracy,120,-0.020833333333333332,-0.075,0.03333333333333333,10000,6304
+on_policy_6304,all,on-policy seed 6304 minus original,accuracy,120,-0.08333333333333333,-0.1375,-0.029166666666666667,10000,6304
+on_policy_6305,all,on-policy seed 6305 minus original,accuracy,120,-0.09166666666666666,-0.15416666666666667,-0.029166666666666667,10000,6304
+off_policy_6304,math,off-policy seed 6304 minus original,accuracy,60,-0.15,-0.25,-0.058333333333333334,10000,6304
+off_policy_6305,math,off-policy seed 6305 minus original,accuracy,60,-0.058333333333333334,-0.15833333333333333,0.041666666666666664,10000,6304
+on_policy_6304,math,on-policy seed 6304 minus original,accuracy,60,-0.16666666666666666,-0.25833333333333336,-0.08333333333333333,10000,6304
+on_policy_6305,math,on-policy seed 6305 minus original,accuracy,60,-0.21666666666666667,-0.31666666666666665,-0.11666666666666667,10000,6304
+off_policy_6304,familiar,off-policy seed 6304 minus original,accuracy,30,0.03333333333333333,0.0,0.08333333333333333,10000,6304
+off_policy_6305,familiar,off-policy seed 6305 minus original,accuracy,30,0.016666666666666666,0.0,0.05,10000,6304
+on_policy_6304,familiar,on-policy seed 6304 minus original,accuracy,30,0.016666666666666666,0.0,0.05,10000,6304
+on_policy_6305,familiar,on-policy seed 6305 minus original,accuracy,30,0.016666666666666666,0.0,0.05,10000,6304
+off_policy_6304,shifted,off-policy seed 6304 minus original,accuracy,30,0.03333333333333333,-0.06666666666666667,0.15,10000,6304
+off_policy_6305,shifted,off-policy seed 6305 minus original,accuracy,30,0.016666666666666666,-0.05,0.08333333333333333,10000,6304
+on_policy_6304,shifted,on-policy seed 6304 minus original,accuracy,30,-0.016666666666666666,-0.11666666666666667,0.08333333333333333,10000,6304
+on_policy_6305,shifted,on-policy seed 6305 minus original,accuracy,30,0.05,-0.05,0.16666666666666666,10000,6304

@@ -1,0 +1,38 @@
+[
+  {
+    "draft_label": "off-policy seed 6304",
+    "max_abs_logit_diff": 0.265625,
+    "min_argmax_agreement": 0.9883720874786377,
+    "n_prompts": 8,
+    "rule": "first 4 mathematics and first 4 short-form prompts of the seed-6304 schedule; full forward over the templated prompt; unmerged (adapter attached) versus merged",
+    "run": "off_policy_6304",
+    "tokens": 559
+  },
+  {
+    "draft_label": "off-policy seed 6305",
+    "max_abs_logit_diff": 0.2109375,
+    "min_argmax_agreement": 0.9883720874786377,
+    "n_prompts": 8,
+    "rule": "first 4 mathematics and first 4 short-form prompts of the seed-6304 schedule; full forward over the templated prompt; unmerged (adapter attached) versus merged",
+    "run": "off_policy_6305",
+    "tokens": 559
+  },
+  {
+    "draft_label": "on-policy seed 6304",
+    "max_abs_logit_diff": 0.2265625,
+    "min_argmax_agreement": 0.9787233471870422,
+    "n_prompts": 8,
+    "rule": "first 4 mathematics and first 4 short-form prompts of the seed-6304 schedule; full forward over the templated prompt; unmerged (adapter attached) versus merged",
+    "run": "on_policy_6304",
+    "tokens": 559
+  },
+  {
+    "draft_label": "on-policy seed 6305",
+    "max_abs_logit_diff": 0.1484375,
+    "min_argmax_agreement": 0.9999999403953552,
+    "n_prompts": 8,
+    "rule": "first 4 mathematics and first 4 short-form prompts of the seed-6304 schedule; full forward over the templated prompt; unmerged (adapter attached) versus merged",
+    "run": "on_policy_6305",
+    "tokens": 559
+  }
+]

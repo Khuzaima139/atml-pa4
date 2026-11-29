@@ -1,0 +1,100 @@
+{
+  "all_pass": true,
+  "exact_correct_law_max_abs_diff": 5.551115123125783e-17,
+  "expected_statistic_incorrect": {
+    "2": 22055.668333333335,
+    "4": 30629.35722222222
+  },
+  "min_expected_count": 500.0000000000001,
+  "n_sequences": 100000,
+  "passes": {
+    "correct_gamma2_not_rejected": true,
+    "correct_gamma4_not_rejected": true,
+    "exact_correct_law_equals_target": true,
+    "expected_statistic_incorrect_gamma2_gt_200": true,
+    "expected_statistic_incorrect_gamma4_gt_200": true,
+    "incorrect_gamma2_rejected": true,
+    "incorrect_gamma4_rejected": true,
+    "min_expected_count_ge_10": true,
+    "min_target_joint_ge_2e-4": true
+  },
+  "pooled_round_counts": {
+    "correct_gamma2": {
+      "accepted": 169475,
+      "bonus_skipped_cap": 34418,
+      "bonus_tokens": 46988,
+      "draft_forward_calls": 295100,
+      "examined": 253012,
+      "proposed": 295100,
+      "residual_fallbacks": 0,
+      "target_verification_passes": 164943
+    },
+    "correct_gamma4": {
+      "accepted": 200695,
+      "bonus_skipped_cap": 65817,
+      "bonus_tokens": 0,
+      "draft_forward_calls": 395112,
+      "examined": 300000,
+      "proposed": 395112,
+      "residual_fallbacks": 0,
+      "target_verification_passes": 165122
+    },
+    "incorrect_gamma2": {
+      "accepted": 171623,
+      "bonus_skipped_cap": 35215,
+      "bonus_tokens": 46988,
+      "draft_forward_calls": 293749,
+      "examined": 253012,
+      "proposed": 293749,
+      "residual_fallbacks": 0,
+      "target_verification_passes": 163592
+    },
+    "incorrect_gamma4": {
+      "accepted": 202948,
+      "bonus_skipped_cap": 66601,
+      "bonus_tokens": 0,
+      "draft_forward_calls": 393643,
+      "examined": 300000,
+      "proposed": 393643,
+      "residual_fallbacks": 0,
+      "target_verification_passes": 163653
+    }
+  },
+  "preflight_all_pass": {
+    "1": true,
+    "2": true
+  },
+  "preflight_id": {
+    "1": "t3-preflight-v3",
+    "2": "t3-preflight-v3"
+  },
+  "target_only_reference_rule": "every speculative run in the speed benchmark and the fixed-64 diagnostic has an adjacent target-only run on the same prompt and seed",
+  "target_only_reference_runs": 2880,
+  "test": "Pearson chi-squared over the 27 length-3 sequences, df 26, scipy.stats.chisquare",
+  "tests": {
+    "bonus_token": [
+      "tests/test_t3_spec_qwen.py::test_full_acceptance_when_draft_equals_target"
+    ],
+    "cache_rollback": [
+      "tests/test_t3_spec_qwen.py::test_cache_consistency_random_draft",
+      "tests/test_t3_sampler_toy.py::test_markov_lm_rows_and_crop",
+      "tests/test_t3_spec_qwen.py::test_forced_rejection_at_first_proposal"
+    ],
+    "cap": [
+      "tests/test_t3_spec_qwen.py::test_cap_handling"
+    ],
+    "eos": [
+      "tests/test_t3_spec_qwen.py::test_eos_inside_round_ends_generation"
+    ],
+    "target_only_reference": [
+      "tests/test_t3_spec_qwen.py::test_target_only_matches_manual_loop",
+      "tests/test_t3_spec_qwen.py::test_same_seed_same_output"
+    ],
+    "toy_chi_squared_and_negative_control": [
+      "tests/test_t3_sampler_toy.py::test_sampler_check_entry_point_small",
+      "tests/test_t3_sampler_toy.py::test_exact_law_of_positive_residual_equals_target",
+      "tests/test_t3_sampler_toy.py::test_negative_control_expected_statistic_above_200",
+      "tests/test_t3_sampler_toy.py::test_toy_round_structure_gamma4_at_length3"
+    ]
+  }
+}

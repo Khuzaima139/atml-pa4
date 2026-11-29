@@ -1,0 +1,329 @@
+Qualitative selections (protocol D19: (a) bank (i), all saved positions; per workload group the 2 positions with the largest |TV(on-policy seed 6304) - TV(off-policy seed 6304)| and the 2 with the largest TV(original) - TV(off-policy seed 6304); ties broken by prompt index then position; top-5 tokens of the target and the five drafts. (b) speed benchmark, gamma 4, repetition 1, original draft: per workload group the prompt with the median paired speedup (lower median for an even count) and the prompt with the lowest; all five drafts at gamma 4, repetition 1, and the target-only run paired with the original draft)
+
+== a: |TV on-policy 6304 - TV off-policy 6304| | GSM8K-0038 (mathematics) | position 160 | score 0.5960
+prompt: A loaf of bread has 24 slices. If Abby can eat 2 slices a day while Josh can eat twice as much, how many days will the loaf of bread last?
+response prefix: 'To determine how many days the loaf of bread will last, we need to calculate the total daily consumption of slices by Abby and Josh, and then divide the total number of slices by their combined daily consumption.\n\n1. **Identify the number of slices Abby can eat per day:**\n   Abby can eat 2 slices a day.\n\n2. **Identify the number of slices Josh can eat per day:**\n   Josh can eat twice as much as Abby, so Josh eats \\(2 \\times 2 = 4\\) slices a day.\n\n3. **Calculate the total number of slices eaten per day by both Abby and Josh:**\n   The total number of slices eaten per day is \\(2 + 4 = 6\\) slices.\n\n4. **Determine the total number of'
+sampled next token (target): ' slices'
+TV: original 0.3646, off-policy seed 6304 0.2910, off-policy seed 6305 0.5227, on-policy seed 6304 0.8869, on-policy seed 6305 0.4812
+  top-5 target: ' slices' 0.975, ' days' 0.024, ' bread' 0.000, ' slice' 0.000, '_slices' 0.000
+  top-5 original: ' slices' 0.611, ' days' 0.388, ' bread' 0.000, ' pieces' 0.000, ' cuts' 0.000
+  top-5 off-policy seed 6304: ' slices' 0.685, ' days' 0.313, ' bread' 0.001, ' pieces' 0.000, ' cuts' 0.000
+  top-5 off-policy seed 6305: ' days' 0.546, ' slices' 0.453, ' bread' 0.000, ' pieces' 0.000, ' sandwiches' 0.000
+  top-5 on-policy seed 6304: ' days' 0.910, ' slices' 0.089, ' bread' 0.000, ' sandwiches' 0.000, ' cookies' 0.000
+  top-5 on-policy seed 6305: ' days' 0.502, ' slices' 0.494, ' bread' 0.001, ' cuts' 0.000, ' hours' 0.000
+
+== a: |TV on-policy 6304 - TV off-policy 6304| | GSM8K-0052 (mathematics) | position 95 | score 0.4144
+prompt: A jellyfish tank has numerous jellyfish in it. A fifth of the jellyfish are large, and a third of the large jellyfish change color from green to blue under UV light. The other jellyfish are small and always stay blue. When a UV light turned on, 6 jellyfish changed color. How many jellyfish are in the tank?
+response prefix: 'There are 6 small jellyfish since there is one third of large jellyfish which changed to blue and there were total jellyfish which changed to blue is 6 jellyfish.\nTherefore, previous there were 6*3 = 18 large jellyfish\nAnd there were 18 large jellyfish x 5 jellyfish per tank size, meaning in the jellyfish tank there are 9 jellyfish in total.\nTherefore, there are 9 jellyfish'
+sampled next token (target): ' in'
+TV: original 0.4286, off-policy seed 6304 0.2161, off-policy seed 6305 0.2180, on-policy seed 6304 0.6305, on-policy seed 6305 0.5867
+  top-5 target: ' in' 0.968, ' total' 0.007, ' per' 0.005, '.' 0.004, ' on' 0.002
+  top-5 original: ' in' 0.550, ' +' 0.112, ' x' 0.088, ' *' 0.060, ' per' 0.035
+  top-5 off-policy seed 6304: ' in' 0.754, ' +' 0.035, ' *' 0.027, ' x' 0.024, ' per' 0.018
+  top-5 off-policy seed 6305: ' in' 0.753, ' +' 0.055, ' x' 0.029, ' *' 0.022, ' per' 0.019
+  top-5 on-policy seed 6304: ' in' 0.342, ' x' 0.143, ' +' 0.092, ' *' 0.086, ' -' 0.032
+  top-5 on-policy seed 6305: ' in' 0.384, ' x' 0.117, ' +' 0.114, ' *' 0.070, '/' 0.039
+
+== a: TV original - TV off-policy 6304 | GSM8K-0058 (mathematics) | position 2 | score 0.4484
+prompt: A family of parents and a child go to the cinema. The cost of an adult ticket is $12 and a child ticket is $8. Then they buy 2 popcorns for $3 each. How many dollars do they pay in total?
+response prefix: 'To'
+sampled next token (target): ' calculate'
+TV: original 0.4808, off-policy seed 6304 0.0324, off-policy seed 6305 0.1283, on-policy seed 6304 0.1094, on-policy seed 6305 0.1697
+  top-5 target: ' calculate' 0.613, ' determine' 0.248, ' find' 0.123, ' solve' 0.015, ' figure' 0.001
+  top-5 original: ' determine' 0.728, ' calculate' 0.256, ' find' 0.014, ' solve' 0.002, ' compute' 0.000
+  top-5 off-policy seed 6304: ' calculate' 0.614, ' determine' 0.272, ' find' 0.091, ' solve' 0.021, ' compute' 0.001
+  top-5 off-policy seed 6305: ' calculate' 0.515, ' determine' 0.371, ' find' 0.094, ' solve' 0.019, ' compute' 0.001
+  top-5 on-policy seed 6304: ' calculate' 0.534, ' determine' 0.356, ' find' 0.093, ' solve' 0.015, ' compute' 0.001
+  top-5 on-policy seed 6305: ' calculate' 0.462, ' determine' 0.408, ' find' 0.105, ' solve' 0.023, ' compute' 0.001
+
+== a: TV original - TV off-policy 6304 | GSM8K-0055 (mathematics) | position 58 | score 0.4203
+prompt: Jack had $100. Sophia gave him 1/5 of her $100. How many dollars does Jack have now?
+response prefix: 'To find out how much money Jack has after Sophia gives him 1/5 of her $100, we can follow these steps:\n\n1. Calculate how much money Sophia gives to Jack:\n   - Sophia gives $100 * 1/5 = $20'
+sampled next token (target): '.\n\n'
+TV: original 0.4800, off-policy seed 6304 0.0596, off-policy seed 6305 0.2465, on-policy seed 6304 0.1649, on-policy seed 6305 0.2969
+  top-5 target: '\n\n' 0.421, '.\n\n' 0.377, ' to' 0.160, '\n' 0.023, '.\n' 0.013
+  top-5 original: ' to' 0.634, '.\n\n' 0.264, '\n\n' 0.079, '.\n' 0.009, '\n' 0.006
+  top-5 off-policy seed 6304: '.\n\n' 0.397, '\n\n' 0.367, ' to' 0.156, '\n' 0.034, '.\n' 0.021
+  top-5 off-policy seed 6305: ' to' 0.365, '.\n\n' 0.354, '\n\n' 0.205, '$' 0.025, '\n' 0.019
+  top-5 on-policy seed 6304: '.\n\n' 0.419, '\n\n' 0.258, ' to' 0.217, '\n' 0.041, '.\n' 0.033
+  top-5 on-policy seed 6305: ' to' 0.399, '.\n\n' 0.306, '\n\n' 0.197, '\n' 0.036, '.\n' 0.031
+
+== a: |TV on-policy 6304 - TV off-policy 6304| | SHORT-familiar-0005 (familiar templates) | position 11 | score 0.3265
+prompt: Shipping label: destination code PK, serial 220. Output the destination code.
+response prefix: 'The destination code for the shipping label is PK.'
+sampled next token (target): '<|im_end|>'
+TV: original 0.0569, off-policy seed 6304 0.0184, off-policy seed 6305 0.0778, on-policy seed 6304 0.3449, on-policy seed 6305 0.0913
+  top-5 target: '<|im_end|>' 0.934, ' The' 0.049, ' Therefore' 0.003, ' This' 0.002, ' For' 0.002
+  top-5 original: '<|im_end|>' 0.965, ' This' 0.018, ' The' 0.003, ' If' 0.002, ' \n\n' 0.002
+  top-5 off-policy seed 6304: '<|im_end|>' 0.935, ' The' 0.036, ' This' 0.007, ' So' 0.005, ' Therefore' 0.003
+  top-5 off-policy seed 6305: '<|im_end|>' 0.861, ' The' 0.078, ' So' 0.016, ' Therefore' 0.014, ' This' 0.008
+  top-5 on-policy seed 6304: '<|im_end|>' 0.591, ' The' 0.183, ' Therefore' 0.062, ' So' 0.060, ' This' 0.018
+  top-5 on-policy seed 6305: '<|im_end|>' 0.847, ' The' 0.064, ' So' 0.018, ' Therefore' 0.018, ' This' 0.017
+
+== a: |TV on-policy 6304 - TV off-policy 6304| | SHORT-familiar-0019 (familiar templates) | position 6 | score 0.2881
+prompt: Invoice: purchased 2855 crates and paid by transfer. How many crates were purchased? Give the integer.
+response prefix: '2855.'
+sampled next token (target): '<|im_end|>'
+TV: original 0.7466, off-policy seed 6304 0.0344, off-policy seed 6305 0.0336, on-policy seed 6304 0.3225, on-policy seed 6305 0.3619
+  top-5 target: '<|im_end|>' 0.936, ' The' 0.022, ' This' 0.018, '0' 0.009, ' \n\n' 0.002
+  top-5 original: '0' 0.740, '<|im_end|>' 0.233, ' ' 0.006, ' \n\n' 0.006, '5' 0.001
+  top-5 off-policy seed 6304: '<|im_end|>' 0.921, '0' 0.030, ' This' 0.021, ' The' 0.007, ' ' 0.003
+  top-5 off-policy seed 6305: '<|im_end|>' 0.941, '0' 0.032, ' This' 0.009, ' The' 0.003, ' ' 0.002
+  top-5 on-policy seed 6304: '<|im_end|>' 0.645, '0' 0.309, ' This' 0.008, ' ' 0.007, ' The' 0.005
+  top-5 on-policy seed 6305: '<|im_end|>' 0.609, '0' 0.358, ' This' 0.007, ' ' 0.004, ' The' 0.003
+
+== a: TV original - TV off-policy 6304 | SHORT-familiar-0026 (familiar templates) | position 8 | score 0.8154
+prompt: Shipping label: destination code AU, serial 467. Output the destination code.
+response prefix: 'The destination code for the shipping label'
+sampled next token (target): ' is'
+TV: original 0.8856, off-policy seed 6304 0.0701, off-policy seed 6305 0.1346, on-policy seed 6304 0.1406, on-policy seed 6305 0.2894
+  top-5 target: ' is' 0.893, ' with' 0.039, ',' 0.018, ' in' 0.009, ' provided' 0.008
+  top-5 original: ' "' 0.596, ' provided' 0.107, ' AU' 0.097, ' you' 0.070, ' is' 0.044
+  top-5 off-policy seed 6304: ' is' 0.859, ' provided' 0.049, ' with' 0.025, ' you' 0.013, ' given' 0.012
+  top-5 off-policy seed 6305: ' is' 0.801, ' provided' 0.097, ' you' 0.023, ' with' 0.017, ' given' 0.016
+  top-5 on-policy seed 6304: ' is' 0.784, ' provided' 0.067, ' you' 0.026, ' with' 0.024, ' "' 0.022
+  top-5 on-policy seed 6305: ' is' 0.620, ' with' 0.164, ' provided' 0.068, ' "' 0.036, ' in' 0.019
+
+== a: TV original - TV off-policy 6304 | SHORT-familiar-0019 (familiar templates) | position 6 | score 0.7123
+prompt: Invoice: purchased 2855 crates and paid by transfer. How many crates were purchased? Give the integer.
+response prefix: '2855.'
+sampled next token (target): '<|im_end|>'
+TV: original 0.7466, off-policy seed 6304 0.0344, off-policy seed 6305 0.0336, on-policy seed 6304 0.3225, on-policy seed 6305 0.3619
+  top-5 target: '<|im_end|>' 0.936, ' The' 0.022, ' This' 0.018, '0' 0.009, ' \n\n' 0.002
+  top-5 original: '0' 0.740, '<|im_end|>' 0.233, ' ' 0.006, ' \n\n' 0.006, '5' 0.001
+  top-5 off-policy seed 6304: '<|im_end|>' 0.921, '0' 0.030, ' This' 0.021, ' The' 0.007, ' ' 0.003
+  top-5 off-policy seed 6305: '<|im_end|>' 0.941, '0' 0.032, ' This' 0.009, ' The' 0.003, ' ' 0.002
+  top-5 on-policy seed 6304: '<|im_end|>' 0.645, '0' 0.309, ' This' 0.008, ' ' 0.007, ' The' 0.005
+  top-5 on-policy seed 6305: '<|im_end|>' 0.609, '0' 0.358, ' This' 0.007, ' ' 0.004, ' The' 0.003
+
+== a: |TV on-policy 6304 - TV off-policy 6304| | SHORT-shifted-0005 (shifted templates) | position 1 | score 0.2986
+prompt: Entry country_code=US; timestamp=2024. Extract the two-letter code only.
+response prefix: ''
+sampled next token (target): 'To'
+TV: original 0.5739, off-policy seed 6304 0.8134, off-policy seed 6305 0.7025, on-policy seed 6304 0.5149, on-policy seed 6305 0.7430
+  top-5 target: 'The' 0.643, 'To' 0.264, 'US' 0.025, 'Sure' 0.025, 'Based' 0.013
+  top-5 original: 'US' 0.471, 'The' 0.350, 'To' 0.038, 'For' 0.031, 'Please' 0.011
+  top-5 off-policy seed 6304: 'US' 0.773, 'The' 0.136, 'To' 0.013, 'For' 0.008, 'us' 0.007
+  top-5 off-policy seed 6305: 'US' 0.656, 'The' 0.249, 'For' 0.022, 'To' 0.012, 'This' 0.005
+  top-5 on-policy seed 6304: 'US' 0.451, 'The' 0.431, 'For' 0.020, 'To' 0.012, 'United' 0.004
+  top-5 on-policy seed 6305: 'US' 0.727, 'The' 0.212, 'For' 0.016, 'To' 0.009, 'us' 0.003
+
+== a: |TV on-policy 6304 - TV off-policy 6304| | SHORT-shifted-0011 (shifted templates) | position 8 | score 0.2854
+prompt: Entry country_code=PK; timestamp=2022. Extract the two-letter code only.
+response prefix: 'The two-letter code for the entry'
+sampled next token (target): ' country'
+TV: original 0.0523, off-policy seed 6304 0.2231, off-policy seed 6305 0.2450, on-policy seed 6304 0.5085, on-policy seed 6305 0.3399
+  top-5 target: ' country' 0.997, ' "' 0.001, ' is' 0.000, ' destination' 0.000, ' point' 0.000
+  top-5 original: ' country' 0.946, ' is' 0.019, ' point' 0.012, ' entry' 0.008, ' in' 0.002
+  top-5 off-policy seed 6304: ' country' 0.775, ' is' 0.103, ' entry' 0.047, ' in' 0.017, ' with' 0.006
+  top-5 off-policy seed 6305: ' country' 0.753, ' is' 0.119, ' entry' 0.040, ' point' 0.020, ' in' 0.016
+  top-5 on-policy seed 6304: ' country' 0.489, ' is' 0.279, ' entry' 0.053, ' in' 0.027, ' with' 0.018
+  top-5 on-policy seed 6305: ' country' 0.658, ' is' 0.122, ' entry' 0.085, ' in' 0.021, ' with' 0.020
+
+== a: TV original - TV off-policy 6304 | SHORT-shifted-0005 (shifted templates) | position 24 | score 0.2406
+prompt: Entry country_code=US; timestamp=2024. Extract the two-letter code only.
+response prefix: 'To extract the two-letter country code from the provided string, you can split the string at the colon (`:`)'
+sampled next token (target): ' character'
+TV: original 0.4213, off-policy seed 6304 0.1807, off-policy seed 6305 0.2501, on-policy seed 6304 0.3162, on-policy seed 6305 0.3110
+  top-5 target: ' and' 0.930, ' character' 0.028, ' to' 0.021, ' delimiter' 0.009, ' separator' 0.003
+  top-5 original: ' and' 0.526, ' character' 0.241, ' delimiter' 0.168, ' or' 0.017, ' as' 0.011
+  top-5 off-policy seed 6304: ' and' 0.760, ' character' 0.092, ' delimiter' 0.085, ' to' 0.012, ' or' 0.011
+  top-5 off-policy seed 6305: ' and' 0.690, ' delimiter' 0.126, ' character' 0.103, ' or' 0.014, ' to' 0.011
+  top-5 on-policy seed 6304: ' and' 0.618, ' delimiter' 0.151, ' character' 0.112, ' or' 0.019, ' to' 0.018
+  top-5 on-policy seed 6305: ' and' 0.627, ' delimiter' 0.138, ' character' 0.127, ' or' 0.022, ' to' 0.013
+
+== a: TV original - TV off-policy 6304 | SHORT-shifted-0027 (shifted templates) | position 2 | score 0.1354
+prompt: Which month is encoded in the date-field: 2024-03-10? Answer with the full month name.
+response prefix: 'March'
+sampled next token (target): '<|im_end|>'
+TV: original 0.2197, off-policy seed 6304 0.0843, off-policy seed 6305 0.0900, on-policy seed 6304 0.1618, on-policy seed 6305 0.0535
+  top-5 target: '<|im_end|>' 0.924, '.' 0.065, ' is' 0.008, ' ' 0.003, ' (' 0.000
+  top-5 original: '<|im_end|>' 0.711, '.' 0.278, ' ' 0.003, ',' 0.002, ' is' 0.001
+  top-5 off-policy seed 6304: '<|im_end|>' 0.840, '.' 0.141, ' is' 0.008, ',' 0.003, ' ' 0.002
+  top-5 off-policy seed 6305: '<|im_end|>' 0.835, '.' 0.147, ' is' 0.010, ',' 0.002, ' ' 0.002
+  top-5 on-policy seed 6304: '<|im_end|>' 0.762, '.' 0.215, ' is' 0.013, ' ' 0.003, ',' 0.002
+  top-5 on-policy seed 6305: '<|im_end|>' 0.870, '.' 0.099, ' is' 0.015, ' ' 0.006, ',' 0.003
+
+== b: median speedup | GSM8K-0045 (mathematics) | original draft gamma 4 repetition 1 speedup 0.9057
+  [target-only] 64 tokens, cap, 2.224 s
+    To find out how many chocolate bars are in a box, we need to follow these steps:
+    
+    1. Determine the total number of chocolate bars sold by Lisa and Peter together.
+    2. Find out how many chocolate bars each of them sold individually.
+    3. Calculate the number of chocolate bars in one box.
+    
+    Here's the
+  [original] 64 tokens, cap, 2.455 s, accepted/examined 49/56, speedup 0.9057
+    To determine the number of chocolate bars in a box, we first need to find out how many chocolate bars Lisa and Peter sold in total and then divide that by the number of boxes they sold.
+    
+    Lisay sold 3.5 boxes, which means she sold \(3.5 \times x\) bars, where
+  [off-policy seed 6304] 64 tokens, cap, 2.844 s, accepted/examined 46/56, speedup 0.7780
+    To find out how many chocolate bars are in each box, we need to convert the mixed numbers from what they sold (bars per box) to whole numbers representing the number of bars in each box.
+    
+    Lisa sold 3.5 boxes, so if we convert this to a whole number, it's equivalent to selling 
+  [off-policy seed 6305] 64 tokens, cap, 2.989 s, accepted/examined 45/56, speedup 0.7436
+    To find out how many chocolate bars are in each box, we need to convert the mixed numbers from what they sold (bars per box) to just numbers (bars per box).
+    
+    Lisa sold 3. 5 boxes of chocolate bars.
+    Peter sold 4. 5 boxes of chocolate bars.
+    
+    Together, they sold
+  [on-policy seed 6304] 64 tokens, cap, 2.571 s, accepted/examined 47/56, speedup 0.8728
+    To find out how many chocolate bars are in a box, we need to determine the product of distributed chocolate bars.
+    
+    Here's how you can calculate it:
+    
+    \[ \text{Number of chocolate bars in a box} = \frac{\text{Total number of chocolate bars}}{\text{Total number of boxes sold}}
+  [on-policy seed 6305] 64 tokens, cap, 2.626 s, accepted/examined 47/55, speedup 0.8535
+    To find out how many chocolate bars are in a box, we can set up an equation based on the information given. We know that both Lisa and Peter sold chocolate bars, and the total number of chocolate bars they sold together is 64. We also know how many chocolate bars each of them sold.
+    
+    Let's
+
+== b: lowest speedup | GSM8K-0035 (mathematics) | original draft gamma 4 repetition 1 speedup 0.6646
+  [target-only] 64 tokens, cap, 2.230 s
+    To calculate John's profit, we need to determine both his total income and his total expenses, and then subtract his expenses from his income.
+    
+    **Step 1: Calculate John's income (total money earned from renting the car).**
+    
+    John rents his car out 10 times a month, and he earns $2
+  [original] 64 tokens, cap, 3.355 s, accepted/examined 42/56, speedup 0.6646
+    To calculate John's profit, we need to consider both his income and his expenses.
+    
+    1. **Calculate John's income:**
+    
+    - He rents his car out 10 times a month.
+    - Each time, he rents it for 3 hours.
+    - He gets paid $25 per hour.
+    
+    So, his
+  [off-policy seed 6304] 64 tokens, cap, 3.096 s, accepted/examined 44/55, speedup 0.7189
+    To calculate John's profit, we need to consider both his income from renting out the car and his expenses, specifically his car payment.
+    
+    Here's the calculation step-by-step:
+    
+    1. **Calculate John's total earnings from renting out the car:**
+       - He rents the car out 10 times a month.
+    
+  [off-policy seed 6305] 64 tokens, cap, 2.983 s, accepted/examined 45/55, speedup 0.7458
+    To calculate John's profit, we need to consider both his income from renting out his car and his expenses, specifically his car payment.
+    
+    Here's the calculation step-by-step:
+    
+    1. **Calculate total revenue:**
+       - John rents out his car 10 times a month.
+       - Each rental lasts 3
+  [on-policy seed 6304] 64 tokens, cap, 2.835 s, accepted/examined 45/57, speedup 0.7862
+    To calculate John's profit, we need to consider both his income from renting out the car and his expenses, specifically the cost of owning and maintaining the car.
+    
+    First, we calculate his total income from renting out the car:
+    
+    He rents his car out 10 times a month for 3 hours each time.
+    Income
+  [on-policy seed 6305] 64 tokens, cap, 2.560 s, accepted/examined 48/55, speedup 0.8719
+    To calculate John's profit, we need to consider both his income from renting out his car and his expenses, which in this case is the car payment.
+    
+    1. Calculate the total income:
+       - John rents his car 10 times a month.
+       - He gets paid $25 per hour.
+       -
+
+== b: median speedup | SHORT-familiar-0021 (familiar templates) | original draft gamma 4 repetition 1 speedup 0.5056
+  [target-only] 2 tokens, eos, 0.110 s
+    August<|im_end|>
+  [original] 2 tokens, eos, 0.217 s, accepted/examined 4/4, speedup 0.5056
+    August<|im_end|>
+  [off-policy seed 6304] 2 tokens, eos, 0.219 s, accepted/examined 4/4, speedup 0.4986
+    August<|im_end|>
+  [off-policy seed 6305] 2 tokens, eos, 0.219 s, accepted/examined 4/4, speedup 0.4995
+    August<|im_end|>
+  [on-policy seed 6304] 2 tokens, eos, 0.221 s, accepted/examined 4/4, speedup 0.4887
+    August<|im_end|>
+  [on-policy seed 6305] 2 tokens, eos, 0.219 s, accepted/examined 4/4, speedup 0.4922
+    August<|im_end|>
+
+== b: lowest speedup | SHORT-familiar-0029 (familiar templates) | original draft gamma 4 repetition 1 speedup 0.2034
+  [target-only] 10 tokens, eos, 0.381 s
+    The destination code for shipping label is FR.<|im_end|>
+  [original] 33 tokens, eos, 1.872 s, accepted/examined 23/31, speedup 0.2034
+    The destination code for shipping label serialization is FR, and the serial number provided is 618. Therefore, 
+    
+    Output: FR, 618<|im_end|>
+  [off-policy seed 6304] 27 tokens, eos, 1.099 s, accepted/examined 21/23, speedup 0.3431
+    The destination code for shipping label output should be:
+    
+    FR
+    
+    Serial should not be outputted as it is not the destination code.<|im_end|>
+  [off-policy seed 6305] 16 tokens, eos, 0.655 s, accepted/examined 15/16, speedup 0.5782
+    The destination code for shipping label output is provided as FR in the question.<|im_end|>
+  [on-policy seed 6304] 32 tokens, eos, 1.383 s, accepted/examined 23/27, speedup 0.2741
+    The destination code for shipping label output should be:
+    
+    FR
+    
+    Serial should not be outputted as the serial number is part of the specific shipment being referenced.<|im_end|>
+  [on-policy seed 6305] 11 tokens, eos, 0.513 s, accepted/examined 9/10, speedup 0.7441
+    The destination code for shipping label serialization is FR.<|im_end|>
+
+== b: median speedup | SHORT-shifted-0017 (shifted templates) | original draft gamma 4 repetition 1 speedup 0.6362
+  [target-only] 11 tokens, eos, 0.418 s
+    The two-letter country code for Canada is CA.<|im_end|>
+  [original] 11 tokens, eos, 0.658 s, accepted/examined 8/10, speedup 0.6362
+    The two-letter country code for Canada is CA.<|im_end|>
+  [off-policy seed 6304] 14 tokens, eos, 0.959 s, accepted/examined 11/16, speedup 0.4301
+    The two-letter country code for CA (Canada) is CA.<|im_end|>
+  [off-policy seed 6305] 11 tokens, eos, 0.663 s, accepted/examined 8/10, speedup 0.6325
+    The two-letter country code for Canada is CA.<|im_end|>
+  [on-policy seed 6304] 12 tokens, eos, 0.663 s, accepted/examined 8/10, speedup 0.6305
+    The two-letter country code for Canada is "CA".<|im_end|>
+  [on-policy seed 6305] 12 tokens, eos, 0.659 s, accepted/examined 8/10, speedup 0.6312
+    The two-letter country code for Canada is "CA".<|im_end|>
+
+== b: lowest speedup | SHORT-shifted-0026 (shifted templates) | original draft gamma 4 repetition 1 speedup 0.0486
+  [target-only] 2 tokens, eos, 0.108 s
+    FR<|im_end|>
+  [original] 64 tokens, cap, 2.216 s, accepted/examined 50/53, speedup 0.0486
+    To extract the two-letter country code from the given input, you can use a regular expression in Python. Here's a simple way to achieve this:
+    
+    ```python
+    import re
+    
+    input_string = "Entry country_code=FR; timestamp=2020."
+    pattern = r"country_code=(\w{2
+  [off-policy seed 6304] 64 tokens, cap, 2.521 s, accepted/examined 47/54, speedup 0.0469
+    To extract the two-letter country code from the given input, we can use a regular expression to match the pattern "country_code=FR" and then capture the two-letter code which is "FR" in this case.
+    
+    Here's the Python code to achieve this:
+    
+    ```python
+    import re
+    
+    # Input string
+    input
+  [off-policy seed 6305] 64 tokens, cap, 2.861 s, accepted/examined 46/57, speedup 0.0385
+    To extract the two-letter country code from the given input, we can follow these steps:
+    
+    1. Recognize the country code by identifying the sequence of characters that represent the two-letter country code.
+    2. Remove all other characters in the input string to ensure only the two-letter country code remains.
+    
+    Given input: `Entry
+  [on-policy seed 6304] 64 tokens, cap, 2.957 s, accepted/examined 45/55, speedup 0.0370
+    To extract the two-letter country code from the given input, we can use a regular expression to match the pattern "country_code=FR" and extract the two-letter part (FR).
+    
+    Here's a simple Python code using the `re` module to extract the country code:
+    
+    ```python
+    import re
+    
+    input_string =
+  [on-policy seed 6305] 64 tokens, cap, 2.501 s, accepted/examined 48/53, speedup 0.0437
+    To extract the two-letter country code from the given input, we can use a simple split operation:
+    
+    ```python
+    input_string = "Entry country_code=FR; timestamp=2020"
+    country_code = input_string.split("=")[1].split(";")[0]
+    print(country_code)
+    ```
+    
+    This code will
+

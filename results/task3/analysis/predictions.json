@@ -1,0 +1,72 @@
+[
+  {
+    "measured": "{\"off_policy_6304 forward KL\": 0.036785828318981174, \"off_policy_6304 1 - TV\": 0.01018493232055152, \"off_policy_6305 forward KL\": 0.0378417103950199, \"off_policy_6305 1 - TV\": 0.01035164271360017, \"on_policy_6304 forward KL\": 0.03351170527315558, \"on_policy_6304 1 - TV\": 0.0008653568656498213, \"on_policy_6305 forward KL\": 0.032974593525626796, \"on_policy_6305 1 - TV\": 0.001998569018158508}",
+    "metric": "draft minus original on bank (i), positions 1-64 (forward KL sign flipped so that > 0 is the prediction)",
+    "notes": "",
+    "prediction": "P1",
+    "protocol_text": "Both distilled drafts have lower forward KL and higher 1 - TV than the original on bank (i).",
+    "reason": "predicted direction with an interval excluding 0 does not hold for: on_policy_6304 1 - TV, on_policy_6305 1 - TV",
+    "units": "[[\"off_policy_6304 forward KL\", 0.036785828318981174, 0.02381023757532892, 0.05173681618224436], [\"off_policy_6304 1 - TV\", 0.01018493232055152, 0.004146282411485629, 0.01722044074856404], [\"off_policy_6305 forward KL\", 0.0378417103950199, 0.02495266977122112, 0.05291882683264668], [\"off_policy_6305 1 - TV\", 0.01035164271360017, 0.004526022892788339, 0.017298978025672436], [\"on_policy_6304 forward KL\", 0.03351170527315558, 0.020049820200378324, 0.04858882606796864], [\"on_policy_6304 1 - TV\", 0.0008653568656498213, -0.0050303006211969955, 0.007648229860190175], [\"on_policy_6305 forward KL\", 0.032974593525626796, 0.02014575813764567, 0.04747179917977354], [\"on_policy_6305 1 - TV\", 0.001998569018158508, -0.0035445900203354827, 0.008338730481826758]]",
+    "verdict": "inconclusive"
+  },
+  {
+    "measured": "{\"seed 6304 original_draft\": 0.004054580530601774, \"seed 6304 own_off_policy_6304\": 0.003389763735596912, \"seed 6304 own_off_policy_6305\": 0.00363253567305103, \"seed 6304 own_on_policy_6304\": 0.0031622277441455786, \"seed 6304 own_on_policy_6305\": 0.0035588169438825566}",
+    "metric": "contrast per seed pair and student-produced bank (bank (ii) and the four own-student banks), positions 1-64",
+    "notes": "",
+    "prediction": "P2",
+    "protocol_text": "The on-policy minus off-policy difference in 1 - TV is larger on student-produced banks than on bank (i).",
+    "reason": "predicted direction with an interval excluding 0 does not hold for: seed 6304 own_off_policy_6304",
+    "units": "[[\"seed 6304 original_draft\", 0.0031787395857997705, 0.0004305342884313353, 0.0059947410687371545], [\"seed 6304 own_off_policy_6304\", 0.0017842631106779888, -0.0010162575828674243, 0.0045817628953394715], [\"seed 6304 own_off_policy_6305\", 0.0031862096141171, 0.0003960323279861942, 0.006099176254346183], [\"seed 6304 own_on_policy_6304\", 0.004070806851930629, 0.0009186667014633846, 0.007345081508351906], [\"seed 6304 own_on_policy_6305\", 0.004178240819229879, 0.0014301831911640688, 0.0070856267690332314], [\"seed 6304 original_draft\", 0.004054580530601774, 0.001046644158084466, 0.007101399601741536], [\"seed 6304 own_off_policy_6304\", 0.003389763735596912, 0.0003683769011389419, 0.006603019013990151], [\"seed 6304 own_off_policy_6305\", 0.00363253567305103, 0.0008228265789627898, 0.006549837753106716], [\"seed 6304 own_on_policy_6304\", 0.0031622277441455786, 0.00039246110624639735, 0.006008561957656438], [\"seed 6304 own_on_policy_6305\", 0.0035588169438825566, 0.00099751985228833, 0.006277052084806478]]",
+    "verdict": "inconclusive"
+  },
+  {
+    "measured": "{\"off_policy_6304\": 0.11269338664865679, \"off_policy_6305\": 0.10946519601244069, \"on_policy_6304\": 0.11407583808655003, \"on_policy_6305\": 0.09358269273671413}",
+    "metric": "gain familiar minus gain shifted (> 0 is the prediction), bank (i), positions 1-64",
+    "notes": "",
+    "prediction": "P3",
+    "protocol_text": "The gain in 1 - TV over the original is smaller on shifted short-form templates than on familiar ones.",
+    "reason": "",
+    "units": "[[\"off_policy_6304\", 0.11269338664865679, 0.08233952400690993, 0.15078182314772387], [\"off_policy_6305\", 0.10946519601244069, 0.07933642834985237, 0.1471911212929839], [\"on_policy_6304\", 0.11407583808655003, 0.08368881284007765, 0.15207362502426686], [\"on_policy_6305\", 0.09358269273671413, 0.06574171269850244, 0.1261711937868912]]",
+    "verdict": "supported"
+  },
+  {
+    "measured": "{\"original gamma 2\": {\"difference\": 0.008402977367387487, \"iid_predicted_prefix\": 1.5890875535776532, \"measured_prefix\": 1.5958132045088567}, \"original gamma 4\": {\"difference\": 0.03908216852030555, \"iid_predicted_prefix\": 2.6287952148555513, \"measured_prefix\": 2.772710139464757}, \"off_policy_6304 gamma 2\": {\"difference\": 0.014165705814528029, \"iid_predicted_prefix\": 1.6159639713225145, \"measured_prefix\": 1.6276766595289078}, \"off_policy_6304 gamma 4\": {\"difference\": 0.01808028529322392, \"iid_predicted_prefix\": 2.7574398512708065, \"measured_prefix\": 2.8177413343272457}, \"off_policy_6305 gamma 2\": {\"difference\": 0.013283015303387269, \"iid_predicted_prefix\": 1.6143093014460967, \"measured_prefix\": 1.626098535286285}, \"off_policy_6305 gamma 4\": {\"difference\": 0.033509922679758164, \"iid_predicted_prefix\": 2.7081267515814083, \"measured_prefix\": 2.8394736842105264}, \"on_policy_6304 gamma 2\": {\"difference\": 0.007914654603626947, \"iid_predicted_prefix\": 1.5946264178137417, \"measured_prefix\": 1.6012124406958355}, \"on_policy_6304 gamma 4\": {\"difference\": 0.02152981993736669, \"iid_predicted_prefix\": 2.6812538402100747, \"measured_prefix\": 2.762541806020067}, \"on_policy_6305 gamma 2\": {\"difference\": 0.017830848480796524, \"iid_predicted_prefix\": 1.5809441770283352, \"measured_prefix\": 1.595431871882384}, \"on_policy_6305 gamma 4\": {\"difference\": 0.011181789208073667, \"iid_predicted_prefix\": 2.7937582251615214, \"measured_prefix\": 2.838612368024133}}",
+    "metric": "acceptance at depth >= 2 minus depth 1, speed benchmark",
+    "notes": "",
+    "prediction": "P4",
+    "protocol_text": "Acceptance at proposal depth >= 2 (given earlier acceptance) exceeds depth-1 acceptance.",
+    "reason": "predicted direction with an interval excluding 0 does not hold for: original gamma 2, on_policy_6304 gamma 2, on_policy_6305 gamma 4",
+    "units": "[[\"original gamma 2\", 0.008402977367387487, -0.00784849246733264, 0.024268896718387244], [\"original gamma 4\", 0.03908216852030555, 0.023498179178101278, 0.055299917320963905], [\"off_policy_6304 gamma 2\", 0.014165705814528029, 0.0018548062667165354, 0.02683280018884982], [\"off_policy_6304 gamma 4\", 0.01808028529322392, 0.0022044464687404042, 0.03423172356127866], [\"off_policy_6305 gamma 2\", 0.013283015303387269, 3.97510571600591e-06, 0.02633352286079798], [\"off_policy_6305 gamma 4\", 0.033509922679758164, 0.017399505174348677, 0.04992211640065138], [\"on_policy_6304 gamma 2\", 0.007914654603626947, -0.007841516353760524, 0.023561987183253447], [\"on_policy_6304 gamma 4\", 0.02152981993736669, 0.004376199023893027, 0.03943821952426197], [\"on_policy_6305 gamma 2\", 0.017830848480796524, 0.00038183683430202187, 0.03556881946312987], [\"on_policy_6305 gamma 4\", 0.011181789208073667, -0.004599752468560466, 0.026831235933250625]]",
+    "verdict": "inconclusive"
+  },
+  {
+    "measured": "{\"c\": {\"off_policy_6304\": 0.8573164832857126, \"off_policy_6304_unmerged\": 1.312328441924145, \"off_policy_6305\": 0.8557977045306987, \"on_policy_6304\": 0.8558049328745689, \"on_policy_6305\": 0.8570329579201521, \"original\": 0.8566609377307745}, \"S_4_original\": 0.8612075896738444}",
+    "metric": "c (original draft, L = 128, no interval); S_4 - 1 of the original draft",
+    "notes": "c of every draft reported; c has no interval and is read as measured",
+    "prediction": "P5",
+    "protocol_text": "Measured c >= 0.5 on the T4 at batch 1, and the original draft's measured S_4 < 1.",
+    "reason": "",
+    "units": "[[\"c original\", 0.8566609377307745, null, null], [\"S_4 - 1 original\", -0.13879241032615564, -0.20598539656387496, -0.0600059061047698]]",
+    "verdict": "supported"
+  },
+  {
+    "measured": "{\"S_minus_S_hat\": {\"original gamma 2\": 0.0751197347053908, \"original gamma 4\": -0.018547764887605456, \"off_policy_6304 gamma 2\": 0.08438444483133667, \"off_policy_6304 gamma 4\": -0.03684781284408978, \"off_policy_6305 gamma 2\": 0.09122232747588388, \"off_policy_6305 gamma 4\": -0.03067494229058998, \"on_policy_6304 gamma 2\": 0.07914377775163661, \"on_policy_6304 gamma 4\": -0.02042776727005091, \"on_policy_6305 gamma 2\": 0.1054640684335495, \"on_policy_6305 gamma 4\": -0.043090487415714085}, \"abs_rel_gap\": {\"original gamma 2\": 0.0772677488698116, \"original gamma 4\": 0.021082866721341357, \"off_policy_6304 gamma 2\": 0.08562635946334042, \"off_policy_6304 gamma 4\": 0.04162510197717211, \"off_policy_6305 gamma 2\": 0.09253883277280955, \"off_policy_6305 gamma 4\": 0.034290578377184695, \"on_policy_6304 gamma 2\": 0.08120458444812988, \"on_policy_6304 gamma 4\": 0.023415656423083377, \"on_policy_6305 gamma 2\": 0.10838858140626985, \"on_policy_6305 gamma 4\": 0.04862097859708063}}",
+    "metric": "S - S_hat; prompts resampled and both S and S_hat (through alpha_hat) recomputed",
+    "notes": "rival |S - S_hat| / S_hat < 5% holds for 5 of 10 conditions",
+    "prediction": "P6",
+    "protocol_text": "Measured S_gamma is below S_hat_gamma for every draft and gamma.",
+    "reason": "predicted direction with an interval excluding 0 does not hold for: original gamma 2, original gamma 4, off_policy_6304 gamma 2, off_policy_6304 gamma 4, off_policy_6305 gamma 2, off_policy_6305 gamma 4, on_policy_6304 gamma 2, on_policy_6304 gamma 4, on_policy_6305 gamma 2, on_policy_6305 gamma 4",
+    "units": "[[\"original gamma 2\", 0.0751197347053908, -0.04253958868179381, 0.22937711727786267], [\"original gamma 4\", -0.018547764887605456, -0.08669988610761703, 0.06167578660356235], [\"off_policy_6304 gamma 2\", 0.08438444483133667, -0.04012510213302115, 0.24555103831685998], [\"off_policy_6304 gamma 4\", -0.03684781284408978, -0.09886536776549638, 0.04092733646012108], [\"off_policy_6305 gamma 2\", 0.09122232747588388, -0.04227523331578125, 0.2601167546682781], [\"off_policy_6305 gamma 4\", -0.03067494229058998, -0.10625583278179342, 0.06269986096000851], [\"on_policy_6304 gamma 2\", 0.07914377775163661, -0.04701823856979553, 0.23883389802141963], [\"on_policy_6304 gamma 4\", -0.02042776727005091, -0.09241345807435691, 0.06882356876219205], [\"on_policy_6305 gamma 2\", 0.1054640684335495, -0.030186733851246404, 0.27816309354731394], [\"on_policy_6305 gamma 4\", -0.043090487415714085, -0.1014488856668877, 0.032050838096978895]]",
+    "verdict": "inconclusive"
+  },
+  {
+    "measured": "{\"original\": 0.18611252363918535, \"off_policy_6304\": 0.22149780319122397, \"off_policy_6305\": 0.21311184622554866, \"on_policy_6304\": 0.20179577984753078, \"on_policy_6305\": 0.23531982668640125}",
+    "metric": "S_2 - S_4 per draft (paired over prompts)",
+    "notes": "",
+    "prediction": "P7",
+    "protocol_text": "For every draft, S_2 >= S_4.",
+    "reason": "",
+    "units": "[[\"original\", 0.18611252363918535, 0.08300777308327884, 0.32757729287260506], [\"off_policy_6304\", 0.22149780319122397, 0.09876245905178273, 0.37766529613139793], [\"off_policy_6305\", 0.21311184622554866, 0.10619209219040476, 0.3565216281716353], [\"on_policy_6304\", 0.20179577984753078, 0.10315701637494307, 0.3383102144191022], [\"on_policy_6305\", 0.23531982668640125, 0.10783581078075359, 0.39765270157291976]]",
+    "verdict": "supported"
+  }
+]

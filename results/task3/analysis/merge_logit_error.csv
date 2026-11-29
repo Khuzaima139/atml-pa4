@@ -1,0 +1,5 @@
+run,draft_label,max_abs_logit_diff,min_argmax_agreement,n_prompts,tokens,rule
+off_policy_6304,off-policy seed 6304,0.265625,0.9883720874786377,8,559,first 4 mathematics and first 4 short-form prompts of the seed-6304 schedule; full forward over the templated prompt; unmerged (adapter attached) versus merged
+off_policy_6305,off-policy seed 6305,0.2109375,0.9883720874786377,8,559,first 4 mathematics and first 4 short-form prompts of the seed-6304 schedule; full forward over the templated prompt; unmerged (adapter attached) versus merged
+on_policy_6304,on-policy seed 6304,0.2265625,0.9787233471870422,8,559,first 4 mathematics and first 4 short-form prompts of the seed-6304 schedule; full forward over the templated prompt; unmerged (adapter attached) versus merged
+on_policy_6305,on-policy seed 6305,0.1484375,0.9999999403953552,8,559,first 4 mathematics and first 4 short-form prompts of the seed-6304 schedule; full forward over the templated prompt; unmerged (adapter attached) versus merged

@@ -1,0 +1,184 @@
+{
+  "analysis_id": "t3-analysis-v1",
+  "bootstrap": {
+    "method": "paired percentile bootstrap; one index draw per resample applied to both conditions; numpy linear percentiles",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "resamples": 10000,
+    "rule": "protocol D18: repetitions averaged (rates, times) or summed (counts) within a prompt; token-weighted bank means use per-prompt sums and counts; each training seed separately",
+    "seed": 6304,
+    "unit": "prompt"
+  },
+  "checks": {
+    "bankeval": "token-weighted cell means recomputed from each npz equal run JSON; positions equal the bank",
+    "bench": "per-condition summaries recomputed from run records equal run JSON; per-run counts recomputed from the round arrays; accepted <= examined <= proposed and passes per token >= 1/(gamma+1)",
+    "costs": "medians recomputed from stored times; c and v_gamma recomputed equal run JSON",
+    "standalone": "every response rescored with t3-scorer-v1; summaries recomputed equal run JSON",
+    "train": "update count, scored tokens, skipped updates and truncations recomputed from updates and presentations equal the run summary"
+  },
+  "data_sources": {
+    "bank_eval_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+    "model_revisions": {
+      "draft": {
+        "dtype": "float16",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "source": "hub",
+        "vocab_size": 151936
+      },
+      "target": {
+        "dtype": "float16",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "vocab_size": 151936
+      }
+    },
+    "notebook_commits": [
+      "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51"
+    ]
+  },
+  "figure_info": {
+    "size_inches": {
+      "T3_bank_alignment.pdf": [
+        5.457,
+        3.563
+      ],
+      "T3_bank_vs_measured_acceptance.pdf": [
+        2.666,
+        2.865
+      ],
+      "T3_distill_loss.pdf": [
+        5.457,
+        2.157
+      ],
+      "T3_round_time.pdf": [
+        5.457,
+        2.386
+      ],
+      "T3_speedup_vs_model.pdf": [
+        2.657,
+        2.657
+      ]
+    }
+  },
+  "figures": [
+    "T3_distill_loss.pdf",
+    "T3_bank_alignment.pdf",
+    "T3_round_time.pdf",
+    "T3_speedup_vs_model.pdf",
+    "T3_bank_vs_measured_acceptance.pdf"
+  ],
+  "inputs": {
+    "bankeval/exact_spec_original_gamma4.json": "01f907d8dd5e91e54b18e8a19aeb8a76eb7f769bf476a8bf58e2661f698d60b9",
+    "bankeval/exact_spec_original_gamma4.npz": "54a7779b8d8ac184986327b32e96c2970c854ab025e71f34237c324f69305eb2",
+    "bankeval/original_draft.json": "16b3cd4b0d3cb7c049f07dff219756f957178bd92fe464f144ad20f0eade4776",
+    "bankeval/original_draft.npz": "c029039958c621980cc65b524c4d4f04ce9befcc9d7ac5b2eaa13d6567520bc0",
+    "bankeval/own_off_policy_6304.json": "b20281cd56ae0ae0c407078148a2f8522b25b59d560101e1b105e6125c9ecae7",
+    "bankeval/own_off_policy_6304.npz": "d01dce4303450b6b2857492e35171fd7d5375d04addc3d54b43407f0e7bd5292",
+    "bankeval/own_off_policy_6305.json": "460a073d612e47f7523ac2ab028a4c125a725f67ba5806b6a91b7dff83affa4a",
+    "bankeval/own_off_policy_6305.npz": "79b33fcafe332093e276ad04023fed2e0916a3883063e04cf405647cbdbc73f1",
+    "bankeval/own_on_policy_6304.json": "9f2d51c1695971fcff73da91004309c4863beb1a4f57b0339c84aa4f19e6d7b8",
+    "bankeval/own_on_policy_6304.npz": "09a2e70a9ed2c07d1f4b3948a6792ce4b3d10968e033af217b6594d13ac940ef",
+    "bankeval/own_on_policy_6305.json": "8246ede29d1ea9463da40a6f7fa2f12c0baf6443687749cd6a3608fd44982f6f",
+    "bankeval/own_on_policy_6305.npz": "39fae08b058fdd4efcf520d8ce0661aefba5b6d710131ba64175bdf399165eb9",
+    "bankeval/teacher.json": "e1d8c7b33f89528dfe93b1c52a703772fc3d201181583a8b5df125b6068f6489",
+    "bankeval/teacher.npz": "ad7fb2cebbdadc2f99195ed48974a0c42d49238c5420eae225345b9ce7c9e198",
+    "banks/exact_spec_original_gamma4.json": "c1768ecde2aa8e687f3d5198f06bf3893f3d43d0f1bd865e455ece37ba13ff63",
+    "banks/exact_spec_original_gamma4.jsonl.gz": "531afea77d9958de15fc6a49d14b3507300bdcec8fc7e822e2dd4ad0c8f3db34",
+    "banks/original_draft.json": "aa983c63925061e35735735071c0a28472bddf0a084ec2a91674d7d86c49559d",
+    "banks/original_draft.jsonl.gz": "09b92da7ecc6cdc47ee533199c9ab4f6ac7ef117f59352041fc68276a5868454",
+    "banks/own_off_policy_6304.json": "22ed06db382519e902ae871d204e0f548d8b84a942be696dc6d641bdf7bf3618",
+    "banks/own_off_policy_6304.jsonl.gz": "7864019c59a3933213a6db12d9b8a2e69a9bafb440ef03927ca81c41952c167d",
+    "banks/own_off_policy_6305.json": "40c146084fc001e7bf8ee0f5f839abf669af5575b94f6b7b01eea466f3eb9f5c",
+    "banks/own_off_policy_6305.jsonl.gz": "a67039313b243939a429c61ed5d120a3a2f7505d452f710c1a9aaff3502fd5f6",
+    "banks/own_on_policy_6304.json": "a6f918f790abe8b27bc4626dd053fcecff2cd61279ee828c7519b5b8b5a3a638",
+    "banks/own_on_policy_6304.jsonl.gz": "f1838ecc48ebdfe56ff91e674649eee66d836ace696a1f41f09b86e86539cd7b",
+    "banks/own_on_policy_6305.json": "ee6f674c390df105ec008290ab3e5277bcdd5a3591817d8398ff64dd60a1b1f6",
+    "banks/own_on_policy_6305.jsonl.gz": "89cd3132ce93c1622bc3d7dd10b3fea56c243d34ceb3afaf73104bdcb99ec6a2",
+    "banks/teacher.json": "5876a23cf15ae8b0499a13533390cdc05fd30c5189062ba8f634e6ffde90a72d",
+    "banks/teacher.jsonl.gz": "f8a05df95a21feafe1c933f33f416133609bb23b0a40188ebc4dbaac8acd7e26",
+    "bench/bench_rep1.json": "23c14814f9854aaf624066cd9eaec539b147806fa09350e30cdbdb1d49c9da94",
+    "bench/bench_rep1_rounds.npz": "c3baa3f78b2841dc17d69502c0863a52c62fa201eea9af1e5099a8f4e7f22bdd",
+    "bench/bench_rep1_runs.jsonl.gz": "a4d9a2272bb4a0a77cb3c12693450f41e002eea31c482e4f3f6877fd6164a0f4",
+    "bench/bench_rep2.json": "239ca4bc80082843442107300cbee631ee79317a8d4b94d70195d4a04e6769d3",
+    "bench/bench_rep2_rounds.npz": "412b320f40ae8124308c6a2c790b6190197c98731f836db70dd58f90ead9fdb5",
+    "bench/bench_rep2_runs.jsonl.gz": "ba15a4dbe0a17a396784ea7f28171e49f13396caff8f2855b1690dcf093b9855",
+    "bench/fixed64.json": "87c2ee35f2d3be2bc9c52cf71d30e41e816ee0c3b1ed67d566519806c66107fa",
+    "bench/fixed64_rounds.npz": "6ad9f7e6e79762aee62644e8caad1affb68c262eadbf18a29adc90f4e6d0981a",
+    "bench/fixed64_runs.jsonl.gz": "1b8eac07f68532289f2297c881305e3409918130932bf07a8780ffff48612b2f",
+    "bench/unmerged.json": "24e72bb7fa88436638d2a76fb6d6292b11dc83d241a9117a81a5f925383b1f91",
+    "bench/unmerged_rounds.npz": "bd7c67fd7952a95d948b558441f2249fe13fe5e749867ca692d44ba0f2c73862",
+    "bench/unmerged_runs.jsonl.gz": "c7997e33b9f70c2988915145d71ddfabe9293da55529162623f8130221ba6b70",
+    "collection/teacher_collection.json": "6cb67c13b78ebc6718c639dc88158ece3f2c349bf613e5b9cad3df00e45def00",
+    "costs/costs.json": "4008b1452537564789aca8d8b5127c20cbb00e880fca48924aabd268111e6608",
+    "merge/off_policy_6304.json": "b04f762f49b6e3cff64829f5c9b5b95c211e5873f216465be73fdcef50f098cc",
+    "merge/off_policy_6305.json": "bef21cad85e3b6eef42ce5fc9a3cc760b61ebc03f82794ddbd269f0e20778080",
+    "merge/on_policy_6304.json": "8dfdcd4126887fb19c2f66aa1ffcc907176ffb2f3a9d56720d9627e89e800385",
+    "merge/on_policy_6305.json": "518161a9da528fc8b8e46bc1555202b5aa68b73a2756fe67f470fd710e95d0ed",
+    "preflight/nb1_preflight.json": "e209233e2ae659af1794aa30f714f2aa4c739fd33cf22b6635678512481be524",
+    "preflight/nb2_preflight.json": "44a83bb1b3680c91ec8c3f9b9c7bf2bb2fa8388698449e56f8fc03f2ca78c4b5",
+    "sampler_check.json": "0c556b5ee38dce4d9e8be58006cfa91d61509dda2752ead90dc33e9ca0ac81a5",
+    "standalone/off_policy_6304.json": "f4882e736751fbb54eefd37bd1f743858d5f12152af964578ad4b8286c73350b",
+    "standalone/off_policy_6304_responses.jsonl.gz": "ec547bec2ec5560de920ba3a1f3ed75702a2abfac8d32ae6806384a475b7a8ca",
+    "standalone/off_policy_6305.json": "fc72abb4578ce5b1e87d6248586fddef5ff9d0bc758f84bec4cb8a8996cfbce7",
+    "standalone/off_policy_6305_responses.jsonl.gz": "45922d7d4f541c961b7276d8ec5339d19501d250c47839622f04d75e3ccb2bc1",
+    "standalone/on_policy_6304.json": "9c312d31de6b54db45b9a4d8562b85493006a17f14d88571ab369840c2607527",
+    "standalone/on_policy_6304_responses.jsonl.gz": "60e45861625bec8e9ab619c7bf15deb94eea762b47310311e31af261dc7c9228",
+    "standalone/on_policy_6305.json": "4ea7bead011850bcf0a13c63781dc8c0fededef57ed13e2c0c1ba51ac1b6f50d",
+    "standalone/on_policy_6305_responses.jsonl.gz": "3a7892e32ba15e7d6bf436a9681dc7684cb9760ae6f8240fe480d8ec29fd5c1e",
+    "standalone/original.json": "4e54c4c3515d66210dbdf7b014c0b756883b38d089f33819a67cfc98fab9da7d",
+    "standalone/original_responses.jsonl.gz": "32ea5b62c726acf5ea91ad4af2ff754e64ccb2347dfe3cbd855753b83323d9b1",
+    "train/off_policy_6304/presentations.jsonl.gz": "ecbd14fe87f4d12c8331058c5a7149e30a064fbcc3748c3faaa8c04b7daaadd1",
+    "train/off_policy_6304/run.json": "33159415b6c9bfef8d195258a43ecb13c645fe0efb7e300803eec88854ad9ea3",
+    "train/off_policy_6305/presentations.jsonl.gz": "2d60bb887f562aa753c1291e7a7564cd07662c78ac024feaf37ca23748bf0d72",
+    "train/off_policy_6305/run.json": "cd8a883b6113daf8e910e185b9f5708860d62ea2d591557a96079b0414ab7ca5",
+    "train/on_policy_6304/presentations.jsonl.gz": "8b694b2e002a1d7ac74142ada742d2662909e0231428e60475e5327835d250b5",
+    "train/on_policy_6304/run.json": "3eeb20ad7fd260ff94540865251d8be66b327d85a10530185b591979c6185005",
+    "train/on_policy_6305/presentations.jsonl.gz": "ad9e28f502ce0ab32aa928b31ba638563665a17b4fd89f5f36689899d1154844",
+    "train/on_policy_6305/run.json": "b947ca338f97e73277c2876c96f49ee9208a98b12f43954839f57462006f9742"
+  },
+  "inputs_committed": {
+    "head": "6d46e3df55c803323eb7b7aeb21cf6e36d41bda9",
+    "identical_to_head": true,
+    "n_files": 67,
+    "tracked": true
+  },
+  "primary_bank_positions": "1-64 (the manual's bank positions); 65-192 reported as the long-response bank",
+  "qualitative_rule": "protocol D19: (a) bank (i), all saved positions; per workload group the 2 positions with the largest |TV(on-policy seed 6304) - TV(off-policy seed 6304)| and the 2 with the largest TV(original) - TV(off-policy seed 6304); ties broken by prompt index then position; top-5 tokens of the target and the five drafts. (b) speed benchmark, gamma 4, repetition 1, original draft: per workload group the prompt with the median paired speedup (lower median for an even count) and the prompt with the lowest; all five drafts at gamma 4, repetition 1, and the target-only run paired with the original draft",
+  "round_rule": "stored values are unrounded; displayed values use 4 significant digits (Python format '.4g')",
+  "scorer_id": "t3-scorer-v1",
+  "tables": {
+    "P2_contrast": 10,
+    "P3_contrast": 4,
+    "P7_s2_minus_s4": 5,
+    "bank_cells": 840,
+    "bank_differences": 2520,
+    "bank_expected_vs_measured": 10,
+    "consistency_i_vs_iii": 16,
+    "deployment_break_even": 16,
+    "fixed64": 10,
+    "isolated_costs": 28,
+    "merge_logit_error": 4,
+    "predictions": 7,
+    "preflight_summary": 36,
+    "sampler_chi_squared": 4,
+    "sampler_joint_table": 27,
+    "seed_differences": 24,
+    "spec_by_output_length": 40,
+    "spec_by_workload": 30,
+    "spec_compare_to_original": 24,
+    "spec_conditions": 10,
+    "spec_depth": 30,
+    "spec_depth_test": 10,
+    "standalone": 50,
+    "standalone_compare_to_original": 16,
+    "train_costs": 4,
+    "train_curve": 628,
+    "train_summary": 4,
+    "unmerged_vs_merged": 2
+  }
+}

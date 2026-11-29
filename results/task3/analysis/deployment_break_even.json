@@ -1,0 +1,162 @@
+[
+  {
+    "against": "original draft",
+    "break_even_requests": "none",
+    "distillation_cost_s": 6251.832862570989,
+    "draft": "off_policy_6304",
+    "draft_label": "off-policy seed 6304",
+    "gamma": 2,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.0029545014041711206
+  },
+  {
+    "against": "target-only",
+    "break_even_requests": "none",
+    "distillation_cost_s": 6251.832862570989,
+    "draft": "off_policy_6304",
+    "draft_label": "off-policy seed 6304",
+    "gamma": 2,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.05066098999164221
+  },
+  {
+    "against": "original draft",
+    "break_even_requests": "none",
+    "distillation_cost_s": 6249.134877735989,
+    "draft": "off_policy_6305",
+    "draft_label": "off-policy seed 6305",
+    "gamma": 2,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.006552578279210289
+  },
+  {
+    "against": "target-only",
+    "break_even_requests": "none",
+    "distillation_cost_s": 6249.134877735989,
+    "draft": "off_policy_6305",
+    "draft_label": "off-policy seed 6305",
+    "gamma": 2,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.054443112470911124
+  },
+  {
+    "against": "original draft",
+    "break_even_requests": "none",
+    "distillation_cost_s": 2018.25993105,
+    "draft": "on_policy_6304",
+    "draft_label": "on-policy seed 6304",
+    "gamma": 2,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.028695701762455884
+  },
+  {
+    "against": "target-only",
+    "break_even_requests": "none",
+    "distillation_cost_s": 2018.25993105,
+    "draft": "on_policy_6304",
+    "draft_label": "on-policy seed 6304",
+    "gamma": 2,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.07518420165822211
+  },
+  {
+    "against": "original draft",
+    "break_even_requests": "none",
+    "distillation_cost_s": 2023.4937145490012,
+    "draft": "on_policy_6305",
+    "draft_label": "on-policy seed 6305",
+    "gamma": 2,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.030774640595905112
+  },
+  {
+    "against": "target-only",
+    "break_even_requests": "none",
+    "distillation_cost_s": 2023.4937145490012,
+    "draft": "on_policy_6305",
+    "draft_label": "on-policy seed 6305",
+    "gamma": 2,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.07797460624589879
+  },
+  {
+    "against": "original draft",
+    "break_even_requests": "none",
+    "distillation_cost_s": 6251.832862570989,
+    "draft": "off_policy_6304",
+    "draft_label": "off-policy seed 6304",
+    "gamma": 4,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.018543271954195008
+  },
+  {
+    "against": "target-only",
+    "break_even_requests": "none",
+    "distillation_cost_s": 6251.832862570989,
+    "draft": "off_policy_6304",
+    "draft_label": "off-policy seed 6304",
+    "gamma": 4,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.29013489313750823
+  },
+  {
+    "against": "original draft",
+    "break_even_requests": "none",
+    "distillation_cost_s": 6249.134877735989,
+    "draft": "off_policy_6305",
+    "draft_label": "off-policy seed 6305",
+    "gamma": 4,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.003445837466658001
+  },
+  {
+    "against": "target-only",
+    "break_even_requests": "none",
+    "distillation_cost_s": 6249.134877735989,
+    "draft": "off_policy_6305",
+    "draft_label": "off-policy seed 6305",
+    "gamma": 4,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.2752148605458084
+  },
+  {
+    "against": "original draft",
+    "break_even_requests": "none",
+    "distillation_cost_s": 2018.25993105,
+    "draft": "on_policy_6304",
+    "draft_label": "on-policy seed 6304",
+    "gamma": 4,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.02488073602083129
+  },
+  {
+    "against": "target-only",
+    "break_even_requests": "none",
+    "distillation_cost_s": 2018.25993105,
+    "draft": "on_policy_6304",
+    "draft_label": "on-policy seed 6304",
+    "gamma": 4,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.2972624757582859
+  },
+  {
+    "against": "original draft",
+    "break_even_requests": "none",
+    "distillation_cost_s": 2023.4937145490012,
+    "draft": "on_policy_6305",
+    "draft_label": "on-policy seed 6305",
+    "gamma": 4,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.0007898062332742483
+  },
+  {
+    "against": "target-only",
+    "break_even_requests": "none",
+    "distillation_cost_s": 2023.4937145490012,
+    "draft": "on_policy_6305",
+    "draft_label": "on-policy seed 6305",
+    "gamma": 4,
+    "rule": "saving = mean over prompts (repetitions averaged) of reference latency minus the draft's speculative latency, 64-token EOS-aware benchmark",
+    "saving_per_request_s": -0.2712104614458061
+  }
+]
