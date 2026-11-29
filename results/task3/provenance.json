@@ -1,0 +1,2915 @@
+{
+  "attn_implementation_values": [
+    "sdpa"
+  ],
+  "config": {
+    "args": {
+      "expect_runs": 38,
+      "out": "results/task3/provenance.json",
+      "rev": "HEAD"
+    },
+    "entry_point": "task3.provenance",
+    "provenance_id": "t3-provenance-v1"
+  },
+  "elapsed_wall_s": 0.6957398340018699,
+  "end_time": "2026-11-29T11:52:27.149306+00:00",
+  "meta": {
+    "cuda_available": false,
+    "device_count": 0,
+    "device_names": [],
+    "git_commit": "95f2e0c3f59bb9209e79136686ffe2000d2c9d2f",
+    "git_dirty": false,
+    "hostname": "Khuzaimas-MacBook-Pro.local",
+    "mps_available": true,
+    "package_versions": {
+      "accelerate": "1.16.0",
+      "datasets": "4.8.5",
+      "huggingface_hub": "0.36.2",
+      "lm_eval": "0.4.13",
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "peft": "0.22.0",
+      "safetensors": "0.8.0",
+      "scipy": "1.17.1",
+      "tokenizers": "0.22.2",
+      "torch": "2.15.0",
+      "transformers": "4.57.1"
+    },
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python_version": "3.11.18",
+    "torch_cuda_build": null,
+    "torch_cudnn_build": null,
+    "torch_version": "2.15.0"
+  },
+  "n_runs": 38,
+  "n_runs_loading_models": 35,
+  "provenance_id": "t3-provenance-v1",
+  "runs": [
+    {
+      "attn_implementation": "not applicable",
+      "entry_module": "task3/analysis.py",
+      "git_commit": "d71b1beca3351b2a5f0162ac43e51d2f6fc619c0",
+      "git_dirty": true,
+      "loads_models": false,
+      "models": "not applicable",
+      "path": "results/task3/analysis_v3/run.json",
+      "tokenizer": "not applicable"
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bankeval.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bankeval/exact_spec_original_gamma4.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bankeval.py",
+            "line": 179,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bankeval.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bankeval/original_draft.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bankeval.py",
+            "line": 179,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bankeval.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bankeval/own_off_policy_6304.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bankeval.py",
+            "line": 179,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bankeval.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bankeval/own_off_policy_6305.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bankeval.py",
+            "line": 179,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bankeval.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bankeval/own_on_policy_6304.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bankeval.py",
+            "line": 179,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bankeval.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bankeval/own_on_policy_6305.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bankeval.py",
+            "line": 179,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bankeval.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bankeval/teacher.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bankeval.py",
+            "line": 179,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/banks.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "draft",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/banks/exact_spec_original_gamma4.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/banks.py",
+            "line": 169,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/banks.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "draft",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/banks/original_draft.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/banks.py",
+            "line": 169,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/banks.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "draft",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        }
+      ],
+      "path": "results/task3/banks/own_off_policy_6304.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/banks.py",
+            "line": 169,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/banks.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "draft",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        }
+      ],
+      "path": "results/task3/banks/own_off_policy_6305.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/banks.py",
+            "line": 169,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/banks.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "draft",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        }
+      ],
+      "path": "results/task3/banks/own_on_policy_6304.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/banks.py",
+            "line": 169,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/banks.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "draft",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        }
+      ],
+      "path": "results/task3/banks/own_on_policy_6305.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/banks.py",
+            "line": 169,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/banks.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/banks/teacher.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/banks.py",
+            "line": 169,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bench.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bench/bench_rep1.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bench.py",
+            "line": 237,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bench.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bench/bench_rep2.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bench.py",
+            "line": 237,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bench.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bench/fixed64.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bench.py",
+            "line": 237,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/bench.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "adapter_dir": "/kaggle/input/notebooks/khuzaima13/atml-pa4-t3-nb1/t3_artifacts/adapters/off_policy_6304",
+          "name": "off_policy_6304_unmerged",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub",
+          "wrapper": "peft.PeftModel"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/bench/unmerged.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/bench.py",
+            "line": 237,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/collect.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "teacher",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/collection/teacher_collection.json",
+      "tokenizer": {
+        "argument": "teacher_path",
+        "loading_lines": [
+          {
+            "file": "task3/collect.py",
+            "line": 71,
+            "text": "tok = D.load_tokenizer(a.teacher_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.teacher_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/costs.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "adapter_dir": "/kaggle/input/notebooks/khuzaima13/atml-pa4-t3-nb1/t3_artifacts/adapters/off_policy_6304",
+          "name": "off_policy_6304_unmerged",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub",
+          "wrapper": "peft.PeftModel"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        },
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/costs/costs.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/costs.py",
+            "line": 121,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": "not applicable",
+      "entry_module": "task3/analysis.py",
+      "git_commit": "4d32e8bea5f83e73f9f8d87087b0a29785e47089",
+      "git_dirty": false,
+      "loads_models": false,
+      "models": "not applicable",
+      "path": "results/task3/figures_v3/run.json",
+      "tokenizer": "not applicable"
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/merge.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "backbone",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/merge/off_policy_6304.json",
+      "tokenizer": {
+        "argument": "tokenizer_path",
+        "loading_lines": [
+          {
+            "file": "task3/merge.py",
+            "line": 76,
+            "text": "tok = D.load_tokenizer(a.tokenizer_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "task3/merge.py default of --tokenizer-path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/merge.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "backbone",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/merge/off_policy_6305.json",
+      "tokenizer": {
+        "argument": "tokenizer_path",
+        "loading_lines": [
+          {
+            "file": "task3/merge.py",
+            "line": 76,
+            "text": "tok = D.load_tokenizer(a.tokenizer_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "task3/merge.py default of --tokenizer-path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/merge.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "backbone",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/merge/on_policy_6304.json",
+      "tokenizer": {
+        "argument": "tokenizer_path",
+        "loading_lines": [
+          {
+            "file": "task3/merge.py",
+            "line": 76,
+            "text": "tok = D.load_tokenizer(a.tokenizer_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "task3/merge.py default of --tokenizer-path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/merge.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "backbone",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/merge/on_policy_6305.json",
+      "tokenizer": {
+        "argument": "tokenizer_path",
+        "loading_lines": [
+          {
+            "file": "task3/merge.py",
+            "line": 76,
+            "text": "tok = D.load_tokenizer(a.tokenizer_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "task3/merge.py default of --tokenizer-path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/preflight.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "draft",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/preflight/nb1_preflight.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/preflight.py",
+            "line": 283,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/preflight.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "draft",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "target",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/preflight/nb2_preflight.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/preflight.py",
+            "line": 283,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": "not applicable",
+      "entry_module": "task3/sampler_check.py",
+      "git_commit": "d4ae9d074cdb873797cb1945739738e7287213c7",
+      "git_dirty": false,
+      "loads_models": false,
+      "models": "not applicable",
+      "path": "results/task3/sampler_check.json",
+      "tokenizer": "not applicable"
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/standalone.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "5a4465c5c90e5e266be7d9604a9a66bcfc259350432ba8c7f75c992f9d80f0e6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6304.json",
+          "name": "off_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        }
+      ],
+      "path": "results/task3/standalone/off_policy_6304.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/standalone.py",
+            "line": 99,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/standalone.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "c7319ba6e42712d743f639fd66bd9efdf1cf797181ca7d18396134746313e7bf"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/off_policy_6305.json",
+          "name": "off_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        }
+      ],
+      "path": "results/task3/standalone/off_policy_6305.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/standalone.py",
+            "line": 99,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/standalone.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "94616944ee9bcac8d938a0e6e28124762af5e475150634ef29fae71ec3adb7c6"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6304.json",
+          "name": "on_policy_6304",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        }
+      ],
+      "path": "results/task3/standalone/on_policy_6304.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/standalone.py",
+            "line": 99,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/standalone.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "base_draft": {
+            "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+            "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+          },
+          "file_sha256": {
+            "config.json": "ad84d8a215837f4040677b7224049c032b5fd744f3a3276847777c623a195694",
+            "generation_config.json": "cd5866254bd02b52464b75af06818afa882298a64d30a3819343a4fa4ed16ca9",
+            "model.safetensors": "cabcd748449aa9d42c5d64fd08b2bda68f479012cc6a74f4883e73c5d71415ae"
+          },
+          "merge_git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+          "merge_record": "results/task3/merge/on_policy_6305.json",
+          "name": "on_policy_6305",
+          "revision_matches_lock": true,
+          "source": "local merged draft"
+        }
+      ],
+      "path": "results/task3/standalone/on_policy_6305.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/standalone.py",
+            "line": 99,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/standalone.py",
+      "git_commit": "33bd9e6fab9be291a1e492cba253a4fcef57482c",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "original",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/standalone/original.json",
+      "tokenizer": {
+        "argument": "target_path",
+        "loading_lines": [
+          {
+            "file": "task3/standalone.py",
+            "line": 99,
+            "text": "tok = D.load_tokenizer(a.target_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.target_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/train.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "student_backbone",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "teacher",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/train/off_policy_6304/run.json",
+      "tokenizer": {
+        "argument": "teacher_path",
+        "loading_lines": [
+          {
+            "file": "task3/train.py",
+            "line": 150,
+            "text": "tok = D.load_tokenizer(a.teacher_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.teacher_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/train.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "student_backbone",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "teacher",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/train/off_policy_6305/run.json",
+      "tokenizer": {
+        "argument": "teacher_path",
+        "loading_lines": [
+          {
+            "file": "task3/train.py",
+            "line": 150,
+            "text": "tok = D.load_tokenizer(a.teacher_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.teacher_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/train.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "student_backbone",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "teacher",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/train/on_policy_6304/run.json",
+      "tokenizer": {
+        "argument": "teacher_path",
+        "loading_lines": [
+          {
+            "file": "task3/train.py",
+            "line": 150,
+            "text": "tok = D.load_tokenizer(a.teacher_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.teacher_path"
+      }
+    },
+    {
+      "attn_implementation": {
+        "sites": [
+          {
+            "file": "task3/data.py",
+            "line": 129,
+            "text": "attn_implementation=\"sdpa\")"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 133,
+            "text": "model = AutoModelForCausalLM.from_pretrained(path, dtype=torch_dtype, attn_implementation=\"sdpa\")"
+          }
+        ],
+        "values": [
+          "sdpa"
+        ]
+      },
+      "entry_module": "task3/train.py",
+      "git_commit": "46a4b9f1115ae0b7ea8fd54aa09b99d228cf4a51",
+      "git_dirty": false,
+      "loads_models": true,
+      "models": [
+        {
+          "name": "student_backbone",
+          "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "revision_matches_lock": true,
+          "source": "hub"
+        },
+        {
+          "name": "teacher",
+          "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+          "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+          "revision_matches_lock": true,
+          "source": "hub"
+        }
+      ],
+      "path": "results/task3/train/on_policy_6305/run.json",
+      "tokenizer": {
+        "argument": "teacher_path",
+        "loading_lines": [
+          {
+            "file": "task3/train.py",
+            "line": 150,
+            "text": "tok = D.load_tokenizer(a.teacher_path)"
+          },
+          {
+            "file": "task3/data.py",
+            "line": 148,
+            "text": "return AutoTokenizer.from_pretrained(rv[\"repo\"], revision=rv[\"revision\"])"
+          }
+        ],
+        "lock_file": "data_lock/local_source_revisions.json",
+        "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "source": "hub",
+        "value": "model_target",
+        "value_from": "config.teacher_path"
+      }
+    }
+  ],
+  "source_rev": "95f2e0c3f59bb9209e79136686ffe2000d2c9d2f",
+  "start_time": "2026-11-29T11:52:27.148673+00:00",
+  "status": "ok",
+  "tokenizers": [
+    {
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  ],
+  "updated_time": "2026-11-29T11:52:27.149332+00:00"
+}
