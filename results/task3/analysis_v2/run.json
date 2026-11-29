@@ -3,18 +3,18 @@
     "analysis_id": "t3-analysis-v1",
     "args": {
       "allow_uncommitted": false,
-      "analysis": "/Users/khuzaimairshad/atml-pa4/results/task3/analysis",
+      "analysis": "/Users/khuzaimairshad/atml-pa4/results/task3/analysis_v2",
       "figures_only": false,
       "no_figures": false,
-      "out": "results/task3/analysis",
+      "out": "results/task3/analysis_v2",
       "results": "/Users/khuzaimairshad/atml-pa4/results/task3"
     },
     "entry_point": "task3.analysis"
   },
-  "elapsed_wall_s": 0.11043987500124786,
-  "end_time": "2026-11-29T00:53:27.756994+00:00",
+  "elapsed_wall_s": 0.10399087499899906,
+  "end_time": "2026-11-29T00:55:15.151316+00:00",
   "inputs_committed": {
-    "head": "6d46e3df55c803323eb7b7aeb21cf6e36d41bda9",
+    "head": "8b3a786fd78e9b182d06fa61c5afa1965d66fa7a",
     "identical_to_head": true,
     "n_files": 67,
     "tracked": true
@@ -23,7 +23,7 @@
     "cuda_available": false,
     "device_count": 0,
     "device_names": [],
-    "git_commit": "6d46e3df55c803323eb7b7aeb21cf6e36d41bda9",
+    "git_commit": "8b3a786fd78e9b182d06fa61c5afa1965d66fa7a",
     "git_dirty": false,
     "hostname": "Khuzaimas-MacBook-Pro.local",
     "mps_available": true,
@@ -115,7 +115,7 @@
     "unmerged_vs_merged.csv",
     "unmerged_vs_merged.json"
   ],
-  "start_time": "2026-11-29T00:53:27.756586+00:00",
+  "start_time": "2026-11-29T00:55:15.150884+00:00",
   "status": "ok",
-  "updated_time": "2026-11-29T00:53:27.757021+00:00"
+  "updated_time": "2026-11-29T00:55:15.151348+00:00"
 }

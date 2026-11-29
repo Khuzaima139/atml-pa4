@@ -9,7 +9,8 @@
     "on_minus_off_bank_i": -0.0093195754549017,
     "point": 0.0031787395857997705,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6304
   },
   {
     "bank": "own_off_policy_6304",
@@ -21,7 +22,8 @@
     "on_minus_off_bank_i": -0.0093195754549017,
     "point": 0.0017842631106779888,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6304
   },
   {
     "bank": "own_off_policy_6305",
@@ -33,7 +35,8 @@
     "on_minus_off_bank_i": -0.0093195754549017,
     "point": 0.0031862096141171,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6304
   },
   {
     "bank": "own_on_policy_6304",
@@ -45,7 +48,8 @@
     "on_minus_off_bank_i": -0.0093195754549017,
     "point": 0.004070806851930629,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6304
   },
   {
     "bank": "own_on_policy_6305",
@@ -57,7 +61,8 @@
     "on_minus_off_bank_i": -0.0093195754549017,
     "point": 0.004178240819229879,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6304
   },
   {
     "bank": "original_draft",
@@ -69,7 +74,8 @@
     "on_minus_off_bank_i": -0.008353073695441662,
     "point": 0.004054580530601774,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6305
   },
   {
     "bank": "own_off_policy_6304",
@@ -81,7 +87,8 @@
     "on_minus_off_bank_i": -0.008353073695441662,
     "point": 0.003389763735596912,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6305
   },
   {
     "bank": "own_off_policy_6305",
@@ -93,7 +100,8 @@
     "on_minus_off_bank_i": -0.008353073695441662,
     "point": 0.00363253567305103,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6305
   },
   {
     "bank": "own_on_policy_6304",
@@ -105,7 +113,8 @@
     "on_minus_off_bank_i": -0.008353073695441662,
     "point": 0.0031622277441455786,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6305
   },
   {
     "bank": "own_on_policy_6305",
@@ -117,6 +126,7 @@
     "on_minus_off_bank_i": -0.008353073695441662,
     "point": 0.0035588169438825566,
     "seed": 6304,
-    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64"
+    "statistic": "(on - off in 1 - TV on bank) - (on - off in 1 - TV on bank (i)), positions 1-64",
+    "training_seed": 6305
   }
 ]
